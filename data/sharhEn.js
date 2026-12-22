@@ -49,7 +49,7 @@ window.SALAH_SHARH_EN = {
   },
   isha_fajr_congregation_night: {
     source: "Imam al-Nawawi, Al-Minhaj fi Sharh Sahih Muslim (656)",
-    explanation: "Imam al-Nawawi notes Allah's immense generosity in this narration: Isha and Fajr occur during darkness when sleep and fatigue weigh heaviest, especially on hypocrites. Praying Isha in congregation earns the reward of standing half the night, and adding Fajr in congregation completes the reward of standing the entire night—even for one who slept between them.",
+    explanation: "Imam al-Nawawi notes Allah's immense generosity in this narration: Isha and Fajr occur during darkness when sleep and fatigue weigh heaviest, especially on hypocrites. Praying Isha in congregation earns the reward of standing half the night, and adding Fajr in congregation completes the reward of standing the entire night, even for one who slept between them.",
     points: [
       "Isha in congregation = half a night of Qiyam; Fajr in congregation = the full night.",
       "Rewards overcoming night fatigue and morning sleep for the masjid."
@@ -58,7 +58,7 @@ window.SALAH_SHARH_EN = {
   },
   bardayn_paradise: {
     source: "Ibn Hajar al-Asqalani, Fath al-Bari (574); Imam al-Nawawi, Sharh Sahih Muslim",
-    explanation: "Ibn Hajar explains that 'Al-Bardayn' literally means 'the two cool times'—dawn (Fajr), before daytime heat rises, and late afternoon (Asr), when the midday heat breaks. Because Fajr interrupts sweet sleep and Asr interrupts peak daytime trade and work, consistently guarding both proves sincerity and leads directly to Paradise.",
+    explanation: "Ibn Hajar explains that 'Al-Bardayn' literally means 'the two cool times', dawn (Fajr), before daytime heat rises, and late afternoon (Asr), when the midday heat breaks. Because Fajr interrupts sweet sleep and Asr interrupts peak daytime trade and work, consistently guarding both proves sincerity and leads directly to Paradise.",
     points: [
       "Fajr tests leaving sleep; Asr tests leaving peak worldly business.",
       "Guarding both implies safeguarding the remaining daily prayers as well."
@@ -67,7 +67,7 @@ window.SALAH_SHARH_EN = {
   },
   angels_gather_fajr_asr: {
     source: "Ibn Hajar al-Asqalani, Fath al-Bari (555)",
-    explanation: "Ibn Hajar explains that the night-shift and day-shift guardian angels exchange duty specifically during Fajr and Asr. Allah already knows every servant's state, yet He asks the ascending angels so they publicly testify to the believer's honor before the heavenly assembly—reporting that they found the servant praying at arrival and left them praying at departure.",
+    explanation: "Ibn Hajar explains that the night-shift and day-shift guardian angels exchange duty specifically during Fajr and Asr. Allah already knows every servant's state, yet He asks the ascending angels so they publicly testify to the believer's honor before the heavenly assembly, reporting that they found the servant praying at arrival and left them praying at departure.",
     points: [
       "Allah's question honors the worshipper in front of the angels.",
       "Both angel shifts witness and record your presence in Fajr and Asr."
@@ -76,7 +76,7 @@ window.SALAH_SHARH_EN = {
   },
   walking_darkness_light: {
     source: "Al-Azimabadi, Awn al-Ma'bud (561); Al-Mubarakpuri, Tuhfat al-Ahwadhi (223)",
-    explanation: "Al-Azimabadi and Al-Mubarakpuri explain that reward matches the nature of the deed: whoever endures walking through the darkness of night for Isha and dawn for Fajr is compensated with 'an-nur at-tamm'—a complete, unextinguished light on the Day of Resurrection when the hypocrites' light is extinguished while crossing the Sirat.",
+    explanation: "Al-Azimabadi and Al-Mubarakpuri explain that reward matches the nature of the deed: whoever endures walking through the darkness of night for Isha and dawn for Fajr is compensated with 'an-nur at-tamm', a complete, unextinguished light on the Day of Resurrection when the hypocrites' light is extinguished while crossing the Sirat.",
     points: [
       "Specifically highlights congregational Isha and Fajr walked to in darkness.",
       "Reward matches effort: enduring earthly darkness earns complete light in the Hereafter."
@@ -85,7 +85,7 @@ window.SALAH_SHARH_EN = {
   },
   zuhr_gates_of_heaven: {
     source: "Al-Mubarakpuri, Tuhfat al-Ahwadhi (478); Shaykh Ibn Uthaymin, Sharh Riyad al-Salihin",
-    explanation: "Al-Mubarakpuri explains that right after the sun passes its meridian (zawal), the gates of heaven open until Zuhr is performed. The Prophet (ﷺ) loved for a righteous deed—four calm rak'ahs—to rise up directly through those opened gates. Scholars note these four rak'ahs are distinct from general midday rest and set the spiritual tone for Zuhr.",
+    explanation: "Al-Mubarakpuri explains that right after the sun passes its meridian (zawal), the gates of heaven open until Zuhr is performed. The Prophet (ﷺ) loved for a righteous deed (four calm rak'ahs) to rise up directly through those opened gates. Scholars note these four rak'ahs are distinct from general midday rest and set the spiritual tone for Zuhr.",
     points: [
       "Begins immediately after solar zenith (zawal), before Zuhr Fard.",
       "A favored window for righteous deeds and supplication to ascend."
@@ -131,7 +131,7 @@ window.SALAH_SHARH_EN = {
   },
   five_written_as_fifty: {
     source: "Ibn Hajar al-Asqalani, Fath al-Bari (349)",
-    explanation: "Ibn Hajar notes from the Isra and Mi'raj narration that Allah legislated fifty prayers directly above the seventh heaven—signaling salah's unrivaled rank—then lightened the burden to five out of mercy while preserving the full reward of fifty under the Quranic principle that every good deed is multiplied tenfold (Quran 6:160).",
+    explanation: "Ibn Hajar notes from the Isra and Mi'raj narration that Allah legislated fifty prayers directly above the seventh heaven (signaling salah's unrivaled rank) then lightened the burden to five out of mercy while preserving the full reward of fifty under the Quranic principle that every good deed is multiplied tenfold (Quran 6:160).",
     points: [
       "Salah is the only pillar enjoined directly above the heavens during the Mi'raj.",
       "Five daily prayers performed equal fifty in divine reward (10x each)."
@@ -158,7 +158,7 @@ window.SALAH_SHARH_EN = {
   },
   zuhr_4_before_4_after_fire: {
     source: "Al-Mubarakpuri, Tuhfat al-Ahwadhi (428); Al-Azimabadi, Awn al-Ma'bud (1269)",
-    explanation: "Al-Mubarakpuri and Al-Azimabadi clarify how this narration harmonizes with the 12-Rawatib hadith: the emphasized Rawatib after Zuhr are 2 rak'ahs, and adding 2 extra voluntary rak'ahs brings the post-Zuhr total to 4—fulfilling the exact wording of Umm Habibah's hadith promising protection from Hellfire.",
+    explanation: "Al-Mubarakpuri and Al-Azimabadi clarify how this narration harmonizes with the 12-Rawatib hadith: the emphasized Rawatib after Zuhr are 2 rak'ahs, and adding 2 extra voluntary rak'ahs brings the post-Zuhr total to 4, fulfilling the exact wording of Umm Habibah's hadith promising protection from Hellfire.",
     points: [
       "4 before Zuhr + 2 Rawatib after + 2 extra Nafl after = 8 voluntary rak'ahs.",
       "Guard them consistently to qualify for the promise of protection from the Fire."
@@ -167,7 +167,7 @@ window.SALAH_SHARH_EN = {
   },
   asr_4_before_mercy: {
     source: "Al-Mubarakpuri, Tuhfat al-Ahwadhi (430); Al-Azimabadi, Awn al-Ma'bud (1271)",
-    explanation: "Al-Mubarakpuri explains that these four rak'ahs before Asr are non-emphasized Sunnah (Ghair Mu'akkadah), not part of the 12 Rawatib, yet they carry the Prophet's own direct supplication for mercy—and a Prophetic du'a is answered. They are ideally prayed as two sets of two rak'ahs with tasleem in between.",
+    explanation: "Al-Mubarakpuri explains that these four rak'ahs before Asr are non-emphasized Sunnah (Ghair Mu'akkadah), not part of the 12 Rawatib, yet they carry the Prophet's own direct supplication for mercy, and a Prophetic du'a is answered. They are ideally prayed as two sets of two rak'ahs with tasleem in between.",
     points: [
       "Earns inclusion in the Prophet's direct supplication for Allah's mercy.",
       "Recommended to pray in two pairs of two rak'ahs before Asr Fard."
@@ -176,9 +176,9 @@ window.SALAH_SHARH_EN = {
   },
   seeing_allah_full_moon: {
     source: "Ibn Hajar al-Asqalani, Fath al-Bari (554); Imam al-Nawawi, Sharh Sahih Muslim",
-    explanation: "Ibn Hajar notes two major points: first, the comparison to the full moon describes the clarity and ease of seeing Allah—not any likeness in essence, for nothing resembles Him. Second, the Prophet (ﷺ) linked guarding Fajr and Asr directly to this supreme reward because those two prayers are the hardest to maintain consistently.",
+    explanation: "Ibn Hajar notes two major points: first, the comparison to the full moon describes the clarity and ease of seeing Allah, not any likeness in essence, for nothing resembles Him. Second, the Prophet (ﷺ) linked guarding Fajr and Asr directly to this supreme reward because those two prayers are the hardest to maintain consistently.",
     points: [
-      "The comparison is to effortless, unobstructed vision—not likening Allah to creation.",
+      "The comparison is to effortless, unobstructed vision, not likening Allah to creation.",
       "Guarding Fajr and Asr is a direct pathway to the greatest joy of Paradise."
     ],
     hadeethEncUrl: "https://hadeethenc.com/en/browse/hadith/3157"
@@ -221,7 +221,7 @@ window.SALAH_SHARH_EN = {
   },
   maghrib_kafirun_ikhlas: {
     source: "Al-Mubarakpuri, Tuhfat al-Ahwadhi (431)",
-    explanation: "Al-Mubarakpuri notes that reciting Surah Al-Kafirun and Surah Al-Ikhlas in the 2 Sunnah rak'ahs after Maghrib mirrors the 2 Sunnah rak'ahs before Fajr—opening the day with pure tawhid at dawn and sealing the day with the exact same declaration of faith at sunset.",
+    explanation: "Al-Mubarakpuri notes that reciting Surah Al-Kafirun and Surah Al-Ikhlas in the 2 Sunnah rak'ahs after Maghrib mirrors the 2 Sunnah rak'ahs before Fajr, opening the day with pure tawhid at dawn and sealing the day with the exact same declaration of faith at sunset.",
     points: [
       "Bookends dawn and sunset with the two Surahs of pure monotheism.",
       "Supported by cumulative narrations and widely practiced across the Ummah."
@@ -248,7 +248,7 @@ window.SALAH_SHARH_EN = {
   },
   duha_360_joints: {
     source: "Imam al-Nawawi, Al-Minhaj fi Sharh Sahih Muslim (720); Shaykh Ibn Uthaymin, Sharh Riyad al-Salihin",
-    explanation: "Imam al-Nawawi explains that 'sulama' means the joints and bones of the human body—360 in total. Waking up healthy with every joint functional is a daily blessing that calls for 360 acts of gratitude (charity). Out of mercy, Allah allows two brief rak'ahs of Duha—which engage every limb in standing, bowing, and prostration—to fulfill all 360 charities at once.",
+    explanation: "Imam al-Nawawi explains that 'sulama' means the joints and bones of the human body: 360 in total. Waking up healthy with every joint functional is a daily blessing that calls for 360 acts of gratitude (charity). Out of mercy, Allah allows two brief rak'ahs of Duha (which engage every limb in standing, bowing, and prostration) to fulfill all 360 charities at once.",
     points: [
       "Every morning owes gratitude for the 360 joints of the body.",
       "Two rak'ahs of Duha engage the entire body and discharge all 360 daily charities."
@@ -257,7 +257,7 @@ window.SALAH_SHARH_EN = {
   },
   duha_4_suffice_day: {
     source: "Al-Mubarakpuri, Tuhfat al-Ahwadhi (475)",
-    explanation: "Al-Mubarakpuri explains that this Hadith Qudsi promises divine sufficiency ('I will suffice you for the rest of the day')—meaning Allah protects the worshipper from harms, eases their daily needs, and guards them from sin until evening when they dedicate four rak'ahs of Duha at the start of the day.",
+    explanation: "Al-Mubarakpuri explains that this Hadith Qudsi promises divine sufficiency ('I will suffice you for the rest of the day'), meaning Allah protects the worshipper from harms, eases their daily needs, and guards them from sin until evening when they dedicate four rak'ahs of Duha at the start of the day.",
     points: [
       "A Hadith Qudsi spoken directly from Allah's promise of sufficiency.",
       "Four rak'ahs in the forenoon bring protection and barakah until evening."
@@ -266,7 +266,7 @@ window.SALAH_SHARH_EN = {
   },
   tahajjud_best_after_fard: {
     source: "Imam al-Nawawi, Al-Minhaj fi Sharh Sahih Muslim (1163)",
-    explanation: "Imam al-Nawawi explains that night prayer excels all daytime voluntary prayers because it takes place in quiet privacy away from human eyes—making it purer in sincerity, deeper in concentration, and harder on the ego that craves sleep.",
+    explanation: "Imam al-Nawawi explains that night prayer excels all daytime voluntary prayers because it takes place in quiet privacy away from human eyes, making it purer in sincerity, deeper in concentration, and harder on the ego that craves sleep.",
     points: [
       "Privacy at night purifies intention from showing off.",
       "Quiet surroundings produce deeper khushu' and Quran reflection."
@@ -293,7 +293,7 @@ window.SALAH_SHARH_EN = {
   },
   ishraq_hajj_umrah: {
     source: "Al-Mubarakpuri, Tuhfat al-Ahwadhi (586); Shaykh Ibn Uthaymin, Sharh Riyad al-Salihin",
-    explanation: "Shaykh Ibn Uthaymin clarifies two essential details: first, the worshipper stays seated in the prayer place remembering Allah (dhikr, Quran, or beneficial knowledge) from Fajr congregation until ~15–20 minutes after sunrise, then prays 2 rak'ahs. Second, it grants the scale of reward of Hajj and Umrah—it does not replace the obligatory Hajj of Islam.",
+    explanation: "Shaykh Ibn Uthaymin clarifies two essential details: first, the worshipper stays seated in the prayer place remembering Allah (dhikr, Quran, or beneficial knowledge) from Fajr congregation until ~15–20 minutes after sunrise, then prays 2 rak'ahs. Second, it grants the scale of reward of Hajj and Umrah, it does not replace the obligatory Hajj of Islam.",
     points: [
       "Requires three steps: Fajr in congregation, staying in remembrance until sunrise, and 2 rak'ahs.",
       "Earns the reward of Hajj and Umrah without replacing the fard pilgrimage."
@@ -320,7 +320,7 @@ window.SALAH_SHARH_EN = {
   },
   awwabin_hot_sand: {
     source: "Imam al-Nawawi, Al-Minhaj fi Sharh Sahih Muslim (748)",
-    explanation: "Imam al-Nawawi explains 'tarmaḍu al-fiṣal' as the late-morning hour when the desert sand grows hot under the feet of young weaned camels—roughly halfway between sunrise and Zuhr. Praying Duha at that peak moment is superior because most people are absorbed in trade and daily routines, so turning back to Allah then proves one is an 'awwab' (oft-repentant).",
+    explanation: "Imam al-Nawawi explains 'tarmaḍu al-fiṣal' as the late-morning hour when the desert sand grows hot under the feet of young weaned camels, roughly halfway between sunrise and Zuhr. Praying Duha at that peak moment is superior because most people are absorbed in trade and daily routines, so turning back to Allah then proves one is an 'awwab' (oft-repentant).",
     points: [
       "Authentically identifies 'Salatul Awwabin' as late-morning Duha.",
       "Late morning (when the sun grows warm) is the most virtuous window for Duha."
@@ -338,7 +338,7 @@ window.SALAH_SHARH_EN = {
   },
   bilal_footsteps_paradise: {
     source: "Ibn Hajar al-Asqalani, Fath al-Bari (1149); Imam al-Nawawi, Sharh Sahih Muslim (2458)",
-    explanation: "Ibn Hajar highlights a striking legal and spiritual lesson from Bilal's answer: Bilal achieved that honor not through an exhausting once-in-a-lifetime feat, but through personal ijtihad in keeping a small, steady habit—attaching two voluntary rak'ahs to every fresh ablution day or night.",
+    explanation: "Ibn Hajar highlights a striking legal and spiritual lesson from Bilal's answer: Bilal achieved that honor not through an exhausting once-in-a-lifetime feat, but through personal ijtihad in keeping a small, steady habit, attaching two voluntary rak'ahs to every fresh ablution day or night.",
     points: [
       "Demonstrates the power of consistent, hidden habits linked to daily wudu.",
       "Confirms the permissibility and high reward of Tahiyyatul Wudu whenever wudu is renewed."
@@ -377,14 +377,14 @@ window.SALAH_SHARH_EN = {
     explanation: "Ibn Hajar explains three core points from this narration: first, 'in all matters' applies to permissible choices (not obligations or prohibitions). Second, praying two rak'ahs before the du'a knocks on Allah's door with humility before asking for direction. Third, Istikhara does not require seeing a dream; guidance appears as Allah makes the good path smooth and closes what is harmful.",
     points: [
       "Done for permissible decisions (marriage, work, travel), not obligatory or forbidden acts.",
-      "No dream is required—watch for ease, clarity, and doors opening or closing.",
+      "No dream is required, watch for ease, clarity, and doors opening or closing.",
       "Compare it to learning a Quran Surah: memorize and mean the exact prophetic du'a."
     ],
     hadeethEncUrl: "https://hadeethenc.com/en/browse/hadith/3172"
   },
   jumuah_friday_to_friday: {
     source: "Ibn Hajar al-Asqalani, Fath al-Bari (883)",
-    explanation: "Ibn Hajar explains that this narration bundles Friday's outer and inner etiquettes—ghusl, cleanliness, perfume, respecting seated worshippers without stepping over shoulders, and listening attentively to the khutbah—into a weekly expiation that wipes away minor sins across an entire week (and another narration in Sahih Muslim adds three extra days).",
+    explanation: "Ibn Hajar explains that this narration bundles Friday's outer and inner etiquettes, ghusl, cleanliness, perfume, respecting seated worshippers without stepping over shoulders, and listening attentively to the khutbah, into a weekly expiation that wipes away minor sins across an entire week (and another narration in Sahih Muslim adds three extra days).",
     points: [
       "Combines physical cleanliness, masjid etiquette, and silent attention to the khutbah.",
       "Wipes away minor sins from one Friday to the next."
@@ -393,7 +393,7 @@ window.SALAH_SHARH_EN = {
   },
   jumuah_early_camel: {
     source: "Ibn Hajar al-Asqalani, Fath al-Bari (881); Imam al-Nawawi, Sharh Sahih Muslim (850)",
-    explanation: "Imam al-Nawawi and Ibn Hajar explain that the five 'hours' divide the morning period from sunrise (or dawn) until the Imam ascends the pulpit. Once the Imam mounts the minbar, the angels close their early-arrival registers and sit to listen to the reminder—so arriving early secures rewards comparable to giving a camel in charity.",
+    explanation: "Imam al-Nawawi and Ibn Hajar explain that the five 'hours' divide the morning period from sunrise (or dawn) until the Imam ascends the pulpit. Once the Imam mounts the minbar, the angels close their early-arrival registers and sit to listen to the reminder, so arriving early secures rewards comparable to giving a camel in charity.",
     points: [
       "Early arrival turns time spent waiting in the masjid into charity like offering a camel.",
       "Angels close the early-arrival register as soon as the Imam begins the khutbah."
@@ -402,7 +402,7 @@ window.SALAH_SHARH_EN = {
   },
   jumuah_4_after: {
     source: "Imam al-Nawawi, Al-Minhaj fi Sharh Sahih Muslim (881); Ibn Taymiyyah's reconciliation",
-    explanation: "Imam al-Nawawi notes that Abu Hurairah reported 4 rak'ahs after Jumu'ah while Ibn Umar reported the Prophet (ﷺ) praying 2 rak'ahs at home. Scholars reconcile both cleanly: praying 4 rak'ahs (2 + 2) if staying in the masjid, or 2 rak'ahs if praying at home—and praying 4 in either case achieves the fuller reward.",
+    explanation: "Imam al-Nawawi notes that Abu Hurairah reported 4 rak'ahs after Jumu'ah while Ibn Umar reported the Prophet (ﷺ) praying 2 rak'ahs at home. Scholars reconcile both cleanly: praying 4 rak'ahs (2 + 2) if staying in the masjid, or 2 rak'ahs if praying at home, and praying 4 in either case achieves the fuller reward.",
     points: [
       "4 rak'ahs (in two pairs) in the masjid, or 2 rak'ahs at home.",
       "Completes the weekly Friday worship with emphasized Sunnah."

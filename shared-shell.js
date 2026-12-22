@@ -40,7 +40,7 @@
         topics: "Topical Verses"
       },
       resultsOf: "{shown} of {total} entries",
-      footerNote: "Mizan al-Salah — unified Islamic sanctuary combining authentic Salah hadith & classical Sharh, Juz 'Amma, prophetic and life-milestone duas, 99 Names of Allah, 25 prophets, Qur'anic parables, and topical verses."
+      footerNote: "Mizan al-Salah: unified Islamic sanctuary combining authentic Salah hadith & classical Sharh, Juz 'Amma, prophetic and life-milestone duas, 99 Names of Allah, 25 prophets, Qur'anic parables, and topical verses."
     },
     bn: {
       dir: "ltr",
@@ -62,7 +62,7 @@
         topics: "বিষয়ভিত্তিক আয়াত"
       },
       resultsOf: "মোট {total}টির মধ্যে {shown}টি",
-      footerNote: "মিযানুস সালাহ — সহিহ হাদিস, প্রামাণ্য শরাহ, জুয আম্মা, নবীদের দোয়া, আল্লাহর ৯৯ নাম ও কুরআনের সংকলনের একীভূত ইসলামি লাইব্রেরি।"
+      footerNote: "মিযানুস সালাহ: সহিহ হাদিস, প্রামাণ্য শরাহ, জুয আম্মা, নবীদের দোয়া, আল্লাহর ৯৯ নাম ও কুরআনের সংকলনের একীভূত ইসলামি লাইব্রেরি।"
     },
     ur: {
       dir: "rtl",
@@ -84,7 +84,7 @@
         topics: "موضوعاتی آیات"
       },
       resultsOf: "کل {total} میں سے {shown} نتائج",
-      footerNote: "میزانُ الصلاۃ — مستند احادیث، معتبر شروح، جزء عمّ، انبیاء کی دعائیں، اسماء الحسنیٰ اور قرآنی مجموعوں کا یکجا ذخیرہ۔"
+      footerNote: "میزانُ الصلاۃ: مستند احادیث، معتبر شروح، جزء عمّ، انبیاء کی دعائیں، اسماء الحسنیٰ اور قرآنی مجموعوں کا یکجا ذخیرہ۔"
     },
     hi: {
       dir: "ltr",
@@ -106,7 +106,7 @@
         topics: "विषयवार आयतें"
       },
       resultsOf: "कुल {total} में से {shown} परिणाम",
-      footerNote: "मीज़ान-उस-सलाह — प्रामाणिक हदीस, क्लासिकल शरह, जुज़ अम्मा, नबियों की दुआएँ, अल्लाह के 99 नाम और क़ुरआनी संकलन का एकीकृत मंच।"
+      footerNote: "मीज़ान-उस-सलाह: प्रामाणिक हदीस, क्लासिकल शरह, जुज़ अम्मा, नबियों की दुआएँ, अल्लाह के 99 नाम और क़ुरआनी संकलन का एकीकृत मंच।"
     }
   };
 

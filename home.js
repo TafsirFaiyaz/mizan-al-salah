@@ -83,7 +83,7 @@
     const link = document.getElementById("dailySpotlight");
     if (link) link.setAttribute("href", item.href);
     const nameEl = document.getElementById("spotlightTranslit");
-    if (nameEl) nameEl.textContent = `${item.translit} — ${item.meaning} (#${item.num})`;
+    if (nameEl) nameEl.textContent = `${item.translit}: ${item.meaning} (#${item.num})`;
     const arEl = document.getElementById("spotlightArabic");
     if (arEl) arEl.textContent = item.arabic;
   }
@@ -132,7 +132,7 @@
         title: { en: "Salah Virtues, Rak'ah Breakdown & Sharh", bn: "প্রতিটি রাকাতের সহিহ হাদিস ও প্রামাণ্য শরাহ", ur: "ہر رکعت کی مستند احادیث اور معتبر شرح", hi: "हर रकात की सहीह हदीस व प्रामाणिक शरह" },
         arabic: "مِيزَانُ الصَّلَاة",
         desc: {
-          en: "Every Sunnah, Fard, Nafl, and Witr unit across the 5 daily prayers and 10 extra prayers—with classical commentary in 4 languages and a 12-Rawatib tracker.",
+          en: "Every Sunnah, Fard, Nafl, and Witr unit across the 5 daily prayers and 10 extra prayers, with classical commentary in 4 languages and a 12-Rawatib tracker.",
           bn: "পাঁচ ওয়াক্তের প্রতিটি সুন্নাত, ফরজ ও নফল এবং দুহা-তাহাজ্জুদসহ ১০টি অতিরিক্ত নামাজের রাকাতভিত্তিক বিশ্লেষণ, ৪ ভাষায় প্রামাণ্য শরাহ ও ১২ রাওয়াতিব ট্র্যাকার।",
           ur: "پانچ وقت کی ہر سنت، فرض و نفل اور چاشت و تہجد سمیت 10 نوافل کی رکعت وار تفصیل، 4 زبانوں میں مستند شرح اور 12 رواتب ٹریکر۔",
           hi: "पाँच वक़्त की हर सुन्नत, फ़र्ज़ व नफ़्ल तथा दुहा-तहज्जुद सहित 10 नवाफ़िल का रकात-वार विवरण, 4 भाषाओं में शरह और 12 रवातिब ट्रैकर।"
@@ -154,11 +154,11 @@
         wide: true,
         accent: "featured-gold",
         kicker: { en: "Al-Qur'an · 30th Juz", bn: "আল-কুরআন · ৩০তম পারা", ur: "القرآن · تیسواں پارہ", hi: "अल-क़ुरआन · 30वाँ पारा" },
-        title: { en: "Juz 'Amma — All 37 Surahs", bn: "জুয আম্মা — সম্পূর্ণ ৩৭টি সূরা", ur: "جزء عمّ — مکمل 37 سورتیں", hi: "जुज़ अम्मा — सभी 37 सूरतें" },
+        title: { en: "Juz 'Amma: All 37 Surahs", bn: "জুয আম্মা: সম্পূর্ণ ৩৭টি সূরা", ur: "جزء عمّ: مکمل 37 سورتیں", hi: "जुज़ अम्मा: सभी 37 सूरतें" },
         arabic: "جُزْءُ عَمَّ",
         desc: {
           en: "Surahs 78 to 114 in full vocalized Arabic, verse-by-verse English translation, Makki/Madani context, and reflection notes.",
-          bn: "সূরা আন-নাবা থেকে আন-নাস পর্যন্ত ৩৭টি সূরা—সম্পূর্ণ আরবি, অনুবাদ ও সংক্ষিপ্ত শিক্ষাসহ।",
+          bn: "সূরা আন-নাবা থেকে আন-নাস পর্যন্ত ৩৭টি সূরা, সম্পূর্ণ আরবি, অনুবাদ ও সংক্ষিপ্ত শিক্ষাসহ।",
           ur: "سورۃ النبأ سے سورۃ الناس تک مکمل 37 سورتیں اعراب، ترجمے اور مختصر تدبر کے ساتھ۔",
           hi: "सूरह अन-नबा से अन-नास तक सभी 37 सूरतें पूर्ण अरबी, अनुवाद और चिंतन के साथ।"
         },
@@ -179,8 +179,8 @@
         title: { en: "Duas of the Prophets", bn: "নবীদের ৫৫টি দোয়া", ur: "انبیاء کی 55 دعائیں", hi: "नबियों की 55 दुआएँ" },
         arabic: "دَعَوَاتُ الأَنْبِيَاء",
         desc: {
-          en: "Fifty-five authentic supplications from 13 prophets—Adam, Nuh, Ibrahim, Yusuf, Musa, Yunus, Ayyub, and Muhammad (ﷺ).",
-          bn: "১৩ জন নবীর ৫৫টি দোয়া—আরবি, উচ্চারণ, অর্থ, প্রেক্ষাপট ও শিক্ষাসহ।",
+          en: "Fifty-five authentic supplications from 13 prophets: Adam, Nuh, Ibrahim, Yusuf, Musa, Yunus, Ayyub, and Muhammad (ﷺ).",
+          bn: "১৩ জন নবীর ৫৫টি দোয়া, আরবি, উচ্চারণ, অর্থ, প্রেক্ষাপট ও শিক্ষাসহ।",
           ur: "13 انبیاء کی 55 مستند دعائیں عربی، تلفظ، ترجمہ اور پس منظر کے ساتھ۔",
           hi: "13 पैग़ंबरों की 55 प्रामाणिक दुआएँ अरबी, उच्चारण, अर्थ और संदर्भ सहित।"
         },
@@ -219,7 +219,7 @@
         title: { en: "The 99 Names of Allah", bn: "আল্লাহর ৯৯টি সুন্দর নাম", ur: "اللہ کے 99 نام", hi: "अल्लाह के 99 नाम" },
         arabic: "أَسْمَاءُ اللَّهِ الْحُسْنَى",
         desc: {
-          en: "Every Beautiful Name in Arabic with transliteration, meaning, and reflection—searchable and numbered 1 to 99.",
+          en: "Every Beautiful Name in Arabic with transliteration, meaning, and reflection, searchable and numbered 1 to 99.",
           bn: "আরবি, উচ্চারণ, অর্থ ও তাৎপর্যসহ আল্লাহর ৯৯টি গুণবাচক নাম।",
           ur: "اللہ کے ننانوے اسماء الحسنیٰ عربی، تلفظ، معنی اور تدبر کے ساتھ۔",
           hi: "अल्लाह के सभी 99 सुंदर नाम अरबी, उच्चारण, अर्थ और चिंतन सहित।"
@@ -260,10 +260,10 @@
         title: { en: "Parables of the Qur'an", bn: "কুরআনের ২৩টি উপমা", ur: "قرآنی امثال (23)", hi: "क़ुरआन की 23 मिसालें" },
         arabic: "أَمْثَالُ الْقُرْآن",
         desc: {
-          en: "The good tree, the mirage, darkness in the deep sea, and the spider's house—vivid verses with reflection.",
-          bn: "উত্তম বৃক্ষ, মরীচিকা, গভীর সাগরের অন্ধকার ও মাকড়সার ঘর—কুরআনের ২৩টি জীবন্ত উপমা ও শিক্ষা।",
-          ur: "پاکیزہ درخت، سراب، گہرے سمندر کی تاریکیاں اور مکڑی کا گھر—23 قرآنی امثال۔",
-          hi: "अच्छा वृक्ष, मृगतृष्णा, गहरे सागर का अंधकार और मकड़ी का घर—23 क़ुरआनी मिसालें।"
+          en: "The good tree, the mirage, darkness in the deep sea, and the spider's house: vivid verses with reflection.",
+          bn: "উত্তম বৃক্ষ, মরীচিকা, গভীর সাগরের অন্ধকার ও মাকড়সার ঘর: কুরআনের ২৩টি জীবন্ত উপমা ও শিক্ষা।",
+          ur: "پاکیزہ درخت، سراب، گہرے سمندر کی تاریکیاں اور مکڑی کا گھر: 23 قرآنی امثال۔",
+          hi: "अच्छा वृक्ष, मृगतृष्णा, गहरे सागर का अंधकार और मकड़ी का घर: 23 क़ुरआनी मिसालें।"
         },
         count: "23 Parables · 6 Themes",
         ctaHref: "quranic-parables.html",
@@ -280,9 +280,9 @@
         arabic: "مَوَاضِيعُ الْقُرْآن",
         desc: {
           en: "Fifty essential verses organized by what you are living through: patience, gratitude, provision, mercy, and forgiveness.",
-          bn: "সবর, শোকর, রিজিক, রহমত ও মাগফিরাত—পাঁচটি বিষয়ে ৫০টি নির্বাচিত আয়াত ও সংক্ষিপ্ত ব্যাখ্যা।",
-          ur: "صبر، شکر، رزق، رحمت اور مغفرت—پانچ موضوعات پر 50 منتخب آیات اور تدبر۔",
-          hi: "सब्र, शुक्र, रिज़्क़, रहमत और मग़फ़िरत—पाँच विषयों पर 50 चुनिंदा आयतें और चिंतन।"
+          bn: "সবর, শোকর, রিজিক, রহমত ও মাগফিরাত: পাঁচটি বিষয়ে ৫০টি নির্বাচিত আয়াত ও সংক্ষিপ্ত ব্যাখ্যা।",
+          ur: "صبر، شکر، رزق، رحمت اور مغفرت: پانچ موضوعات پر 50 منتخب آیات اور تدبر۔",
+          hi: "सब्र, शुक्र, रिज़्क़, रहमत और मग़फ़िरत: पाँच विषयों पर 50 चुनिंदा आयतें और चिंतन।"
         },
         count: "50 Verses · 5 Themes",
         ctaHref: "topical-verse-index.html",

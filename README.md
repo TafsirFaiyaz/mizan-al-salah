@@ -17,13 +17,13 @@ Published via GitHub Pages at: **https://tafsirfaiyaz.github.io/mizan-al-salah/*
 
 ### 2. Islamic Study Library (7 Integrated Collections)
 All seven collections share the exact same Light Parchment / Dark Midnight Sanctuary theme, sticky navigation, Arabic text toggle, live search, and print-ready booklet styles:
-- `duas-of-the-prophets.html` — 55 Qur'anic supplications across 14 prophets
-- `duas-life-milestones.html` — 27 duas across 8 life milestones
-- `99-names-of-allah.html` — All 99 Beautiful Names of Allah (Asma ul-Husna)
-- `juz-amma.html` — Complete Juz 'Amma (Surahs 78–114) with full Arabic, translation, themes, and lessons
-- `25-prophets.html` — Chronological timeline of all 25 prophets named in the Qur'an
-- `quranic-parables.html` — 23 Qur'anic parables (*Amthal*) across 6 themes
-- `topical-verse-index.html` — 50 verses across patience, gratitude, provision, mercy, and forgiveness
+- `duas-of-the-prophets.html`: 55 Qur'anic supplications across 14 prophets
+- `duas-life-milestones.html`: 27 duas across 8 life milestones
+- `99-names-of-allah.html`: All 99 Beautiful Names of Allah (Asma ul-Husna)
+- `juz-amma.html`: Complete Juz 'Amma (Surahs 78–114) with full Arabic, translation, themes, and lessons
+- `25-prophets.html`: Chronological timeline of all 25 prophets named in the Qur'an
+- `quranic-parables.html`: 23 Qur'anic parables (*Amthal*) across 6 themes
+- `topical-verse-index.html`: 50 verses across patience, gratitude, provision, mercy, and forgiveness
 
 ## Local Usage
 

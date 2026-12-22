@@ -1,5 +1,5 @@
 /* ============================================================
-   Mizan al-Salah · Islamic Study Library — Unified Collection Styles
+   Mizan al-Salah · Islamic Study Library: Unified Collection Styles
    Inherits Light Parchment & Dark Midnight Sanctuary variables from styles.css
    ============================================================ */
 
@@ -232,8 +232,7 @@ html[dir="rtl"] .lib-search-input-wrap input {
 }
 
 /* Chips (Prophets, Surahs, 99 Names) */
-.chips,
-.index-grid {
+.chips.index-grid {
   display: flex;
   flex-wrap: wrap;
   gap: 7px;
@@ -301,8 +300,7 @@ section.summary {
   scroll-margin-top: 132px;
 }
 
-.block-head,
-.prophet-head {
+.block-head.prophet-head {
   display: flex;
   align-items: baseline;
   gap: 0.85rem;
@@ -312,8 +310,7 @@ section.summary {
   border-bottom: 2px solid var(--border);
 }
 
-.block-head .num,
-.prophet-head .num {
+.block-head .num.prophet-head .num {
   font-family: "Cormorant Garamond", Georgia, serif;
   font-weight: 700;
   color: var(--gold);
@@ -321,8 +318,7 @@ section.summary {
   letter-spacing: 0.06em;
 }
 
-.block-head h2,
-.prophet-head h2,
+.block-head h2.prophet-head h2,
 section.summary h2 {
   font-family: "Cormorant Garamond", Georgia, serif;
   font-weight: 700;
@@ -330,17 +326,14 @@ section.summary h2 {
   color: var(--text);
 }
 
-.block-head .ar,
-.prophet-head .arabic {
+.block-head .ar.prophet-head .arabic {
   margin-inline-start: auto;
   font-family: "Amiri", serif;
   font-size: 1.55rem;
   color: var(--gold);
 }
 
-.block-intro,
-.prophet-intro,
-.summary .lead {
+.block-intro.prophet-intro.summary .lead {
   color: var(--text-muted);
   font-size: 0.94rem;
   margin: 0.45rem 0 1.25rem;
@@ -358,8 +351,7 @@ section.summary h2 {
   font-weight: 700;
 }
 
-.group-head::before,
-.group-head::after {
+.group-head::before.group-head::after {
   content: "";
   flex: 1;
   height: 1px;
@@ -393,15 +385,13 @@ article.name.hidden {
   display: none;
 }
 
-.card-head,
-.dua-head {
+.card-head.dua-head {
   display: flex;
   gap: 1rem;
   align-items: flex-start;
 }
 
-.card-num,
-.badge {
+.card-num.badge {
   flex: 0 0 auto;
   min-width: 38px;
   height: 38px;
@@ -418,8 +408,7 @@ article.name.hidden {
   font-family: "Cormorant Garamond", Georgia, serif;
 }
 
-.card-titles,
-.dua-head .titles {
+.card-titles.dua-head .titles {
   flex: 1;
   min-width: 0;
 }
@@ -449,9 +438,7 @@ article.dua h3 {
 }
 
 /* Arabic, Transliteration, Meaning */
-.arabic,
-.arabic .text,
-.n-arabic {
+.arabic.arabic .text.n-arabic {
   font-family: "Amiri", "Traditional Arabic", serif;
   font-size: var(--arabic-size, 24px);
   line-height: 2.15;
@@ -513,8 +500,7 @@ article.dua .block {
   margin-top: 0.85rem;
 }
 
-.meaning,
-.meaning .text {
+.meaning.meaning .text {
   font-family: "Cormorant Garamond", Georgia, serif;
   font-size: 1.24rem;
   font-style: italic;
@@ -540,8 +526,7 @@ article.dua .block {
   vertical-align: 0.25em;
 }
 
-.body,
-.why .text {
+.body.why .text {
   font-size: 0.94rem;
   color: var(--text-muted);
   margin-top: 0.7rem;
@@ -556,8 +541,7 @@ article.dua .block {
   margin: 0.9rem 0 0.3rem;
 }
 
-article.dua .block .label,
-.callout .label {
+article.dua .block .label.callout .label {
   margin-top: 0;
 }
 
@@ -588,8 +572,7 @@ ul.themes li::before {
 /* Callouts & Reflections */
 .callout,
 article.dua .lesson,
-article.dua .context,
-.aside {
+article.dua .context.aside {
   border-radius: 10px;
   padding: 0.85rem 1.05rem;
   margin-top: 0.9rem;
@@ -619,8 +602,7 @@ article.dua .context .label {
   color: var(--gold);
 }
 
-.callout.note,
-.aside {
+.callout.note.aside {
   border-inline-start: 3px solid var(--border-strong);
   background: var(--bg-soft);
 }
@@ -928,14 +910,12 @@ article.name .reflection {
     gap: 0.6rem;
   }
 
-  .block-head h2,
-  .prophet-head h2,
+  .block-head h2.prophet-head h2,
   section.summary h2 {
     font-size: 1.55rem;
   }
 
-  .block-head .ar,
-  .prophet-head .arabic {
+  .block-head .ar.prophet-head .arabic {
     margin-inline-start: 0;
     font-size: 1.35rem;
   }
@@ -946,14 +926,12 @@ article.name .reflection {
     padding: 1rem 1.05rem;
   }
 
-  .card-head,
-  .dua-head,
+  .card-head.dua-head,
   article.name {
     gap: 0.7rem;
   }
 
-  .card-num,
-  .badge {
+  .card-num.badge {
     min-width: 34px;
     height: 34px;
     font-size: 0.9rem;
@@ -964,8 +942,7 @@ article.name .reflection {
     font-size: 1.24rem;
   }
 
-  .arabic,
-  .arabic .text {
+  .arabic.arabic .text {
     font-size: clamp(1.22rem, 5.2vw, 1.48rem);
     line-height: 2;
     overflow-wrap: break-word;
@@ -1020,14 +997,7 @@ article.name .reflection {
     margin: 12mm;
   }
 
-  .site-header,
-  .collection-bar,
-  .mobile-page-bar,
-  .mobile-nav-backdrop,
-  .lib-search-bar,
-  .backtop,
-  .geo-pattern,
-  .site-footer {
+  .site-header.collection-bar.mobile-page-bar.mobile-nav-backdrop.lib-search-bar.backtop.geo-pattern.site-footer {
     display: none !important;
   }
 
@@ -1049,8 +1019,7 @@ article.name .reflection {
 
   article.card,
   article.dua,
-  article.name,
-  .tl-item {
+  article.name.tl-item {
     break-inside: avoid;
     box-shadow: none;
   }
