@@ -3,69 +3,6 @@
    Inherits Light Parchment & Dark Midnight Sanctuary variables from styles.css
    ============================================================ */
 
-/* Secondary Library Navigation Strip */
-.library-subnav {
-  background: color-mix(in srgb, var(--surface) 92%, transparent);
-  border-bottom: 1px solid var(--border);
-  position: sticky;
-  top: 71px;
-  z-index: 35;
-  backdrop-filter: blur(10px);
-}
-
-.library-subnav-inner {
-  width: min(1220px, 92vw);
-  margin: 0 auto;
-  padding: 0.5rem 0;
-  display: flex;
-  align-items: center;
-  gap: 0.4rem;
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-
-.library-subnav-inner::-webkit-scrollbar {
-  display: none;
-}
-
-.subnav-link {
-  text-decoration: none;
-  color: var(--text-muted);
-  font-size: 0.8rem;
-  font-weight: 600;
-  padding: 0.36rem 0.78rem;
-  border-radius: 999px;
-  border: 1px solid var(--border);
-  background: var(--bg);
-  white-space: nowrap;
-  transition: all 0.18s ease;
-}
-
-.subnav-link:hover {
-  border-color: var(--emerald);
-  color: var(--emerald);
-}
-
-.subnav-link.active {
-  background: var(--emerald);
-  border-color: var(--emerald);
-  color: #ffffff;
-}
-
-[data-theme="dark"] .subnav-link.active {
-  color: #08120e;
-}
-
-.subnav-link.home-link {
-  background: var(--gold-soft);
-  border-color: var(--gold-border);
-  color: var(--gold);
-}
-
-.subnav-link.home-link:hover {
-  border-color: var(--gold);
-}
-
 /* Main Library Container */
 .lib-wrap {
   position: relative;
@@ -945,31 +882,135 @@ article.name .reflection {
   transform: translateY(-2px);
 }
 
-@media (max-width: 720px) {
-  .library-subnav {
-    top: 112px;
-  }
-
-  .lib-wrap {
-    padding: 0 14px 90px;
-  }
-
+@media (max-width: 899px) {
+  section.block,
+  section.prophet,
+  section.group,
+  section.summary,
   article.card,
   article.dua,
   article.name {
-    padding: 1.05rem;
+    scroll-margin-top: 74px;
+  }
+}
+
+@media (max-width: 720px) {
+  .lib-wrap {
+    padding: 0 14px 86px;
   }
 
-  .card-head,
-  .dua-head,
-  article.name {
-    flex-direction: column;
-    gap: 0.65rem;
+  .lib-hero {
+    padding: 1.85rem 0 1.25rem;
+  }
+
+  .lib-hero h1 {
+    font-size: clamp(1.75rem, 7vw, 2.35rem);
+  }
+
+  .lib-hero .arabic-title {
+    font-size: 1.55rem;
+  }
+
+  .lib-hero .lede {
+    font-size: 0.94rem;
+  }
+
+  .lib-search-input-wrap input {
+    font-size: 16px;
+  }
+
+  .notes {
+    padding: 1rem 1.15rem;
+  }
+
+  .toc-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.6rem;
+  }
+
+  .block-head h2,
+  .prophet-head h2,
+  section.summary h2 {
+    font-size: 1.55rem;
   }
 
   .block-head .ar,
   .prophet-head .arabic {
     margin-inline-start: 0;
+    font-size: 1.35rem;
+  }
+
+  article.card,
+  article.dua,
+  article.name {
+    padding: 1rem 1.05rem;
+  }
+
+  .card-head,
+  .dua-head,
+  article.name {
+    gap: 0.7rem;
+  }
+
+  .card-num,
+  .badge {
+    min-width: 34px;
+    height: 34px;
+    font-size: 0.9rem;
+  }
+
+  article.card h3,
+  article.dua h3 {
+    font-size: 1.24rem;
+  }
+
+  .arabic,
+  .arabic .text {
+    font-size: clamp(1.22rem, 5.2vw, 1.48rem);
+    line-height: 2;
+    overflow-wrap: break-word;
+  }
+
+  .surah-text {
+    font-size: clamp(1.25rem, 5.4vw, 1.48rem);
+    line-height: 2.18;
+  }
+
+  .n-arabic {
+    font-size: 1.6rem;
+  }
+
+  article.card .arabic,
+  article.dua .block.arabic {
+    padding: 0.75rem 0.9rem;
+  }
+
+  .timeline {
+    padding-inline-start: 20px;
+  }
+
+  .timeline::before {
+    inset-inline-start: 6px;
+  }
+
+  .tl-item::before {
+    inset-inline-start: -18px;
+    width: 10px;
+    height: 10px;
+    top: 20px;
+  }
+
+  .backtop {
+    inset-inline-end: 16px;
+    bottom: 16px;
+    width: 44px;
+    height: 44px;
+  }
+}
+
+@media (max-width: 460px) {
+  .toc-grid {
+    grid-template-columns: 1fr;
   }
 }
 
@@ -980,7 +1021,9 @@ article.name .reflection {
   }
 
   .site-header,
-  .library-subnav,
+  .collection-bar,
+  .mobile-page-bar,
+  .mobile-nav-backdrop,
   .lib-search-bar,
   .backtop,
   .geo-pattern,

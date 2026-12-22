@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Salah Virtues, Authentic Hadith &amp; Classical Sharh — Mizan al-Salah</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <meta name="theme-color" content="#0F5132" />
+  <meta name="description" content="Unit-by-unit authentic hadith and classical Sharh (Fath al-Bari, Al-Minhaj, Tuhfat al-Ahwadhi) for every Sunnah, Fard, Nafl, and Witr prayer, plus 10 extra prayers and a 12-Rawatib tracker in English, Bangla, Urdu, and Hindi." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:wght@500;600;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="library.css" />
+</head>
+<body class="page-salah" data-show-bookmarks="true">
+  <div class="geo-pattern" aria-hidden="true"></div>
+  <div id="sharedHeaderMount"></div>
+
+  <main id="top">
+    <!-- Salah Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="bismillah arabic-text" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+          <h1 data-i18n="salahWorkbenchHeading">Unit-by-unit prayer breakdowns, Sharh &amp; tracker</h1>
+          <p class="hero-lead">
+            Explore every Sunnah before, Fard, Sunnah after, and Witr unit across all five daily prayers plus ten voluntary prayers—mapped directly to verified hadith and classical scholarly commentary in four languages.
+          </p>
+
+          <div class="hero-actions">
+            <div class="quick-search-wrap">
+              <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input id="heroSearchInput" type="search" data-i18n-placeholder="indexSearchPlaceholder" placeholder="Search hadith, reward, commentary, or prayer (e.g. Zuhr, Duha, House in Paradise, Fath al-Bari)..." autocomplete="off" />
+            </div>
+          </div>
+
+          <div class="hero-quick-chips" aria-label="Salah quick jumps">
+            <button type="button" class="qchip" data-jump-wakt="fajr">Fajr 2+2</button>
+            <button type="button" class="qchip" data-jump-wakt="zuhr">Zuhr 4+4+2</button>
+            <button type="button" class="qchip" data-jump-wakt="asr">Asr 4+4</button>
+            <button type="button" class="qchip" data-jump-wakt="maghrib">Maghrib 3+2</button>
+            <button type="button" class="qchip" data-jump-wakt="isha">Isha &amp; Witr</button>
+            <button type="button" class="qchip" data-jump-extra="duha">Salatul Duha</button>
+            <button type="button" class="qchip" data-jump-extra="tahajjud">Tahajjud</button>
+          </div>
+
+          <div class="hero-metrics">
+            <div class="metric">
+              <span class="metric-num">5</span>
+              <span class="metric-label" data-i18n="metricDaily">Daily Prayers</span>
+            </div>
+            <div class="metric">
+              <span class="metric-num">10</span>
+              <span class="metric-label" data-i18n="metricExtra">Extra &amp; Nawafil</span>
+            </div>
+            <div class="metric">
+              <span class="metric-num" id="totalHadithCount">61</span>
+              <span class="metric-label" data-i18n="metricCitations">Verified Citations</span>
+            </div>
+            <div class="metric">
+              <span class="metric-num">4</span>
+              <span class="metric-label">Languages</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 24-Hour Worship Rhythm + Rawatib Mini Progress -->
+        <aside class="cycle-card" aria-label="24-hour worship rhythm">
+          <div class="cycle-header">
+            <div>
+              <span class="eyebrow" data-i18n="cycleEyebrow">24-Hour Worship Rhythm</span>
+              <h2 class="cycle-title" id="currentWindowTitle">Daily Prayer Windows</h2>
+            </div>
+            <span class="live-clock" id="liveClock">--:--</span>
+          </div>
+          <p class="cycle-hint" id="currentWindowDesc">Select any time window below to jump directly to its rak'ah sequence and hadith rewards.</p>
+          <div class="cycle-strip" id="cycleStrip"></div>
+
+          <div class="rawatib-mini">
+            <div class="rawatib-mini-head">
+              <span data-i18n="miniRawatibLabel">Daily 12 Sunnah Rawatib Progress</span>
+              <strong id="miniRawatibText">0 / 12</strong>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="miniRawatibBar" style="width: 0%"></div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE SALAH & HADITH WORKBENCH -->
+    <section class="workbench-shell" id="salah-workbench">
+      <div class="container">
+        <div class="workbench-header">
+          <div>
+            <span class="eyebrow" data-i18n="salahWorkbenchEyebrow">Interactive Salah &amp; Hadith Workbench</span>
+            <h2 data-i18n="dailyHeading">Five daily prayers</h2>
+          </div>
+          <div class="workbench-tabs" role="tablist" aria-label="Salah sections">
+            <button class="wb-tab active" data-view="daily" type="button" data-i18n="navDaily">Five Daily Prayers</button>
+            <button class="wb-tab" data-view="extra" type="button" data-i18n="navExtra">Extra &amp; Nawafil</button>
+            <button class="wb-tab" data-view="search" type="button" data-i18n="navSearch">Hadith &amp; Sharh</button>
+            <button class="wb-tab" data-view="tracker" type="button">
+              <span data-i18n="navTracker">Rawatib Tracker</span>
+              <span class="nav-badge" id="navTrackerBadge">0/12</span>
+            </button>
+            <button class="wb-tab" data-view="benchmark" type="button" data-i18n="navBenchmark">Top 10 Analysis</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- VIEW 1: Five Daily Prayers -->
+      <section class="content-section view-panel active" id="view-daily">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <span class="eyebrow" data-i18n="dailyEyebrow">Step-by-step Wakt Architecture</span>
+              <h3 class="sub-section-title" data-i18n="dailyHeading">Five daily prayers</h3>
+            </div>
+            <div class="legend" aria-label="Rak'ah classification legend">
+              <span class="legend-item"><i class="dot dot-fard"></i> <span data-i18n="legendFard">Fard (Obligatory)</span></span>
+              <span class="legend-item"><i class="dot dot-rawatib"></i> <span data-i18n="legendRawatib">Sunnah Mu'akkadah (Rawatib)</span></span>
+              <span class="legend-item"><i class="dot dot-nafl"></i> <span data-i18n="legendNafl">Sunnah / Nafl</span></span>
+              <span class="legend-item"><i class="dot dot-wajib"></i> <span data-i18n="legendWajib">Witr (Night Seal)</span></span>
+            </div>
+          </div>
+
+          <div class="wakt-tabs" id="waktTabs" role="tablist" aria-label="Select daily prayer"></div>
+          <div class="wakt-stage" id="waktStage"></div>
+        </div>
+      </section>
+
+      <!-- VIEW 2: Extra & Voluntary Prayers (Nawafil) -->
+      <section class="content-section view-panel" id="view-extra">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <span class="eyebrow" data-i18n="extraEyebrow">Beyond the Five Daily Prayers</span>
+              <h3 class="sub-section-title" data-i18n="extraHeading">Extra &amp; voluntary prayers (Nawafil)</h3>
+            </div>
+            <div class="filter-pills" id="extraCategoryFilters">
+              <button class="filter-pill active" data-extra-cat="all" type="button" data-i18n="catAll">All (10)</button>
+              <button class="filter-pill" data-extra-cat="daytime" type="button" data-i18n="catDaytime">Morning &amp; Day</button>
+              <button class="filter-pill" data-extra-cat="night" type="button" data-i18n="catNight">Night &amp; Pre-Dawn</button>
+              <button class="filter-pill" data-extra-cat="situational" type="button" data-i18n="catSituational">Situational &amp; Weekly</button>
+            </div>
+          </div>
+
+          <div class="extra-layout">
+            <div class="extra-grid" id="extraGrid"></div>
+            <div class="extra-detail-panel" id="extraDetailPanel"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 3: Hadith Search & Master Index -->
+      <section class="content-section view-panel" id="view-search">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <span class="eyebrow" data-i18n="searchEyebrow">Primary Hadith &amp; Sharh Library</span>
+              <h3 class="sub-section-title" data-i18n="searchHeading">Searchable hadith index</h3>
+            </div>
+            <div class="reading-controls">
+              <label class="font-control">
+                <span data-i18n="arabicSizeLabel">Arabic size</span>
+                <input type="range" id="arabicSizeRange" min="18" max="32" value="23" />
+              </label>
+            </div>
+          </div>
+
+          <div class="search-toolbar">
+            <input type="search" id="indexSearchInput" data-i18n-placeholder="indexSearchPlaceholder" placeholder="Filter by keyword, reward, commentary, or narrator..." />
+            <select id="indexCollectionFilter" aria-label="Filter by collection">
+              <option value="all" data-i18n="allCollections">All Collections</option>
+              <option value="Sahih al-Bukhari">Sahih al-Bukhari</option>
+              <option value="Sahih Muslim">Sahih Muslim</option>
+              <option value="Jami' at-Tirmidhi">Jami' at-Tirmidhi</option>
+              <option value="Sunan Abi Dawud">Sunan Abi Dawud</option>
+              <option value="Sahih Ibn Khuzaymah">Sahih Ibn Khuzaymah</option>
+            </select>
+            <select id="indexGradeFilter" aria-label="Filter by authenticity grade">
+              <option value="all" data-i18n="allGrades">All Grades</option>
+              <option value="Sahih">Sahih</option>
+              <option value="Hasan Sahih">Hasan Sahih</option>
+              <option value="Hasan">Hasan</option>
+            </select>
+            <select id="indexTypeFilter" aria-label="Filter by prayer category">
+              <option value="all" data-i18n="allTypes">All Prayer Types</option>
+              <option value="fard" data-i18n="typeFard">Fard Units</option>
+              <option value="rawatib" data-i18n="typeRawatib">Sunnah Rawatib</option>
+              <option value="nafl" data-i18n="typeNafl">Sunnah / Nafl</option>
+              <option value="extra" data-i18n="typeExtra">Extra / Nawafil</option>
+            </select>
+          </div>
+
+          <p class="results-meta" id="indexResultsMeta"></p>
+          <div class="hadith-list" id="indexHadithList"></div>
+        </div>
+      </section>
+
+      <!-- VIEW 4: Daily 12 Sunnah Rawatib & Nawafil Tracker -->
+      <section class="content-section view-panel" id="view-tracker">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <span class="eyebrow" data-i18n="trackerEyebrow">Daily Practice Checklist</span>
+              <h3 class="sub-section-title" data-i18n="trackerHeading">Daily salah &amp; 12 Rawatib tracker</h3>
+            </div>
+            <button class="btn-secondary" id="resetTrackerBtn" type="button" data-i18n="resetToday">Reset Today's Log</button>
+          </div>
+
+          <div class="tracker-summary-grid">
+            <div class="summary-card">
+              <span class="summary-label" data-i18n="trackerGoalLabel">House in Jannah Goal (12 Rawatib)</span>
+              <div class="summary-value" id="trackerRawatibCount">0 / 12</div>
+              <div class="progress-track lg">
+                <div class="progress-fill" id="trackerRawatibBar" style="width: 0%"></div>
+              </div>
+              <p class="summary-note" id="trackerRawatibStatus"></p>
+            </div>
+            <div class="summary-card">
+              <span class="summary-label" data-i18n="trackerFardLabel">Total Fard Completed</span>
+              <div class="summary-value" id="trackerFardCount">0 / 17</div>
+              <div class="progress-track lg">
+                <div class="progress-fill emerald" id="trackerFardBar" style="width: 0%"></div>
+              </div>
+              <p class="summary-note" data-i18n="trackerFardNote">Five obligatory prayers equal the reward of fifty prayers (Sahih al-Bukhari 349).</p>
+            </div>
+            <div class="summary-card">
+              <span class="summary-label" data-i18n="trackerTotalLabel">Total Rak'ahs Logged Today</span>
+              <div class="summary-value" id="trackerTotalRakahs">0</div>
+              <p class="summary-note" id="trackerDateLabel"></p>
+            </div>
+          </div>
+
+          <div class="tracker-columns">
+            <div class="tracker-box">
+              <h3 data-i18n="trackerDailyTitle">Five daily prayers (Fard &amp; Rawatib)</h3>
+              <div id="trackerDailyList" class="tracker-list"></div>
+            </div>
+            <div class="tracker-box">
+              <h3 data-i18n="trackerExtraTitle">Extra voluntary prayers (Nawafil)</h3>
+              <div id="trackerExtraList" class="tracker-list"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 5: Top 10 Islamic Websites Analysis -->
+      <section class="content-section view-panel" id="view-benchmark">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <span class="eyebrow" data-i18n="benchmarkEyebrow">Design &amp; Content Research</span>
+              <h3 class="sub-section-title" data-i18n="benchmarkHeading">Analysis of the top 10 Islamic platforms</h3>
+            </div>
+          </div>
+          <p class="section-intro" data-i18n="benchmarkIntro">
+            Mizan al-Salah combines verified UX patterns from ten established Islamic web platforms.
+          </p>
+          <div class="benchmark-grid" id="benchmarkGrid"></div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <!-- Bookmarks Drawer Modal -->
+  <div class="drawer-backdrop" id="bookmarksDrawer" hidden>
+    <aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+      <div class="drawer-head">
+        <div>
+          <span class="eyebrow" data-i18n="drawerEyebrow">Personal Collection</span>
+          <h2 id="drawerTitle" data-i18n="drawerHeading">Saved hadiths</h2>
+        </div>
+        <button class="icon-btn" id="closeDrawerBtn" type="button" aria-label="Close saved hadiths">&times;</button>
+      </div>
+      <div class="drawer-body" id="bookmarksList"></div>
+    </aside>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <div id="sharedFooterMount"></div>
+
+  <script src="data/salahData.js"></script>
+  <script src="data/i18n.js"></script>
+  <script src="data/sharhEn.js"></script>
+  <script src="data/translations_bn.js"></script>
+  <script src="data/translations_ur.js"></script>
+  <script src="data/translations_hi.js"></script>
+  <script src="shared-shell.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

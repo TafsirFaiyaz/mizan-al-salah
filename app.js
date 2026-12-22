@@ -196,8 +196,6 @@
 
     // Re-render all dynamic sections
     renderCycleWidget();
-    renderDailySpotlight();
-    renderPortalBento();
     updateTrackerBadges();
     if (state.activeView === "daily") renderDailyView();
     if (state.activeView === "extra") renderExtraView();
@@ -216,7 +214,7 @@
   function applyArabicVisibility() {
     document.body.classList.toggle("hide-arabic", !state.showArabic);
     const btn = document.getElementById("toggleArabicBtn");
-    btn.setAttribute("aria-pressed", String(state.showArabic));
+    if (btn) btn.setAttribute("aria-pressed", String(state.showArabic));
     saveJSON(STORAGE_KEYS.arabic, state.showArabic);
   }
 
@@ -1136,11 +1134,13 @@
 
   // Bookmarks Drawer
   function updateBookmarkBadge() {
-    document.getElementById("bookmarkCount").textContent = String(state.bookmarks.length);
+    const el = document.getElementById("bookmarkCount");
+    if (el) el.textContent = String(state.bookmarks.length);
   }
 
   function renderBookmarksDrawer() {
     const listEl = document.getElementById("bookmarksList");
+    if (!listEl) return;
     const savedItems = ALL_HADITHS.filter((h) => state.bookmarks.includes(h.id));
     if (!savedItems.length) {
       listEl.innerHTML = `<div class="empty-state">${escapeHTML(t("drawerEmpty"))}</div>`;
@@ -1153,19 +1153,68 @@
     });
   }
 
+  function applyUrlParams() {
+    const params = new URLSearchParams(window.location.search);
+    const wakt = params.get("wakt");
+    const unit = params.get("unit");
+    const extra = params.get("extra");
+    const view = params.get("view");
+    const q = params.get("q");
+
+    if (wakt) {
+      const prayer = DATA.dailyPrayers.find((p) => p.id === wakt);
+      if (prayer) {
+        state.activeWaktId = prayer.id;
+        const matchedUnit = unit && prayer.units.find((u) => u.id === unit);
+        state.activeUnitId = matchedUnit ? matchedUnit.id : prayer.units[0].id;
+        state.activeView = "daily";
+      }
+    } else if (extra) {
+      const ex = DATA.extraPrayers.find((e) => e.id === extra);
+      if (ex) {
+        state.activeExtraCategory = "all";
+        state.activeExtraId = ex.id;
+        state.activeView = "extra";
+      }
+    } else if (view && ["daily", "extra", "search", "tracker", "benchmark"].includes(view)) {
+      state.activeView = view;
+    }
+
+    if (q) {
+      state.searchQuery = q;
+      const heroSearch = document.getElementById("heroSearchInput");
+      const indexSearch = document.getElementById("indexSearchInput");
+      if (heroSearch) heroSearch.value = q;
+      if (indexSearch) indexSearch.value = q;
+      if (!wakt && !extra) state.activeView = "search";
+    }
+  }
+
   // Initialization
   function init() {
-    document.getElementById("totalHadithCount").textContent = String(ALL_HADITHS.length);
+    const totalEl = document.getElementById("totalHadithCount");
+    if (totalEl) totalEl.textContent = String(ALL_HADITHS.length);
 
-    const savedTheme = loadJSON(STORAGE_KEYS.theme, "light");
-    applyTheme(savedTheme);
-    applyArabicVisibility();
+    applyUrlParams();
     updateBookmarkBadge();
 
-    // Language selector
-    const langSelect = document.getElementById("langSelect");
-    langSelect.addEventListener("change", (e) => {
-      applyLanguage(e.target.value);
+    // Sync with shared-shell.js events (language, bookmarks, arabic toggle)
+    window.addEventListener("mizan:langchange", (e) => {
+      const next = e.detail && e.detail.lang;
+      if (next) applyLanguage(next);
+      updateBookmarkBadge();
+    });
+
+    window.addEventListener("mizan:arabicchange", (e) => {
+      state.showArabic = Boolean(e.detail && e.detail.showArabic);
+      showToast(state.showArabic ? t("toastArabicShown") : t("toastArabicHidden"));
+    });
+
+    const drawer = document.getElementById("bookmarksDrawer");
+    window.addEventListener("mizan:openbookmarks", () => {
+      if (!drawer) return;
+      renderBookmarksDrawer();
+      drawer.hidden = false;
     });
 
     // Workbench tab buttons
@@ -1174,66 +1223,40 @@
     });
 
     // Hero quick chips
-    wireJumpButtons(document.querySelector(".hero-quick-chips"));
+    const quickChips = document.querySelector(".hero-quick-chips");
+    if (quickChips) wireJumpButtons(quickChips);
 
-    document.getElementById("brandHome").addEventListener("click", (e) => {
-      e.preventDefault();
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    });
+    const closeDrawerBtn = document.getElementById("closeDrawerBtn");
+    if (closeDrawerBtn && drawer) {
+      closeDrawerBtn.addEventListener("click", () => {
+        drawer.hidden = true;
+      });
+      drawer.addEventListener("click", (e) => {
+        if (e.target === drawer) drawer.hidden = true;
+      });
+    }
 
-    // Header toggles
-    document.getElementById("themeToggleBtn").addEventListener("click", () => {
-      const current = document.documentElement.getAttribute("data-theme");
-      applyTheme(current === "dark" ? "light" : "dark");
-    });
-
-    document.getElementById("toggleArabicBtn").addEventListener("click", () => {
-      state.showArabic = !state.showArabic;
-      applyArabicVisibility();
-      showToast(state.showArabic ? t("toastArabicShown") : t("toastArabicHidden"));
-    });
-
-    const drawer = document.getElementById("bookmarksDrawer");
-    document.getElementById("bookmarksBtn").addEventListener("click", () => {
-      renderBookmarksDrawer();
-      drawer.hidden = false;
-    });
-    document.getElementById("closeDrawerBtn").addEventListener("click", () => {
-      drawer.hidden = true;
-    });
-    drawer.addEventListener("click", (e) => {
-      if (e.target === drawer) drawer.hidden = true;
-    });
-
-    // Universal Hero Search (shows cross-site results across all 8 collections!)
+    // Salah Hero Search -> filters the Hadith & Sharh Index directly
     const heroSearch = document.getElementById("heroSearchInput");
     const indexSearch = document.getElementById("indexSearchInput");
-    const omniDropdown = document.getElementById("omniDropdown");
 
-    heroSearch.addEventListener("input", () => {
-      state.searchQuery = heroSearch.value;
-      indexSearch.value = heroSearch.value;
-      renderOmniDropdown(heroSearch.value);
-      if (state.activeView === "search") {
+    if (heroSearch && indexSearch) {
+      heroSearch.addEventListener("input", () => {
+        state.searchQuery = heroSearch.value;
+        indexSearch.value = heroSearch.value;
+        if (heroSearch.value.trim()) {
+          switchView("search", false);
+        } else if (state.activeView === "search") {
+          renderSearchIndex();
+        }
+      });
+
+      indexSearch.addEventListener("input", () => {
+        state.searchQuery = indexSearch.value;
+        heroSearch.value = indexSearch.value;
         renderSearchIndex();
-      }
-    });
-
-    heroSearch.addEventListener("focus", () => {
-      if (heroSearch.value.trim()) renderOmniDropdown(heroSearch.value);
-    });
-
-    document.addEventListener("click", (e) => {
-      if (omniDropdown && !e.target.closest(".quick-search-wrap")) {
-        omniDropdown.hidden = true;
-      }
-    });
-
-    indexSearch.addEventListener("input", () => {
-      state.searchQuery = indexSearch.value;
-      heroSearch.value = indexSearch.value;
-      renderSearchIndex();
-    });
+      });
+    }
 
     document.getElementById("indexCollectionFilter").addEventListener("change", (e) => {
       state.collectionFilter = e.target.value;
@@ -1270,13 +1293,14 @@
     });
 
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && !drawer.hidden) {
+      if (e.key === "Escape" && drawer && !drawer.hidden) {
         drawer.hidden = true;
       }
     });
 
-    // Apply initial language (triggers initial renders)
+    // Apply initial language and activate deep-linked view
     applyLanguage(state.lang);
+    switchView(state.activeView, false);
     setInterval(renderCycleWidget, 60000);
   }
 
