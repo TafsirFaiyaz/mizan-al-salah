@@ -814,7 +814,7 @@
         ctaAction: "daily",
         pills: [
           { label: "Fajr", jumpWakt: "fajr" },
-          { label: "Zuhr 4+4+2", jumpWakt: "zuhr" },
+          { label: "Zuhr", jumpWakt: "zuhr" },
           { label: "Asr", jumpWakt: "asr" },
           { label: "Maghrib", jumpWakt: "maghrib" },
           { label: "Isha & Witr", jumpWakt: "isha" },

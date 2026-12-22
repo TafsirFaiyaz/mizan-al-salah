@@ -141,7 +141,7 @@
         ctaHref: "salah.html",
         pills: [
           { label: "Fajr", href: "salah.html?wakt=fajr" },
-          { label: "Zuhr 4+4+2", href: "salah.html?wakt=zuhr" },
+          { label: "Zuhr", href: "salah.html?wakt=zuhr" },
           { label: "Asr", href: "salah.html?wakt=asr" },
           { label: "Maghrib", href: "salah.html?wakt=maghrib" },
           { label: "Isha & Witr", href: "salah.html?wakt=isha" },
