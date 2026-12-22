@@ -142,10 +142,7 @@
           <div class="container header-inner">
             <a href="index.html" class="brand">
               <span class="brand-emblem" aria-hidden="true">
-                <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M18 2L22.5 9.5L31 10L26.5 18L31 26L22.5 26.5L18 34L13.5 26.5L5 26L9.5 18L5 10L13.5 9.5L18 2Z" stroke="currentColor" stroke-width="1.6" />
-                  <circle cx="18" cy="18" r="5" stroke="currentColor" stroke-width="1.6" />
-                </svg>
+                <img src="favicon.svg" alt="" width="36" height="36" />
               </span>
               <span class="brand-text">
                 <span class="brand-title">${pack.brandTitle}</span>
@@ -154,8 +151,12 @@
             </a>
 
             <nav class="primary-nav" aria-label="Primary navigation">
-              <a class="nav-pill" href="index.html">${pack.navSalah}</a>
-              <a class="nav-pill active" href="index.html#library">${pack.navLibrary}</a>
+              <a class="nav-pill" href="index.html#explore-hub">${pack.navLibrary}</a>
+              <a class="nav-pill" href="index.html#salah-workbench">${pack.navSalah}</a>
+              <a class="nav-pill ${currentPage === "juz-amma.html" ? "active" : ""}" href="juz-amma.html">Juz 'Amma</a>
+              <a class="nav-pill ${currentPage === "duas-of-the-prophets.html" || currentPage === "duas-life-milestones.html" ? "active" : ""}" href="duas-of-the-prophets.html">Duas</a>
+              <a class="nav-pill ${currentPage === "99-names-of-allah.html" ? "active" : ""}" href="99-names-of-allah.html">99 Names</a>
+              <a class="nav-pill ${currentPage === "25-prophets.html" ? "active" : ""}" href="25-prophets.html">25 Prophets</a>
             </nav>
 
             <div class="header-controls">
@@ -222,8 +223,8 @@
               <p class="footer-note">${pack.footerNote}</p>
             </div>
             <div class="footer-links">
-              <a href="index.html">${pack.navSalah}</a>
-              <a href="index.html#library">${pack.navLibrary}</a>
+              <a href="index.html#explore-hub">${pack.navLibrary}</a>
+              <a href="index.html#salah-workbench">${pack.navSalah}</a>
               <a href="https://sunnah.com" target="_blank" rel="noopener noreferrer">Sunnah.com</a>
               <a href="https://quran.com" target="_blank" rel="noopener noreferrer">Quran.com</a>
             </div>

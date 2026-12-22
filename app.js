@@ -2,6 +2,7 @@
   "use strict";
 
   const DATA = window.SALAH_DATA;
+  const PORTAL = window.PORTAL_DATA || { featuredNames: [], quickIndex: [] };
   const I18N = window.SALAH_I18N;
   const SHARH_EN = window.SALAH_SHARH_EN;
   const LOCALES = {
@@ -195,12 +196,13 @@
 
     // Re-render all dynamic sections
     renderCycleWidget();
+    renderDailySpotlight();
+    renderPortalBento();
     updateTrackerBadges();
     if (state.activeView === "daily") renderDailyView();
     if (state.activeView === "extra") renderExtraView();
     if (state.activeView === "search") renderSearchIndex();
     if (state.activeView === "tracker") renderTrackerView();
-    if (state.activeView === "library") renderLibraryHub();
     if (state.activeView === "benchmark") renderBenchmarks();
     const drawer = document.getElementById("bookmarksDrawer");
     if (drawer && !drawer.hidden) renderBookmarksDrawer();
@@ -218,10 +220,10 @@
     saveJSON(STORAGE_KEYS.arabic, state.showArabic);
   }
 
-  // Navigation
-  function switchView(viewName) {
+  // Navigation inside the Salah Workbench
+  function switchView(viewName, scrollToWorkbench) {
     state.activeView = viewName;
-    document.querySelectorAll(".nav-pill").forEach((btn) => {
+    document.querySelectorAll(".wb-tab").forEach((btn) => {
       btn.classList.toggle("active", btn.dataset.view === viewName);
     });
     document.querySelectorAll(".view-panel").forEach((panel) => {
@@ -232,8 +234,12 @@
     if (viewName === "extra") renderExtraView();
     if (viewName === "search") renderSearchIndex();
     if (viewName === "tracker") renderTrackerView();
-    if (viewName === "library") renderLibraryHub();
     if (viewName === "benchmark") renderBenchmarks();
+
+    if (scrollToWorkbench) {
+      const wb = document.getElementById("salah-workbench");
+      if (wb && wb.scrollIntoView) wb.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
   }
 
   // 24-Hour Cycle Widget
@@ -766,123 +772,350 @@
     });
   }
 
-  const LIBRARY_BOOKS = [
-    {
-      href: "duas-of-the-prophets.html",
-      kicker: { en: "Supplication", bn: "দোয়া", ur: "دعائیں", hi: "दुआ" },
-      title: { en: "Duas of the Prophets", bn: "নবীদের দোয়া", ur: "انبیاء کی دعائیں", hi: "नबियों की दुआएँ" },
-      arabic: "أَدْعِيَةُ الْأَنْبِيَاء",
-      desc: {
-        en: "Supplications of the prophets in ease, danger, grief, and gratitude — with Arabic, transliteration, meaning, and context.",
-        bn: "সুখ, বিপদ, শোক ও কৃতজ্ঞতার মুহূর্তে নবীদের দোয়াসমূহ — আরবি, উচ্চারণ, অর্থ ও প্রেক্ষাপটসহ।",
-        ur: "آسانی، آزمائش، غم اور شکر کے مواقع پر انبیاء کی دعائیں — عربی، تلفظ، ترجمہ اور پس منظر کے ساتھ۔",
-        hi: "सुख, संकट, दुःख और कृतज्ञता के समय नबियों की दुआएँ — अरबी, उच्चारण, अर्थ और संदर्भ सहित।"
-      },
-      meta: "55 duas · 14 prophets"
-    },
-    {
-      href: "duas-life-milestones.html",
-      kicker: { en: "Supplication", bn: "জীবনের দোয়া", ur: "مراحلِ حیات", hi: "जीवन के पड़ाव" },
-      title: { en: "Duas for Life Milestones", bn: "জীবনের নানা পর্যায়ের দোয়া", ur: "زندگی کے مراحل کی دعائیں", hi: "जीवन के पड़ावों की दुआएँ" },
-      arabic: "أَدْعِيَةُ مَنَازِلِ الْحَيَاة",
-      desc: {
-        en: "Marriage, pregnancy, a newborn, exams, illness, grief, debt, and travel — authentic words for every turning point.",
-        bn: "বিবাহ, গর্ভাবস্থা, নবজাতক, পরীক্ষা, অসুস্থতা, শোক, ঋণ ও সফরের প্রামাণ্য দোয়াসমূহ।",
-        ur: "نکاح، ولادت، امتحانات، بیماری، غم، قرض اور سفر کے لیے مسنون دعائیں۔",
-        hi: "विवाह, गर्भावस्था, नवजात, परीक्षा, बीमारी, दुःख, क़र्ज़ और यात्रा के लिए प्रामाणिक दुआएँ।"
-      },
-      meta: "27 duas · 8 situations"
-    },
-    {
-      href: "99-names-of-allah.html",
-      kicker: { en: "Asma ul-Husna", bn: "আসমাউল হুসনা", ur: "اسماء الحسنیٰ", hi: "अस्मा-उल-हुस्ना" },
-      title: { en: "The 99 Names of Allah", bn: "আল্লাহর ৯৯টি সুন্দর নাম", ur: "اللہ کے 99 نام", hi: "अल्लाह के 99 नाम" },
-      arabic: "أَسْمَاءُ اللَّهِ الْحُسْنَى",
-      desc: {
-        en: "All 99 Beautiful Names of Allah with Arabic, transliteration, meaning, and reflection across ten groups.",
-        bn: "আল্লাহর ৯৯টি গুণবাচক নাম — আরবি, উচ্চারণ, অর্থ ও সংক্ষিপ্ত তাৎপর্যসহ।",
-        ur: "اللہ کے ننانوے اسماء الحسنیٰ، عربی، تلفظ، معنی اور مختصر تدبر کے ساتھ۔",
-        hi: "अल्लाह के सभी 99 सुंदर नाम — अरबी, उच्चारण, अर्थ और संक्षिप्त चिंतन सहित।"
-      },
-      meta: "99 names · 10 groups"
-    },
-    {
-      href: "juz-amma.html",
-      kicker: { en: "Qur'an", bn: "আল-কুরআন", ur: "قرآن مجید", hi: "क़ुरआन" },
-      title: { en: "Juz 'Amma (Surahs 78–114)", bn: "জুয আম্মা (সূরা ৭৮–১১৪)", ur: "جزء عمّ (سورتیں 78 تا 114)", hi: "जुज़ अम्मा (सूरतें 78–114)" },
-      arabic: "جُزْءُ عَمَّ",
-      desc: {
-        en: "The complete 30th part of the Qur'an — all 37 short surahs with full Arabic text, translation, key themes, and lessons.",
-        bn: "কুরআনের ৩০তম পারা — সূরা নাবা থেকে সূরা নাস পর্যন্ত ৩৭টি সূরার পূর্ণ আরবি, অনুবাদ, মূল বিষয়বস্তু ও শিক্ষা।",
-        ur: "تیسواں پارہ مکمل — سورہ نبا سے سورہ ناس تک 37 سورتیں، مکمل عربی متن، ترجمہ اور مضامین کے ساتھ۔",
-        hi: "क़ुरआन का संपूर्ण 30वाँ पारा — सभी 37 छोटी सूरतें पूर्ण अरबी पाठ, अनुवाद, मुख्य विषयों और सीख सहित।"
-      },
-      meta: "37 surahs · full text"
-    },
-    {
-      href: "25-prophets.html",
-      kicker: { en: "History", bn: "ইতিহাস", ur: "قصص الانبیاء", hi: "इतिहास" },
-      title: { en: "The Twenty-Five Prophets", bn: "কুরআনে বর্ণিত ২৫ জন নবী", ur: "قرآن کے 25 انبیاء", hi: "क़ुरआन के 25 पैग़ंबर" },
-      arabic: "خَمْسَةٌ وَعِشْرُونَ نَبِيًّا",
-      desc: {
-        en: "Every prophet named in the Qur'an from Adam (AS) to Muhammad (ﷺ) — chronological timeline with verses and lessons.",
-        bn: "আদম (আ.) থেকে মুহাম্মাদ (ﷺ) পর্যন্ত কুরআনে উল্লেখিত ২৫ নবীর কালানুক্রমিক সংক্ষিপ্ত জীবনী, আয়াত ও শিক্ষা।",
-        ur: "آدمؑ سے محمد ﷺ تک قرآن میں مذکور 25 انبیاء کی زمانی ترتیب، قرآنی آیت اور سبق کے ساتھ۔",
-        hi: "आदम (अ.) से मुहम्मद (ﷺ) तक क़ुरआन में वर्णित 25 पैग़ंबरों की समयरेखा, आयत और सीख।"
-      },
-      meta: "25 prophets · timeline"
-    },
-    {
-      href: "quranic-parables.html",
-      kicker: { en: "Reflection", bn: "চিন্তা ও উপমা", ur: "امثالِ قرآن", hi: "चिंतन" },
-      title: { en: "The Parables of the Qur'an", bn: "কুরআনের উপমাসমূহ (আমসাল)", ur: "قرآنی امثال", hi: "क़ुरआन की मिसालें" },
-      arabic: "أَمْثَالُ الْقُرْآن",
-      desc: {
-        en: "The good tree, the mirage, the spider's house, and the storm at night — 23 Qur'anic parables with imagery and lessons.",
-        bn: "উত্তম বৃক্ষ, মরীচিকা, মাকড়সার ঘর ও রাতের ঝড় — কুরআনের ২৩টি অনন্য উপমা ও তা থেকে শিক্ষা।",
-        ur: "پاکیزہ درخت، سراب، مکڑی کا جالا اور طوفانی رات — 23 قرآنی امثال، تشریح اور سبق کے ساتھ۔",
-        hi: "अच्छा वृक्ष, मृगतृष्णा, मकड़ी का घर और रात का तूफ़ान — क़ुरआन की 23 मिसालें और उनके सबक़।"
-      },
-      meta: "23 parables · 6 themes"
-    },
-    {
-      href: "topical-verse-index.html",
-      kicker: { en: "Verse Index", bn: "আয়াত সূচি", ur: "آیات اشاریہ", hi: "आयत सूची" },
-      title: { en: "A Topical Verse Index", bn: "বিষয়ভিত্তিক আয়াত সূচি", ur: "موضوعاتی آیات کا اشاریہ", hi: "विषयवार आयत सूची" },
-      arabic: "مَوَاضِيعُ الْقُرْآن",
-      desc: {
-        en: "Fifty Qur'anic verses on patience, gratitude, provision, mercy, and forgiveness — with transliteration and reflection.",
-        bn: "সবর, শোকর, রিজিক, রহমত ও মাগফিরাত — পাঁচটি বিষয়ে ৫০টি নির্বাচিত আয়াত ও সংক্ষিপ্ত ব্যাখ্যা।",
-        ur: "صبر، شکر، رزق، رحمت اور مغفرت — پانچ موضوعات پر 50 منتخب آیات مع ترجمہ و تدبر۔",
-        hi: "सब्र, शुक्र, रिज़्क़, रहमत और मग़फ़िरत — पाँच विषयों पर 50 चुनिंदा आयतें और चिंतन।"
-      },
-      meta: "50 verses · 5 themes"
-    }
-  ];
-
-  // VIEW 5: Study Library Hub
-  function renderLibraryHub() {
-    const grid = document.getElementById("libraryHubGrid");
-    if (!grid) return;
-    const l = state.lang;
-    grid.innerHTML = LIBRARY_BOOKS.map(
-      (b) => `
-      <article class="lib-hub-card">
-        <a href="${escapeHTML(b.href)}">
-          <div class="lib-hub-kicker">${escapeHTML(b.kicker[l] || b.kicker.en)}</div>
-          <h3>${escapeHTML(b.title[l] || b.title.en)}</h3>
-          <div class="lib-hub-ar" lang="ar" dir="rtl">${escapeHTML(b.arabic)}</div>
-          <p>${escapeHTML(b.desc[l] || b.desc.en)}</p>
-          <div class="lib-hub-meta">
-            <span>${escapeHTML(b.meta)}</span>
-            <span>${escapeHTML(t("libraryOpenBtn"))}</span>
-          </div>
-        </a>
-      </article>`
-    ).join("");
+  // Daily Name of Allah Spotlight
+  function getTodaySpotlightName() {
+    if (!PORTAL.featuredNames || !PORTAL.featuredNames.length) return null;
+    const now = new Date();
+    const dayOfYear = Math.floor((now - new Date(now.getFullYear(), 0, 0)) / 86400000);
+    return PORTAL.featuredNames[dayOfYear % PORTAL.featuredNames.length];
   }
 
-  // VIEW 6: Top 10 Websites Benchmark
+  function renderDailySpotlight() {
+    const item = getTodaySpotlightName();
+    if (!item) return;
+    const link = document.getElementById("dailySpotlight");
+    if (link) link.setAttribute("href", item.href);
+    const nameEl = document.getElementById("spotlightTranslit");
+    if (nameEl) nameEl.textContent = `${item.translit} — ${item.meaning} (#${item.num})`;
+    const arEl = document.getElementById("spotlightArabic");
+    if (arEl) arEl.textContent = item.arabic;
+  }
+
+  // Always-Visible 8-Collection Bento Portal Grid
+  function renderPortalBento() {
+    const grid = document.getElementById("portalBentoGrid");
+    if (!grid) return;
+    const l = state.lang;
+    const spot = getTodaySpotlightName();
+
+    const bentoCards = [
+      {
+        wide: true,
+        accent: "featured-emerald",
+        kicker: { en: "Salah & Authentic Hadith", bn: "নামাজ ও সহিহ হাদিস", ur: "نماز اور مستند احادیث", hi: "नमाज़ व सहीह हदीस" },
+        title: { en: "Every Rak'ah Mapped to Hadith & Classical Sharh", bn: "প্রতিটি রাকাতের সহিহ হাদিস ও প্রামাণ্য শরাহ", ur: "ہر رکعت کی مستند احادیث اور معتبر شرح", hi: "हर रकात की सहीह हदीस व प्रामाणिक शरह" },
+        arabic: "مِيزَانُ الصَّلَاة",
+        desc: {
+          en: "Interactive sequence of every Sunnah, Fard, Nafl, and Witr unit across all 5 daily prayers and 10 extra prayers—with verified commentary in 4 languages and a 12-Rawatib tracker.",
+          bn: "পাঁচ ওয়াক্তের প্রতিটি সুন্নাত, ফরজ ও নফল এবং দুহা-তাহাজ্জুদসহ ১০টি অতিরিক্ত নামাজের রাকাতভিত্তিক বিশ্লেষণ, ৪ ভাষায় প্রামাণ্য শরাহ ও ১২ রাওয়াতিব ট্র্যাকার।",
+          ur: "پانچ وقت کی ہر سنت، فرض و نفل اور چاشت و تہجد سمیت 10 نوافل کی رکعت وار تفصیل، 4 زبانوں میں مستند شرح اور 12 رواتب ٹریکر۔",
+          hi: "पाँच वक़्त की हर सुन्नत, फ़र्ज़ व नफ़्ल तथा दुहा-तहज्जुद सहित 10 नवाफ़िल का रकात-वार विवरण, 4 भाषाओं में शरह और 12 रवातिब ट्रैकर।"
+        },
+        count: "5 Wakt · 10 Nawafil · 61 Citations",
+        ctaHref: "#salah-workbench",
+        ctaAction: "daily",
+        pills: [
+          { label: "Fajr", jumpWakt: "fajr" },
+          { label: "Zuhr 4+4+2", jumpWakt: "zuhr" },
+          { label: "Asr", jumpWakt: "asr" },
+          { label: "Maghrib", jumpWakt: "maghrib" },
+          { label: "Isha & Witr", jumpWakt: "isha" },
+          { label: "Duha", jumpExtra: "duha" },
+          { label: "Tahajjud", jumpExtra: "tahajjud" },
+          { label: "12 Rawatib Tracker", jumpView: "tracker" }
+        ]
+      },
+      {
+        wide: true,
+        accent: "featured-gold",
+        kicker: { en: "Al-Qur'an · 30th Part", bn: "আল-কুরআন · ৩০তম পারা", ur: "قرآن مجید · تیسواں پارہ", hi: "क़ुरआन · 30वाँ पारा" },
+        title: { en: "Juz 'Amma — All 37 Short Surahs", bn: "জুয আম্মা — সম্পূর্ণ ৩৭টি সূরা", ur: "جزء عمّ — مکمل 37 سورتیں", hi: "जुज़ अम्मा — सभी 37 छोटी सूरतें" },
+        arabic: "جُزْءُ عَمَّ",
+        desc: {
+          en: "Surahs 78 through 114 with complete Arabic script, Sahih International translation, key themes, and a reflection lesson for every surah.",
+          bn: "সূরা নাবা (৭৮) থেকে সূরা নাস (১১৪) পর্যন্ত পূর্ণ আরবি, অনুবাদ, মূল বিষয়বস্তু ও প্রতিটি সূরার শিক্ষা।",
+          ur: "سورہ نبا (78) سے سورہ ناس (114) تک مکمل عربی متن، ترجمہ، اہم مضامین اور ہر سورت کا سبق۔",
+          hi: "सूरह नबा (78) से सूरह नास (114) तक पूर्ण अरबी पाठ, अनुवाद, मुख्य विषय और हर सूरत का सबक़।"
+        },
+        count: "37 Surahs · Full Arabic & Translation",
+        ctaHref: "juz-amma.html",
+        pills: [
+          { label: "An-Naba", href: "juz-amma.html#s78" },
+          { label: "Ad-Duha", href: "juz-amma.html#s93" },
+          { label: "Ash-Sharh", href: "juz-amma.html#s94" },
+          { label: "Al-Qadr", href: "juz-amma.html#s97" },
+          { label: "Al-Asr", href: "juz-amma.html#s103" },
+          { label: "Al-Ikhlas", href: "juz-amma.html#s112" },
+          { label: "Al-Falaq & An-Nas", href: "juz-amma.html#s113" }
+        ]
+      },
+      {
+        kicker: { en: "Qur'anic Supplications", bn: "নবীদের দোয়া", ur: "قرآنی دعائیں", hi: "क़ुरआनी दुआएँ" },
+        title: { en: "Duas of the Prophets", bn: "নবীদের ৫৫টি প্রামাণ্য দোয়া", ur: "انبیاء کی 55 دعائیں", hi: "नबियों की 55 दुआएँ" },
+        arabic: "أَدْعِيَةُ الْأَنْبِيَاء",
+        desc: {
+          en: "The supplications of 14 prophets in hardship, repentance, gratitude, and fear—with transliteration and context.",
+          bn: "বিপদ, তাওবা, কৃতজ্ঞতা ও আশায় ১৪ জন নবীর দোয়া—আরবি, উচ্চারণ ও প্রেক্ষাপটসহ।",
+          ur: "آزمائش، توبہ، شکر اور خوف میں 14 انبیاء کی دعائیں مع تلفظ و پس منظر۔",
+          hi: "संकट, तौबा, कृतज्ञता और आशा में 14 पैग़ंबरों की दुआएँ उच्चारण व संदर्भ सहित।"
+        },
+        count: "55 Duas · 14 Prophets",
+        ctaHref: "duas-of-the-prophets.html",
+        pills: [
+          { label: "Adam (7:23)", href: "duas-of-the-prophets.html#adam" },
+          { label: "Ibrahim", href: "duas-of-the-prophets.html#ibrahim" },
+          { label: "Musa", href: "duas-of-the-prophets.html#musa" },
+          { label: "Yunus (21:87)", href: "duas-of-the-prophets.html#yunus" },
+          { label: "Ayyub", href: "duas-of-the-prophets.html#ayyub" }
+        ]
+      },
+      {
+        kicker: { en: "Everyday Turning Points", bn: "জীবনের নানা পর্যায়", ur: "مراحلِ حیات", hi: "जीवन के पड़ाव" },
+        title: { en: "Duas for Life Milestones", bn: "জীবনের ৮টি পর্যায়ের দোয়া", ur: "زندگی کے مراحل کی دعائیں", hi: "जीवन के पड़ावों की दुआएँ" },
+        arabic: "أَدْعِيَةُ الْحَيَاة",
+        desc: {
+          en: "What to recite for marriage, pregnancy, a newborn, exams, illness, grief, debt, and travel.",
+          bn: "বিবাহ, গর্ভাবস্থা, নবজাতক, পরীক্ষা, অসুস্থতা, শোক, ঋণ ও সফরের প্রামাণ্য দোয়াসমূহ।",
+          ur: "نکاح، ولادت، امتحانات، بیماری، غم، قرض اور سفر کے لیے مسنون دعائیں۔",
+          hi: "विवाह, गर्भावस्था, नवजात, परीक्षा, बीमारी, दुःख, क़र्ज़ और यात्रा की दुआएँ।"
+        },
+        count: "27 Duas · 8 Situations",
+        ctaHref: "duas-life-milestones.html",
+        pills: [
+          { label: "Exams & Study", href: "duas-life-milestones.html#study" },
+          { label: "Illness", href: "duas-life-milestones.html#illness" },
+          { label: "Grief", href: "duas-life-milestones.html#grief" },
+          { label: "Debt", href: "duas-life-milestones.html#debt" },
+          { label: "Travel", href: "duas-life-milestones.html#travel" },
+          { label: "Marriage", href: "duas-life-milestones.html#marriage" }
+        ]
+      },
+      {
+        kicker: { en: "Asma ul-Husna", bn: "আসমাউল হুসনা", ur: "اسماء الحسنیٰ", hi: "अस्मा-उल-हुस्ना" },
+        title: { en: "The 99 Names of Allah", bn: "আল্লাহর ৯৯টি সুন্দর নাম", ur: "اللہ کے 99 نام", hi: "अल्लाह के 99 नाम" },
+        arabic: "أَسْمَاءُ اللَّهِ الْحُسْنَى",
+        desc: {
+          en: "All 99 Beautiful Names with Arabic calligraphy, transliteration, meaning, and reflection across 10 groups.",
+          bn: "আল্লাহর ৯৯টি গুণবাচক নাম—আরবি, উচ্চারণ, অর্থ ও সংক্ষিপ্ত তাৎপর্যসহ ১০টি বিভাগে।",
+          ur: "اللہ کے ننانوے اسماء الحسنیٰ عربی، تلفظ، معنی اور تدبر کے ساتھ۔",
+          hi: "अल्लाह के सभी 99 सुंदर नाम अरबी, उच्चारण, अर्थ और चिंतन सहित।"
+        },
+        count: "99 Names · 10 Groups",
+        ctaHref: "99-names-of-allah.html",
+        pills: [
+          { label: spot ? `Today: ${spot.translit}` : "Ar-Rahman", href: spot ? spot.href : "99-names-of-allah.html#name-1" },
+          { label: "1–10", href: "99-names-of-allah.html#name-1" },
+          { label: "Al-Fattah (#18)", href: "99-names-of-allah.html#name-18" },
+          { label: "Al-Wadud (#47)", href: "99-names-of-allah.html#name-47" },
+          { label: "An-Nur (#93)", href: "99-names-of-allah.html#name-93" }
+        ]
+      },
+      {
+        kicker: { en: "Prophetic History", bn: "নবীদের ইতিহাস", ur: "قصص الانبیاء", hi: "पैग़ंबरों का इतिहास" },
+        title: { en: "The 25 Prophets Timeline", bn: "কুরআনের ২৫ জন নবীর জীবনী", ur: "قرآن کے 25 انبیاء", hi: "क़ुरआन के 25 पैग़ंबर" },
+        arabic: "٢٥ نَبِيًّا",
+        desc: {
+          en: "Chronological timeline of every prophet named in the Qur'an from Adam (AS) to Muhammad (ﷺ).",
+          bn: "আদম (আ.) থেকে মুহাম্মাদ (ﷺ) পর্যন্ত কুরআনে উল্লেখিত ২৫ নবীর কালানুক্রমিক ইতিহাস, আয়াত ও শিক্ষা।",
+          ur: "آدمؑ سے محمد ﷺ تک قرآن میں مذکور تمام 25 انبیاء کا زمانی سلسلہ، آیت اور سبق۔",
+          hi: "आदम (अ.) से मुहम्मद (ﷺ) तक क़ुरआन में वर्णित सभी 25 पैग़ंबरों की समयरेखा और सीख।"
+        },
+        count: "25 Prophets · 6 Eras",
+        ctaHref: "25-prophets.html",
+        pills: [
+          { label: "Adam", href: "25-prophets.html#p-adam" },
+          { label: "Nuh", href: "25-prophets.html#p-nuh" },
+          { label: "Ibrahim", href: "25-prophets.html#p-ibrahim" },
+          { label: "Yusuf", href: "25-prophets.html#p-yusuf" },
+          { label: "Musa", href: "25-prophets.html#p-musa" },
+          { label: "Muhammad ﷺ", href: "25-prophets.html#p-muhammad" }
+        ]
+      },
+      {
+        kicker: { en: "Amthal · Images of Truth", bn: "কুরআনের উপমা", ur: "امثالِ قرآن", hi: "क़ुरआन की मिसालें" },
+        title: { en: "Parables of the Qur'an", bn: "কুরআনের ২৩টি উপমা", ur: "قرآنی امثال (23)", hi: "क़ुरआन की 23 मिसालें" },
+        arabic: "أَمْثَالُ الْقُرْآن",
+        desc: {
+          en: "The good tree, the mirage, darkness in the deep sea, and the spider's house—vivid verses with reflection.",
+          bn: "উত্তম বৃক্ষ, মরীচিকা, গভীর সাগরের অন্ধকার ও মাকড়সার ঘর—কুরআনের ২৩টি জীবন্ত উপমা ও শিক্ষা।",
+          ur: "پاکیزہ درخت، سراب، گہرے سمندر کی تاریکیاں اور مکڑی کا گھر—23 قرآنی امثال۔",
+          hi: "अच्छा वृक्ष, मृगतृष्णा, गहरे सागर का अंधकार और मकड़ी का घर—23 क़ुरआनी मिसालें।"
+        },
+        count: "23 Parables · 6 Themes",
+        ctaHref: "quranic-parables.html",
+        pills: [
+          { label: "Good Tree", href: "quranic-parables.html#good-word" },
+          { label: "Mirage", href: "quranic-parables.html#mirage" },
+          { label: "Two Gardens", href: "quranic-parables.html#two-gardens" },
+          { label: "Spider's Web", href: "quranic-parables.html#spider" }
+        ]
+      },
+      {
+        kicker: { en: "Thematic Qur'an Index", bn: "বিষয়ভিত্তিক আয়াত", ur: "موضوعاتی آیات", hi: "विषयवार आयतें" },
+        title: { en: "Topical Verse Index", bn: "৫০টি বিষয়ভিত্তিক আয়াত", ur: "50 موضوعاتی آیات", hi: "50 विषयवार आयतें" },
+        arabic: "مَوَاضِيعُ الْقُرْآن",
+        desc: {
+          en: "Fifty essential verses organized by what you are living through: patience, gratitude, provision, mercy, and forgiveness.",
+          bn: "সবর, শোকর, রিজিক, রহমত ও মাগফিরাত—পাঁচটি বিষয়ে ৫০টি নির্বাচিত আয়াত ও সংক্ষিপ্ত ব্যাখ্যা।",
+          ur: "صبر، شکر، رزق، رحمت اور مغفرت—پانچ موضوعات پر 50 منتخب آیات اور تدبر۔",
+          hi: "सब्र, शुक्र, रिज़्क़, रहमत और मग़फ़िरत—पाँच विषयों पर 50 चुनिंदा आयतें और चिंतन।"
+        },
+        count: "50 Verses · 5 Themes",
+        ctaHref: "topical-verse-index.html",
+        pills: [
+          { label: "Patience", href: "topical-verse-index.html#patience" },
+          { label: "Gratitude", href: "topical-verse-index.html#gratitude" },
+          { label: "Provision", href: "topical-verse-index.html#provision" },
+          { label: "Mercy", href: "topical-verse-index.html#mercy" },
+          { label: "Forgiveness", href: "topical-verse-index.html#forgiveness" }
+        ]
+      }
+    ];
+
+    grid.innerHTML = bentoCards
+      .map((card) => {
+        const pillsHTML = card.pills
+          .map((p) => {
+            if (p.href) {
+              return `<a class="bento-pill" href="${escapeHTML(p.href)}">${escapeHTML(p.label)}</a>`;
+            }
+            const attrs = p.jumpWakt
+              ? `data-jump-wakt="${escapeHTML(p.jumpWakt)}"`
+              : p.jumpExtra
+              ? `data-jump-extra="${escapeHTML(p.jumpExtra)}"`
+              : `data-jump-view="${escapeHTML(p.jumpView)}"`;
+            return `<button type="button" class="bento-pill" ${attrs}>${escapeHTML(p.label)}</button>`;
+          })
+          .join("");
+
+        const titleEl = card.ctaAction
+          ? `<a href="#salah-workbench" data-jump-view="${card.ctaAction}">${escapeHTML(card.title[l] || card.title.en)}</a>`
+          : `<a href="${escapeHTML(card.ctaHref)}">${escapeHTML(card.title[l] || card.title.en)}</a>`;
+
+        const ctaEl = card.ctaAction
+          ? `<button type="button" class="bento-cta" data-jump-view="${card.ctaAction}">${escapeHTML(t("libraryOpenBtn"))}</button>`
+          : `<a class="bento-cta" href="${escapeHTML(card.ctaHref)}">${escapeHTML(t("libraryOpenBtn"))}</a>`;
+
+        return `
+          <article class="bento-card ${card.wide ? "wide" : ""} ${card.accent || ""}">
+            <div>
+              <div class="bento-top">
+                <span class="bento-kicker">${escapeHTML(card.kicker[l] || card.kicker.en)}</span>
+                <span class="bento-ar" lang="ar" dir="rtl">${escapeHTML(card.arabic)}</span>
+              </div>
+              <h3>${titleEl}</h3>
+              <p class="bento-desc">${escapeHTML(card.desc[l] || card.desc.en)}</p>
+              <div class="bento-pills">${pillsHTML}</div>
+            </div>
+            <div class="bento-footer">
+              <span class="bento-count">${escapeHTML(card.count)}</span>
+              ${ctaEl}
+            </div>
+          </article>
+        `;
+      })
+      .join("");
+
+    wireJumpButtons(grid);
+  }
+
+  function wireJumpButtons(container) {
+    container.querySelectorAll("[data-jump-wakt]").forEach((el) => {
+      el.addEventListener("click", (e) => {
+        e.preventDefault();
+        const prayer = DATA.dailyPrayers.find((p) => p.id === el.dataset.jumpWakt);
+        if (prayer) {
+          state.activeWaktId = prayer.id;
+          state.activeUnitId = prayer.units[0].id;
+        }
+        switchView("daily", true);
+      });
+    });
+
+    container.querySelectorAll("[data-jump-extra]").forEach((el) => {
+      el.addEventListener("click", (e) => {
+        e.preventDefault();
+        state.activeExtraCategory = "all";
+        state.activeExtraId = el.dataset.jumpExtra;
+        switchView("extra", true);
+      });
+    });
+
+    container.querySelectorAll("[data-jump-view]").forEach((el) => {
+      el.addEventListener("click", (e) => {
+        e.preventDefault();
+        switchView(el.dataset.jumpView, true);
+      });
+    });
+  }
+
+  // Universal Cross-Site Search Dropdown (Searches both Library Collections + Salah Hadiths)
+  function renderOmniDropdown(query) {
+    const drop = document.getElementById("omniDropdown");
+    if (!drop) return;
+    const q = query.trim().toLowerCase();
+    if (!q) {
+      drop.hidden = true;
+      drop.innerHTML = "";
+      return;
+    }
+
+    const portalMatches = (PORTAL.quickIndex || [])
+      .filter((item) => (item.title + " " + item.type + " " + item.tags).toLowerCase().includes(q))
+      .slice(0, 6);
+
+    const hadithMatches = ALL_HADITHS.filter((rawH) => {
+      const h = getLocalizedHadith(rawH);
+      return [rawH.reward, rawH.english, h.reward, h.text, h.sharh.source, h.contextLabel]
+        .join(" ")
+        .toLowerCase()
+        .includes(q);
+    }).slice(0, 4);
+
+    if (!portalMatches.length && !hadithMatches.length) {
+      drop.hidden = true;
+      return;
+    }
+
+    const portalHTML = portalMatches
+      .map(
+        (m) => `
+      <a class="omni-item" href="${escapeHTML(m.href)}">
+        <span class="omni-item-title">${escapeHTML(m.title)}</span>
+        <span class="omni-item-type">${escapeHTML(m.type)}</span>
+      </a>`
+      )
+      .join("");
+
+    const hadithHTML = hadithMatches
+      .map((rawH) => {
+        const h = getLocalizedHadith(rawH);
+        return `
+        <button type="button" class="omni-item omni-hadith-jump" data-q="${escapeHTML(query)}">
+          <span class="omni-item-title">${escapeHTML(h.reward)} (${escapeHTML(h.reference)})</span>
+          <span class="omni-item-type">${escapeHTML(h.contextLabel || "Salah Hadith")}</span>
+        </button>`;
+      })
+      .join("");
+
+    drop.innerHTML =
+      portalHTML +
+      hadithHTML +
+      `<button type="button" class="omni-footer-btn" id="omniViewAllHadiths">${escapeHTML(t("searchAllHadithsLink"))}</button>`;
+    drop.hidden = false;
+
+    drop.querySelectorAll(".omni-hadith-jump, #omniViewAllHadiths").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const indexSearch = document.getElementById("indexSearchInput");
+        state.searchQuery = query;
+        if (indexSearch) indexSearch.value = query;
+        drop.hidden = true;
+        switchView("search", true);
+      });
+    });
+  }
+
+  // VIEW 5: Top 10 Websites Benchmark
   function renderBenchmarks() {
     const grid = document.getElementById("benchmarkGrid");
     grid.innerHTML = DATA.top10Benchmarks
@@ -935,24 +1168,18 @@
       applyLanguage(e.target.value);
     });
 
-    // Navigation buttons
-    document.querySelectorAll(".nav-pill").forEach((btn) => {
-      btn.addEventListener("click", () => switchView(btn.dataset.view));
+    // Workbench tab buttons
+    document.querySelectorAll(".wb-tab").forEach((btn) => {
+      btn.addEventListener("click", () => switchView(btn.dataset.view, false));
     });
+
+    // Hero quick chips
+    wireJumpButtons(document.querySelector(".hero-quick-chips"));
 
     document.getElementById("brandHome").addEventListener("click", (e) => {
       e.preventDefault();
-      switchView("daily");
       window.scrollTo({ top: 0, behavior: "smooth" });
     });
-
-    const jumpLib = document.getElementById("jumpLibraryMetric");
-    if (jumpLib) {
-      jumpLib.addEventListener("click", () => {
-        switchView("library");
-        document.getElementById("view-library").scrollIntoView({ behavior: "smooth", block: "start" });
-      });
-    }
 
     // Header toggles
     document.getElementById("themeToggleBtn").addEventListener("click", () => {
@@ -978,16 +1205,27 @@
       if (e.target === drawer) drawer.hidden = true;
     });
 
-    // Hero search jumps into Search Index smoothly
+    // Universal Hero Search (shows cross-site results across all 8 collections!)
     const heroSearch = document.getElementById("heroSearchInput");
     const indexSearch = document.getElementById("indexSearchInput");
+    const omniDropdown = document.getElementById("omniDropdown");
+
     heroSearch.addEventListener("input", () => {
       state.searchQuery = heroSearch.value;
       indexSearch.value = heroSearch.value;
-      if (heroSearch.value.trim().length > 0 && state.activeView !== "search") {
-        switchView("search");
-      } else if (state.activeView === "search") {
+      renderOmniDropdown(heroSearch.value);
+      if (state.activeView === "search") {
         renderSearchIndex();
+      }
+    });
+
+    heroSearch.addEventListener("focus", () => {
+      if (heroSearch.value.trim()) renderOmniDropdown(heroSearch.value);
+    });
+
+    document.addEventListener("click", (e) => {
+      if (omniDropdown && !e.target.closest(".quick-search-wrap")) {
+        omniDropdown.hidden = true;
       }
     });
 
@@ -1039,9 +1277,6 @@
 
     // Apply initial language (triggers initial renders)
     applyLanguage(state.lang);
-    if (window.location.hash === "#library") {
-      switchView("library");
-    }
     setInterval(renderCycleWidget, 60000);
   }
 
