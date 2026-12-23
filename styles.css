@@ -606,7 +606,65 @@ h1, h2, h3 {
 }
 
 .companion-section {
-  padding: 0.4rem 0 3.2rem;
+  padding: 0.4rem 0 2rem;
+}
+
+/* References & Trusted Sources Section */
+.references-section {
+  padding: 2rem 0 3.2rem;
+  border-top: 1px solid var(--border);
+}
+
+.ref-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.95rem;
+}
+
+.ref-card {
+  display: flex;
+  flex-direction: column;
+  padding: 1.15rem 1.25rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  text-decoration: none;
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.ref-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--emerald);
+  box-shadow: var(--shadow-md);
+}
+
+.ref-tag {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--gold);
+}
+
+.ref-card h3 {
+  font-size: 1.32rem;
+  margin-top: 0.25rem;
+  color: var(--emerald);
+}
+
+.ref-card p {
+  margin: 0.4rem 0 0.85rem;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  flex: 1;
+}
+
+.ref-url {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--emerald);
 }
 
 .companion-grid {
@@ -2476,7 +2534,31 @@ html[dir="rtl"] .portal-search-wrap .portal-search-box input {
   justify-content: space-between;
   align-items: flex-start;
   flex-wrap: wrap;
-  gap: 1.2rem;
+  gap: 1.4rem;
+}
+
+.footer-about {
+  max-width: 500px;
+}
+
+.footer-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.footer-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.footer-group-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--gold);
 }
 
 .footer-brand {
@@ -2493,8 +2575,9 @@ html[dir="rtl"] .portal-search-wrap .portal-search-box input {
 
 .footer-links {
   display: flex;
-  gap: 1rem;
-  font-size: 0.85rem;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  font-size: 0.84rem;
 }
 
 .footer-links a {
@@ -2577,7 +2660,8 @@ html[dir="rtl"] .portal-search-wrap .portal-search-box input {
     color: var(--emerald);
   }
 
-  .companion-grid {
+  .companion-grid,
+  .ref-grid {
     grid-template-columns: 1fr;
   }
 }

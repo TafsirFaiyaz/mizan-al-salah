@@ -8,7 +8,7 @@ Published via GitHub Pages at: **https://tafsirfaiyaz.github.io/mizan-al-salah/*
 
 ## What Is Included
 
-### 1. Mizan al-Salah (`index.html`)
+### 1. Mizan al-Salah (`salah.html`) & Portal Hub (`index.html`)
 - **Five Daily Prayers (Unit-by-Unit):** Clickable rak'ah sequence breakdowns for Fajr, Zuhr, Asr, Maghrib, and Isha covering every Sunnah before, Fard, Sunnah after, Nafl, and Witr unit.
 - **Extra & Voluntary Prayers (10):** Salatul Duha, Salatul Tahajjud, Salatul Ishraq, Salatul Witr, Salatul Awwabin, Tahiyyatul Wudu, Tahiyyatul Masjid, Salatul Tawbah, Salatul Istikhara, and Salatul Jumu'ah.
 - **Authenticated Classical Explanations (Sharh):** Every hadith card includes scholarly commentary cited from *Fath al-Bari* (Ibn Hajar), *Al-Minhaj fi Sharh Sahih Muslim* (Imam al-Nawawi), *Tuhfat al-Ahwadhi* (Al-Mubarakpuri), *Awn al-Ma'bud* (Al-Azimabadi), and *Sharh Riyad al-Salihin* (Ibn Uthaymin), with direct lookup links to Sunnah.com and HadeethEnc.
@@ -24,6 +24,15 @@ All seven collections share the exact same Light Parchment / Dark Midnight Sanct
 - `25-prophets.html`: Chronological timeline of all 25 prophets named in the Qur'an
 - `quranic-parables.html`: 23 Qur'anic parables (*Amthal*) across 6 themes
 - `topical-verse-index.html`: 50 verses across patience, gratitude, provision, mercy, and forgiveness
+
+## References & Trusted Sources
+
+- **IslamHouse.com** (https://islamhouse.com): Multilingual Islamic books, articles, audio, and scholarly resources
+- **QuranEnc.com** (https://quranenc.com): Scholar-reviewed translations of the meanings of the Noble Qur'an and brief tafsir
+- **HadeethEnc.com** (https://hadeethenc.com): Encyclopedia of translated Prophetic hadiths with verified explanations (Sharh)
+- **IslamicContent.org** (https://islamiccontent.org): Islamic Content Service Association multilingual developer and reference portal
+- **Sunnah.com** (https://sunnah.com): Primary hadith collections with book and hadith number verification
+- **Quran.com** (https://quran.com): Arabic mushaf text and recitation reference
 
 ## Local Usage
 

@@ -40,6 +40,8 @@
         topics: "Topical Verses"
       },
       resultsOf: "{shown} of {total} entries",
+      footerNavHeading: "Explore",
+      footerRefHeading: "References & Trusted Sources",
       footerNote: "Mizan al-Salah: unified Islamic sanctuary combining authentic Salah hadith & classical Sharh, Juz 'Amma, prophetic and life-milestone duas, 99 Names of Allah, 25 prophets, Qur'anic parables, and topical verses."
     },
     bn: {
@@ -62,6 +64,8 @@
         topics: "বিষয়ভিত্তিক আয়াত"
       },
       resultsOf: "মোট {total}টির মধ্যে {shown}টি",
+      footerNavHeading: "বিভাগসমূহ",
+      footerRefHeading: "তথ্যসূত্র ও নির্ভরযোগ্য উৎস",
       footerNote: "মিযানুস সালাহ: সহিহ হাদিস, প্রামাণ্য শরাহ, জুয আম্মা, নবীদের দোয়া, আল্লাহর ৯৯ নাম ও কুরআনের সংকলনের একীভূত ইসলামি লাইব্রেরি।"
     },
     ur: {
@@ -84,6 +88,8 @@
         topics: "موضوعاتی آیات"
       },
       resultsOf: "کل {total} میں سے {shown} نتائج",
+      footerNavHeading: "شعبے",
+      footerRefHeading: "حوالہ جات اور معتبر مصادر",
       footerNote: "میزانُ الصلاۃ: مستند احادیث، معتبر شروح، جزء عمّ، انبیاء کی دعائیں، اسماء الحسنیٰ اور قرآنی مجموعوں کا یکجا ذخیرہ۔"
     },
     hi: {
@@ -106,6 +112,8 @@
         topics: "विषयवार आयतें"
       },
       resultsOf: "कुल {total} में से {shown} परिणाम",
+      footerNavHeading: "संग्रह",
+      footerRefHeading: "संदर्भ व विश्वसनीय स्रोत",
       footerNote: "मीज़ान-उस-सलाह: प्रामाणिक हदीस, क्लासिकल शरह, जुज़ अम्मा, नबियों की दुआएँ, अल्लाह के 99 नाम और क़ुरआनी संकलन का एकीकृत मंच।"
     }
   };
@@ -336,18 +344,32 @@
       footerMount.innerHTML = `
         <footer class="site-footer">
           <div class="container footer-inner">
-            <div>
+            <div class="footer-about">
               <strong class="footer-brand">${pack.brandTitle}</strong>
               <p class="footer-note">${pack.footerNote}</p>
             </div>
-            <div class="footer-links">
-              <a href="index.html">${pack.items.home}</a>
-              <a href="salah.html">${pack.items.salah}</a>
-              <a href="juz-amma.html">${pack.items.juz}</a>
-              <a href="duas-of-the-prophets.html">${pack.items.prophetsDuas}</a>
-              <a href="99-names-of-allah.html">${pack.items.names}</a>
-              <a href="https://sunnah.com" target="_blank" rel="noopener noreferrer">Sunnah.com</a>
-              <a href="https://quran.com" target="_blank" rel="noopener noreferrer">Quran.com</a>
+            <div class="footer-groups">
+              <div class="footer-group">
+                <span class="footer-group-label">${pack.footerNavHeading}</span>
+                <div class="footer-links">
+                  <a href="index.html">${pack.items.home}</a>
+                  <a href="salah.html">${pack.items.salah}</a>
+                  <a href="juz-amma.html">${pack.items.juz}</a>
+                  <a href="duas-of-the-prophets.html">${pack.items.prophetsDuas}</a>
+                  <a href="99-names-of-allah.html">${pack.items.names}</a>
+                </div>
+              </div>
+              <div class="footer-group">
+                <span class="footer-group-label">${pack.footerRefHeading}</span>
+                <div class="footer-links">
+                  <a href="https://islamhouse.com" target="_blank" rel="noopener noreferrer">IslamHouse.com</a>
+                  <a href="https://quranenc.com" target="_blank" rel="noopener noreferrer">QuranEnc.com</a>
+                  <a href="https://hadeethenc.com" target="_blank" rel="noopener noreferrer">HadeethEnc.com</a>
+                  <a href="https://islamiccontent.org" target="_blank" rel="noopener noreferrer">IslamicContent.org</a>
+                  <a href="https://sunnah.com" target="_blank" rel="noopener noreferrer">Sunnah.com</a>
+                  <a href="https://quran.com" target="_blank" rel="noopener noreferrer">Quran.com</a>
+                </div>
+              </div>
             </div>
           </div>
         </footer>
