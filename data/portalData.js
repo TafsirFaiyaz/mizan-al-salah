@@ -80,6 +80,16 @@ window.PORTAL_DATA = {
     { type: "Heart Companion", title: "Heart Companion: How Are You Feeling? (12 States)", href: "heart-companion.html", tags: "heart companion feeling anxious worried sad grieving overwhelmed angry lonely sleep guidance iman" },
     { type: "Heart Companion", title: "Feeling Anxious, Worried, or Overwhelmed", href: "heart-companion.html#anxious", tags: "anxious worried panic stress overwhelmed tired peace salam" },
     { type: "Heart Companion", title: "Feeling Sad, Grieving, or Lonely", href: "heart-companion.html#grieving", tags: "sad grief grieving crying hurt lonely alone unheard" },
-    { type: "Heart Companion", title: "Feeling Angry, Low in Iman, or Restless Before Sleep", href: "heart-companion.html#angry", tags: "angry anger frustrated low iman dry heart restless sleep insomnia witr" }
+    { type: "Heart Companion", title: "Feeling Angry, Low in Iman, or Restless Before Sleep", href: "heart-companion.html#angry", tags: "angry anger frustrated low iman dry heart restless sleep insomnia witr" },
+
+    // Al-Nawawi's 40 Hadiths (HadeethEnc 4-language partner collection)
+    { type: "Al-Nawawi 40 Hadiths", title: "Al-Nawawi's 40 Hadiths: All 42 Foundational Hadiths & Sharh", href: "nawawi-40.html", tags: "nawawi 40 forty hadith arbain intentions jibril islam iman ihsan sincerity" },
+    { type: "Al-Nawawi 40 Hadiths", title: "Hadith #1: Actions Are Judged by Intentions (Innamal-A'mal)", href: "nawawi-40.html#h1", tags: "intentions niyyah deeds nawawi 1 bukhari" },
+    { type: "Al-Nawawi 40 Hadiths", title: "Hadith #2: Hadith of Jibril (Islam, Iman & Ihsan)", href: "nawawi-40.html#h2", tags: "jibril gabriel islam iman ihsan pillars nawawi 2" },
+    { type: "Al-Nawawi 40 Hadiths", title: "Hadith #19: Be Mindful of Allah (Advice to Ibn Abbas)", href: "nawawi-40.html#h19", tags: "ibn abbas mindful protect tawakkul nawawi 19" },
+    { type: "Al-Nawawi 40 Hadiths", title: "Hadith #42: Vastness of Allah's Forgiveness (Hadith Qudsi)", href: "nawawi-40.html#h42", tags: "qudsi son of adam forgiveness clouds nawawi 42" },
+
+    // Step-by-Step Salah Guide
+    { type: "Salah Guide", title: "Interactive Step-by-Step Salah Guide (Wudu, 9 Postures & After-Salam Adhkar)", href: "salah.html?view=guide", tags: "how to pray wudu ruku sujud tashahhud durood salam tasbih fatimah beginner guide" }
   ]
 };

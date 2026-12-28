@@ -1469,7 +1469,7 @@
         state.activeExtraId = ex.id;
         state.activeView = "extra";
       }
-    } else if (view && ["daily", "extra", "search", "tracker", "benchmark"].includes(view)) {
+    } else if (view && ["daily", "extra", "search", "tracker", "guide", "benchmark"].includes(view)) {
       state.activeView = view;
     }
 

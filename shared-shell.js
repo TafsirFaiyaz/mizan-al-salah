@@ -19,6 +19,7 @@
     { href: "index.html", key: "home", ar: "الرئيسية", count: "Portal" },
     { href: "salah.html", key: "salah", ar: "الصلاة", count: "61 Hadiths" },
     { href: "juz-amma.html", key: "juz", ar: "جزء عمّ", count: "37 Surahs" },
+    { href: "nawawi-40.html", key: "nawawi", ar: "الأربعون النووية", count: "42 Hadiths" },
     { href: "duas-of-the-prophets.html", key: "prophetsDuas", ar: "دعوات الأنبياء", count: "55 Duas" },
     { href: "duas-life-milestones.html", key: "lifeDuas", ar: "أدعية الحياة", count: "27 Duas" },
     { href: "heart-companion.html", key: "heart", ar: "رفيق القلب", count: "12 States" },
@@ -37,7 +38,7 @@
       menuLabel: "All Collections",
       drawerTitle: "Browse All Collections",
       backHome: "← Home",
-      browseAll: "All 9 Collections ▾",
+      browseAll: "All 10 Collections ▾",
       readerTitle: "Reading Comfort",
       themeLabel: "Theme",
       themeLight: "Light",
@@ -72,6 +73,7 @@
         home: "Home",
         salah: "Salah & Hadith",
         juz: "Juz 'Amma",
+        nawawi: "40 Hadiths",
         prophetsDuas: "Prophets' Duas",
         lifeDuas: "Life Duas",
         heart: "Heart Companion",
@@ -93,7 +95,7 @@
       menuLabel: "সব বিভাগ",
       drawerTitle: "সব বিভাগ দেখুন",
       backHome: "← মূল পাতা",
-      browseAll: "সব ৯টি বিভাগ ▾",
+      browseAll: "সব ১০টি বিভাগ ▾",
       readerTitle: "পাঠের স্বাচ্ছন্দ্য",
       themeLabel: "থিম",
       themeLight: "হালকা",
@@ -128,6 +130,7 @@
         home: "মূল পাতা",
         salah: "নামাজ ও হাদিস",
         juz: "জুয আম্মা",
+        nawawi: "৪০ হাদিস",
         prophetsDuas: "নবীদের দোয়া",
         lifeDuas: "জীবনের দোয়া",
         heart: "হৃদয়ের সাথী",
@@ -149,7 +152,7 @@
       menuLabel: "تمام شعبے",
       drawerTitle: "تمام شعبے دیکھیں",
       backHome: "← مرکزی صفحہ",
-      browseAll: "تمام 9 شعبے ▾",
+      browseAll: "تمام 10 شعبے ▾",
       readerTitle: "مطالعہ کی سہولت",
       themeLabel: "تھیم",
       themeLight: "روشن",
@@ -184,6 +187,7 @@
         home: "مرکزی صفحہ",
         salah: "نماز و حدیث",
         juz: "جزء عمّ",
+        nawawi: "اربعینِ نووی",
         prophetsDuas: "انبیاء کی دعائیں",
         lifeDuas: "زندگی کی دعائیں",
         heart: "دل کا ساتھی",
@@ -205,7 +209,7 @@
       menuLabel: "सभी संग्रह",
       drawerTitle: "सभी संग्रह देखें",
       backHome: "← मुख्य पृष्ठ",
-      browseAll: "सभी 9 संग्रह ▾",
+      browseAll: "सभी 10 संग्रह ▾",
       readerTitle: "पढ़ने की सुविधा",
       themeLabel: "थीम",
       themeLight: "लाइट",
@@ -240,6 +244,7 @@
         home: "मुख्य पृष्ठ",
         salah: "नमाज़ व हदीस",
         juz: "जुज़ अम्मा",
+        nawawi: "40 हदीसें",
         prophetsDuas: "नबियों की दुआएँ",
         lifeDuas: "जीवन की दुआएँ",
         heart: "दिल का साथी",
@@ -1085,6 +1090,22 @@
     // Register Service Worker for offline PWA access over HTTPS / localhost
     if ("serviceWorker" in navigator && (window.location.protocol === "https:" || window.location.hostname === "localhost")) {
       navigator.serviceWorker.register("./sw.js").catch(() => {});
+    }
+
+    // Privacy-first GoatCounter Analytics (no cookies, free for personal/non-commercial sites)
+    // To activate live visitor stats across all pages, set GOATCOUNTER_SITE below to your GoatCounter code (e.g. "mizanalsalah").
+    const GOATCOUNTER_SITE = "";
+    if (
+      GOATCOUNTER_SITE &&
+      window.location.protocol === "https:" &&
+      window.location.hostname !== "localhost" &&
+      !document.querySelector('script[data-goatcounter]')
+    ) {
+      const gc = document.createElement("script");
+      gc.async = true;
+      gc.src = "https://gc.zgo.at/count.js";
+      gc.setAttribute("data-goatcounter", `https://${GOATCOUNTER_SITE}.goatcounter.com/count`);
+      document.head.appendChild(gc);
     }
   }
 

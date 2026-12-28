@@ -369,6 +369,29 @@
         ]
       },
       {
+        wide: true,
+        accent: "featured-emerald",
+        kicker: { en: "HadeethEnc Partner · 4 Languages", bn: "HadeethEnc পার্টনার · ৪ ভাষা", ur: "HadeethEnc پارٹنر · 4 زبانیں", hi: "HadeethEnc पार्टनर · 4 भाषाएँ" },
+        title: { en: "Al-Nawawi's 40 Hadiths (42 Complete)", bn: "ইমাম নববীর ৪০ হাদিস (সম্পূর্ণ ৪২টি)", ur: "اربعینِ نووی (مکمل 42 احادیث)", hi: "इमाम नववी की 40 हदीसें (सभी 42)" },
+        arabic: "الْأَرْبَعُونَ النَّوَوِيَّة",
+        desc: {
+          en: "All 42 foundational hadiths of Imam al-Nawawi with full Arabic matn, official HadeethEnc.com translations, verbatim scholarly explanations (Sharh), word meanings, and benefits in English, Bangla, Urdu, and Hindi.",
+          bn: "ইমাম নববী (রহ.)-এর ৪২টি মৌলিক সহিহ হাদিস: পূর্ণ আরবি মতন, HadeethEnc.com-এর প্রামাণ্য বাংলা অনুবাদ, বিস্তারিত শরাহ, শব্দার্থ ও শিক্ষাসহ।",
+          ur: "امام نوویؒ کی مکمل 42 بنیادی احادیث: عربی متن، HadeethEnc.com کا مستند اردو ترجمہ، تشریح، مشکل الفاظ اور فوائد کے ساتھ۔",
+          hi: "इमाम नववी (रह.) की सभी 42 बुनियादी हदीसें: अरबी पाठ, HadeethEnc.com का प्रामाणिक हिंदी अनुवाद, व्याख्या, शब्दार्थ और लाभ सहित।"
+        },
+        count: "42 Hadiths · 4 Languages + Full Sharh",
+        ctaHref: "nawawi-40.html",
+        pills: [
+          { label: "#1 Intentions", href: "nawawi-40.html#h1" },
+          { label: "#2 Jibril (Islam/Iman/Ihsan)", href: "nawawi-40.html#h2" },
+          { label: "#16 Do Not Get Angry", href: "nawawi-40.html#h16" },
+          { label: "#19 Ibn Abbas", href: "nawawi-40.html#h19" },
+          { label: "#24 Qudsi (Oppression)", href: "nawawi-40.html#h24" },
+          { label: "#42 Qudsi (Forgiveness)", href: "nawawi-40.html#h42" }
+        ]
+      },
+      {
         kicker: { en: "Qur'anic Supplications", bn: "কুরআনের দোয়া", ur: "قرآنی دعائیں", hi: "क़ुरआनी दुआएँ" },
         title: { en: "Duas of the Prophets", bn: "নবীদের ৫৫টি দোয়া", ur: "انبیاء کی 55 دعائیں", hi: "नबियों की 55 दुआएँ" },
         arabic: "دَعَوَاتُ الأَنْبِيَاء",

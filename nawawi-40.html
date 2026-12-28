@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Al-Nawawi's 40 Hadiths | Mizan al-Salah</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#0F5132" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Mizan al-Salah" />
+  <meta property="og:title" content="Al-Nawawi's 40 Hadiths | Mizan al-Salah" />
+  <meta property="og:description" content="All 42 foundational hadiths of Imam al-Nawawi with full Arabic matn, official HadeethEnc translations, verbatim scholarly explanations (Sharh), word meanings, and benefits in English, Bangla, Urdu, and Hindi." />
+  <meta property="og:url" content="https://tafsirfaiyaz.github.io/mizan-al-salah/nawawi-40.html" />
+  <meta property="og:image" content="https://tafsirfaiyaz.github.io/mizan-al-salah/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Al-Nawawi's 40 Hadiths | Mizan al-Salah" />
+  <meta name="twitter:description" content="All 42 hadiths of Imam al-Nawawi with official HadeethEnc translations and explanations in 4 languages." />
+  <meta name="twitter:image" content="https://tafsirfaiyaz.github.io/mizan-al-salah/og-image.png" />
+  <meta name="description" content="Imam al-Nawawi's Forty Hadiths (Al-Arba'in an-Nawawiyyah): all 42 foundational hadiths with Arabic text, official HadeethEnc.com translations, explanations, word meanings, and benefits in English, Bangla, Urdu, and Hindi." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:wght@500;600;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="library.css" />
+</head>
+<body>
+  <div class="geo-pattern" aria-hidden="true"></div>
+  <div id="sharedHeaderMount"></div>
+
+  <main class="lib-wrap" id="main">
+    <header class="lib-hero">
+      <div class="kicker" id="nwKicker">Al-Arba'in an-Nawawiyyah</div>
+      <h1 id="nwTitle">Al-Nawawi's 40 Hadiths</h1>
+      <div class="arabic-title" lang="ar" dir="rtl">الْأَرْبَعُونَ النَّوَوِيَّة</div>
+      <div class="rule"></div>
+      <p class="lede" id="nwLede">All 42 foundational prophetic hadiths compiled by Imam Yahya ibn Sharaf al-Nawawi (rahimahullah), presented with full Arabic matn, official HadeethEnc.com translations, verbatim scholarly explanations, word meanings, and practical benefits in four languages.</p>
+
+      <div class="qe-toolbar" role="region" aria-label="Language and reading controls">
+        <div class="qe-lang-pills" role="group" aria-label="Select translation language">
+          <button type="button" class="qe-lang-btn active" data-lang="en" aria-pressed="true">English</button>
+          <button type="button" class="qe-lang-btn" data-lang="bn" aria-pressed="false">বাংলা</button>
+          <button type="button" class="qe-lang-btn" data-lang="ur" aria-pressed="false">اردو</button>
+          <button type="button" class="qe-lang-btn" data-lang="hi" aria-pressed="false">हिन्दी</button>
+        </div>
+        <div class="qe-view-pills" role="group" aria-label="Hadith browsing mode">
+          <button type="button" class="qe-view-btn active" id="nwScopeAllBtn" data-nw-scope="all" aria-pressed="true">All 42 Hadiths</button>
+          <button type="button" class="qe-view-btn" id="nwScopeSingleBtn" data-nw-scope="single" aria-pressed="false">One Hadith</button>
+        </div>
+        <button type="button" class="qe-tafsir-all-btn" id="nwToggleAllExpBtn">Expand All Explanations</button>
+      </div>
+
+      <div class="qe-attribution-banner" id="nwAttributionBanner" aria-live="polite">
+        <p class="qe-banner-status">Loading official HadeethEnc.com dataset...</p>
+      </div>
+
+      <div class="lib-search-bar">
+        <div class="lib-search-input-wrap">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          <input id="nwSearchInput" type="search" placeholder="Search by hadith number, topic, keyword, or narrator..." autocomplete="off" />
+        </div>
+        <div class="lib-search-meta" id="nwSearchMeta">42 hadiths</div>
+      </div>
+    </header>
+
+    <div class="qe-single-surah-bar" id="nwSingleNavBar" hidden>
+      <button type="button" class="qe-nav-btn" id="nwPrevBtn">← Previous Hadith</button>
+      <select id="nwPicker" class="qe-surah-picker" aria-label="Jump to hadith"></select>
+      <button type="button" class="qe-nav-btn" id="nwNextBtn">Next Hadith →</button>
+    </div>
+
+    <section class="nw-list" id="nwList" aria-live="polite"></section>
+  </main>
+
+  <div id="sharedFooterMount"></div>
+
+  <script src="shared-shell.js"></script>
+  <script src="share-card.js"></script>
+  <script src="nawawi-40.js"></script>
+</body>
+</html>

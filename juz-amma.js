@@ -13,15 +13,18 @@
   const RECITERS = {
     alafasy: {
       name: "Mishary Alafasy",
-      url: (s) => `https://download.quranicaudio.com/quran/mishaari_raashid_al_3afaasee/${String(s).padStart(3, "0")}.mp3`
+      url: (s) => `https://download.quranicaudio.com/quran/mishaari_raashid_al_3afaasee/${String(s).padStart(3, "0")}.mp3`,
+      ayahUrl: (s, a) => `https://everyayah.com/data/Alafasy_128kbps/${String(s).padStart(3, "0")}${String(a).padStart(3, "0")}.mp3`
     },
     husary: {
       name: "Mahmoud Al-Husary",
-      url: (s) => `https://download.quranicaudio.com/quran/mahmood_khaleel_al-husaree/${String(s).padStart(3, "0")}.mp3`
+      url: (s) => `https://download.quranicaudio.com/quran/mahmood_khaleel_al-husaree/${String(s).padStart(3, "0")}.mp3`,
+      ayahUrl: (s, a) => `https://everyayah.com/data/Husary_128kbps/${String(s).padStart(3, "0")}${String(a).padStart(3, "0")}.mp3`
     },
     minshawi: {
       name: "Al-Minshawi",
-      url: (s) => `https://server10.mp3quran.net/minsh/${String(s).padStart(3, "0")}.mp3`
+      url: (s) => `https://server10.mp3quran.net/minsh/${String(s).padStart(3, "0")}.mp3`,
+      ayahUrl: (s, a) => `https://everyayah.com/data/Minshawy_Murattal_128kbps/${String(s).padStart(3, "0")}${String(a).padStart(3, "0")}.mp3`
     }
   };
 
@@ -39,6 +42,9 @@
       nextSurah: "Next Surah →",
       prevAyah: "← Prev Ayah",
       nextAyah: "Next Ayah →",
+      playAyah: "Play Ayah",
+      pauseAyah: "Pause Ayah",
+      loopAyah: "Loop Ayah",
       ofLabel: "of",
       listenLabel: "Listen",
       pauseLabel: "Pause",
@@ -74,6 +80,9 @@
       nextSurah: "পরবর্তী সূরা →",
       prevAyah: "← পূর্ববর্তী আয়াত",
       nextAyah: "পরবর্তী আয়াত →",
+      playAyah: "আয়াত শুনুন",
+      pauseAyah: "বিরতি",
+      loopAyah: "বারবার শুনুন",
       ofLabel: "/",
       listenLabel: "শুনুন",
       pauseLabel: "বিরতি",
@@ -109,6 +118,9 @@
       nextSurah: "اگلی سورت →",
       prevAyah: "← پچھلی آیت",
       nextAyah: "اگلی آیت →",
+      playAyah: "آیت سنیں",
+      pauseAyah: "روکیں",
+      loopAyah: "تکرار (لوپ)",
       ofLabel: "از",
       listenLabel: "سنیں",
       pauseLabel: "روکیں",
@@ -144,6 +156,9 @@
       nextSurah: "अगली सूरह →",
       prevAyah: "← पिछली आयत",
       nextAyah: "अगली आयत →",
+      playAyah: "आयत सुनें",
+      pauseAyah: "रोकें",
+      loopAyah: "दोहराएँ (लूप)",
       ofLabel: "/",
       listenLabel: "सुनें",
       pauseLabel: "रोकें",
@@ -262,9 +277,89 @@
     }
   }
 
-  // Shared audio player
+  // Shared audio player (full surah) & dedicated ayah-by-ayah player
   let audioEl = null;
   let playingSurah = null;
+  let ayahAudioEl = null;
+  let playingAyahKey = null; // "s:a"
+  let ayahAudioLoop = false;
+
+  function ensureAyahAudio() {
+    if (ayahAudioEl) return ayahAudioEl;
+    if (typeof Audio === "undefined") return null;
+    ayahAudioEl = new Audio();
+    ayahAudioEl.preload = "none";
+
+    ayahAudioEl.addEventListener("ended", () => {
+      if (!ayahAudioLoop) {
+        playingAyahKey = null;
+        refreshAyahAudioButtons();
+      }
+    });
+
+    ayahAudioEl.addEventListener("error", () => {
+      playingAyahKey = null;
+      refreshAyahAudioButtons();
+    });
+
+    return ayahAudioEl;
+  }
+
+  function stopAyahAudio() {
+    if (ayahAudioEl && !ayahAudioEl.paused) {
+      ayahAudioEl.pause();
+    }
+    playingAyahKey = null;
+    refreshAyahAudioButtons();
+  }
+
+  function refreshAyahAudioButtons() {
+    const copy = UI_COPY[activeLang] || UI_COPY.en;
+    document.querySelectorAll(".qe-sa-play").forEach((btn) => {
+      const key = `${btn.dataset.surah}:${btn.dataset.ayah}`;
+      const isPlaying = playingAyahKey === key && ayahAudioEl && !ayahAudioEl.paused;
+      btn.classList.toggle("playing", isPlaying);
+      btn.setAttribute("aria-pressed", String(isPlaying));
+      const icon = btn.querySelector(".qe-audio-icon");
+      const lbl = btn.querySelector(".qe-audio-lbl");
+      if (icon) icon.textContent = isPlaying ? "⏸" : "▶";
+      if (lbl) lbl.textContent = isPlaying ? copy.pauseAyah : copy.playAyah;
+    });
+    document.querySelectorAll(".qe-sa-loop").forEach((btn) => {
+      btn.classList.toggle("active", ayahAudioLoop);
+      btn.setAttribute("aria-pressed", String(ayahAudioLoop));
+    });
+  }
+
+  function toggleAyahAudio(s, a) {
+    const player = ensureAyahAudio();
+    if (!player) return;
+    if (audioEl && !audioEl.paused) {
+      audioEl.pause();
+      playingSurah = null;
+      refreshAudioButtons();
+    }
+    const key = `${s}:${a}`;
+    if (playingAyahKey === key && !player.paused) {
+      player.pause();
+      refreshAyahAudioButtons();
+      return;
+    }
+    const src = RECITERS[reciterKey].ayahUrl(s, a);
+    if (playingAyahKey !== key || player.src !== src) {
+      playingAyahKey = key;
+      player.src = src;
+    }
+    player.loop = ayahAudioLoop;
+    const p = player.play();
+    if (p && typeof p.catch === "function") {
+      p.catch(() => {
+        playingAyahKey = null;
+        refreshAyahAudioButtons();
+      });
+    }
+    refreshAyahAudioButtons();
+  }
 
   function ensureAudio() {
     if (audioEl) return audioEl;
@@ -701,6 +796,13 @@
         <div class="qe-sa-ornament" aria-hidden="true">✦</div>
         <div class="qe-sa-tr" dir="${textDir}" lang="${lang}">${formatVerbatimHTML(r.t)}</div>
         ${fnHTML}
+        <div class="qe-sa-audio-row">
+          <button type="button" class="qe-audio-btn qe-sa-play" data-surah="${s}" data-ayah="${r.a}" aria-pressed="${playingAyahKey === `${s}:${r.a}` && ayahAudioEl && !ayahAudioEl.paused}">
+            <span class="qe-audio-icon" aria-hidden="true">${playingAyahKey === `${s}:${r.a}` && ayahAudioEl && !ayahAudioEl.paused ? "⏸" : "▶"}</span>
+            <span class="qe-audio-lbl">${escapeHTML(playingAyahKey === `${s}:${r.a}` && ayahAudioEl && !ayahAudioEl.paused ? copy.pauseAyah : copy.playAyah)}</span>
+          </button>
+          <button type="button" class="qe-loop-btn qe-sa-loop ${ayahAudioLoop ? "active" : ""}" aria-pressed="${ayahAudioLoop}" title="Repeat this ayah on loop for memorization">↻ ${escapeHTML(copy.loopAyah)}</button>
+        </div>
         <div class="qe-sa-controls">
           <button type="button" class="qe-nav-btn qe-sa-prev" data-surah="${s}" ${idx <= 0 ? "disabled" : ""}>${escapeHTML(copy.prevAyah)}</button>
           <select class="qe-sa-jump" data-surah="${s}" aria-label="Jump to ayah">${opts}</select>
@@ -845,12 +947,27 @@
     `;
 
     // Wire One-Ayah controls if present
+    const saPlayBtn = qeBox.querySelector(".qe-sa-play");
+    const saLoopBtn = qeBox.querySelector(".qe-sa-loop");
     const prevAyahBtn = qeBox.querySelector(".qe-sa-prev");
     const nextAyahBtn = qeBox.querySelector(".qe-sa-next");
     const jumpAyahSel = qeBox.querySelector(".qe-sa-jump");
+    if (saPlayBtn) {
+      saPlayBtn.addEventListener("click", () => {
+        toggleAyahAudio(Number(saPlayBtn.dataset.surah), Number(saPlayBtn.dataset.ayah));
+      });
+    }
+    if (saLoopBtn) {
+      saLoopBtn.addEventListener("click", () => {
+        ayahAudioLoop = !ayahAudioLoop;
+        if (ayahAudioEl) ayahAudioEl.loop = ayahAudioLoop;
+        refreshAyahAudioButtons();
+      });
+    }
     if (prevAyahBtn) {
       prevAyahBtn.addEventListener("click", () => {
         if ((singleAyahIndex[s] || 0) > 0) {
+          stopAyahAudio();
           singleAyahIndex[s] = (singleAyahIndex[s] || 0) - 1;
           renderOneSurah(s, lang, bundle);
         }
@@ -859,6 +976,7 @@
     if (nextAyahBtn) {
       nextAyahBtn.addEventListener("click", () => {
         if ((singleAyahIndex[s] || 0) < rows.length - 1) {
+          stopAyahAudio();
           singleAyahIndex[s] = (singleAyahIndex[s] || 0) + 1;
           renderOneSurah(s, lang, bundle);
         }
@@ -866,6 +984,7 @@
     }
     if (jumpAyahSel) {
       jumpAyahSel.addEventListener("change", () => {
+        stopAyahAudio();
         singleAyahIndex[s] = Number(jumpAyahSel.value) || 0;
         renderOneSurah(s, lang, bundle);
       });
