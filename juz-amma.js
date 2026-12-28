@@ -4,6 +4,7 @@
   const STORAGE_LANG = "mizan_salah_lang";
   const STORAGE_VIEW = "mizan_juz_view_mode";
   const STORAGE_RECITER = "mizan_juz_reciter";
+  const STORAGE_HIFZ = "mizan_hifz_surahs";
   const SUPPORTED_LANGS = ["en", "bn", "ur", "hi"];
   window.JUZ_AMMA_LANG = window.JUZ_AMMA_LANG || {};
 
@@ -174,9 +175,33 @@
   if (!RECITERS[reciterKey]) reciterKey = "alafasy";
 
   let allTafsirExpanded = false;
+  let hifzMode = false;
+  let hifzBlurTarget = "translation"; // translation | arabic
+  let audioLoop = false;
+  const memorizedSurahs = new Set(loadStorage(STORAGE_HIFZ, []));
   const openSurahTafsir = new Set();
   const pendingLoads = {};
   const arabicAyatCache = {};
+
+  function updateHifzSummary() {
+    const el = document.getElementById("qeHifzCount");
+    if (el) el.textContent = `${memorizedSurahs.size}/37`;
+  }
+
+  function applyHifzClasses() {
+    document.body.classList.toggle("juz-hifz-mode", hifzMode);
+    document.body.setAttribute("data-hifz-blur", hifzMode ? hifzBlurTarget : "none");
+    const subbar = document.getElementById("qeHifzSubbar");
+    if (subbar) subbar.hidden = !hifzMode;
+    const hBtn = document.getElementById("qeHifzBtn");
+    if (hBtn) {
+      hBtn.classList.toggle("active", hifzMode);
+      hBtn.setAttribute("aria-pressed", String(hifzMode));
+    }
+    if (!hifzMode) {
+      document.querySelectorAll(".hifz-revealed").forEach((el) => el.classList.remove("hifz-revealed"));
+    }
+  }
 
   // Single shared audio player so only one surah plays at a time
   let audioEl = null;
@@ -249,6 +274,7 @@
       playingSurah = s;
       player.src = src;
     }
+    player.loop = audioLoop;
     const p = player.play();
     if (p && typeof p.catch === "function") {
       p.catch(() => {
@@ -285,7 +311,54 @@
       btn.setAttribute("aria-pressed", "false");
       btn.innerHTML = `<span class="qe-audio-icon" aria-hidden="true">▶</span><span class="qe-audio-lbl">${escapeHTML(copy.listenLabel)}</span>`;
       btn.addEventListener("click", () => toggleSurahAudio(s));
-      head.appendChild(btn);
+
+      const loopBtn = document.createElement("button");
+      loopBtn.type = "button";
+      loopBtn.className = "qe-loop-btn";
+      loopBtn.title = "Loop surah recitation for memorization";
+      loopBtn.setAttribute("aria-pressed", "false");
+      loopBtn.textContent = "↻ Loop";
+      loopBtn.addEventListener("click", () => {
+        audioLoop = !audioLoop;
+        if (audioEl) audioEl.loop = audioLoop;
+        document.querySelectorAll(".qe-loop-btn").forEach((b) => {
+          b.classList.toggle("active", audioLoop);
+          b.setAttribute("aria-pressed", String(audioLoop));
+        });
+      });
+
+      const isMem = memorizedSurahs.has(s);
+      card.classList.toggle("is-memorized", isMem);
+      const memBtn = document.createElement("button");
+      memBtn.type = "button";
+      memBtn.className = `hifz-check-btn ${isMem ? "checked" : ""}`;
+      memBtn.setAttribute("aria-pressed", String(isMem));
+      memBtn.textContent = isMem ? "✓ Memorized" : "Mark Memorized";
+      memBtn.addEventListener("click", () => {
+        if (memorizedSurahs.has(s)) memorizedSurahs.delete(s);
+        else memorizedSurahs.add(s);
+        const nowMem = memorizedSurahs.has(s);
+        card.classList.toggle("is-memorized", nowMem);
+        memBtn.classList.toggle("checked", nowMem);
+        memBtn.setAttribute("aria-pressed", String(nowMem));
+        memBtn.textContent = nowMem ? "✓ Memorized" : "Mark Memorized";
+        saveStorage(STORAGE_HIFZ, Array.from(memorizedSurahs));
+        updateHifzSummary();
+      });
+
+      const actionsWrap = document.createElement("div");
+      actionsWrap.className = "surah-head-actions";
+      actionsWrap.appendChild(btn);
+      actionsWrap.appendChild(loopBtn);
+      actionsWrap.appendChild(memBtn);
+      head.appendChild(actionsWrap);
+
+      // Tap blurred Arabic or translation in Hifz mode to reveal
+      card.addEventListener("click", (e) => {
+        if (!hifzMode) return;
+        const target = e.target.closest(".qe-vbv-ar, .qe-vbv-tr, .arabic.surah-text, .translation");
+        if (target) target.classList.toggle("hifz-revealed");
+      });
 
       const strip = document.createElement("div");
       strip.className = "qe-audio-strip";
@@ -648,6 +721,24 @@
 
     cacheArabicAyat();
     injectAudioControls();
+    updateHifzSummary();
+
+    const hifzBtn = document.getElementById("qeHifzBtn");
+    if (hifzBtn) {
+      hifzBtn.addEventListener("click", () => {
+        hifzMode = !hifzMode;
+        applyHifzClasses();
+      });
+    }
+
+    document.querySelectorAll("[data-hifz-blur]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        hifzBlurTarget = btn.dataset.hifzBlur;
+        document.querySelectorAll("[data-hifz-blur]").forEach((b) => b.classList.toggle("active", b === btn));
+        document.querySelectorAll(".hifz-revealed").forEach((el) => el.classList.remove("hifz-revealed"));
+        applyHifzClasses();
+      });
+    });
 
     // Wire inline Juz 'Amma language pills
     document.querySelectorAll(".qe-lang-btn").forEach((btn) => {

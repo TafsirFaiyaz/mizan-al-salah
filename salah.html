@@ -68,15 +68,46 @@
           </div>
         </div>
 
-        <!-- 24-Hour Worship Rhythm + Rawatib Mini Progress -->
-        <aside class="cycle-card" aria-label="24-hour worship rhythm">
+        <!-- Local Prayer Times, Live Countdown & Qibla Compass -->
+        <aside class="cycle-card" aria-label="Local prayer times and Qibla direction">
           <div class="cycle-header">
             <div>
-              <span class="eyebrow" data-i18n="cycleEyebrow">24-Hour Worship Rhythm</span>
+              <span class="eyebrow" data-i18n="cycleEyebrow">Local Prayer Times &amp; Qibla</span>
               <h2 class="cycle-title" id="currentWindowTitle">Daily Prayer Windows</h2>
             </div>
             <span class="live-clock" id="liveClock">--:--</span>
           </div>
+
+          <div class="pt-controls" id="ptControls">
+            <select id="ptCitySelect" class="pt-select" aria-label="Select your city"></select>
+            <select id="ptAsrSelect" class="pt-select pt-select-sm" aria-label="Asr calculation school">
+              <option value="hanafi">Asr: Hanafi</option>
+              <option value="standard">Asr: Shafi/Std</option>
+            </select>
+            <button type="button" class="pt-gps-btn" id="ptGpsBtn" title="Use device location (stays on device)">GPS</button>
+          </div>
+
+          <div class="pt-qibla-bar" id="ptQiblaBar">
+            <div class="pt-next-wrap">
+              <span class="pt-next-label" id="ptNextLabel">Next Prayer</span>
+              <strong class="pt-next-val" id="ptNextVal">--</strong>
+            </div>
+            <div class="pt-qibla-dial" title="Qibla direction from North">
+              <svg viewBox="0 0 44 44" width="38" height="38" aria-hidden="true">
+                <circle cx="22" cy="22" r="19" fill="none" stroke="currentColor" stroke-opacity="0.22" stroke-width="1.6" />
+                <text x="22" y="9" text-anchor="middle" font-size="6.5" fill="currentColor" opacity="0.55">N</text>
+                <g id="qiblaArrowGroup" transform="rotate(0 22 22)">
+                  <polygon points="22,7 25.5,22 22,19 18.5,22" fill="var(--gold)" />
+                  <circle cx="22" cy="22" r="2.2" fill="var(--emerald)" />
+                </g>
+              </svg>
+              <div class="pt-qibla-text">
+                <span>Qibla</span>
+                <strong id="ptQiblaDeg">--°</strong>
+              </div>
+            </div>
+          </div>
+
           <p class="cycle-hint" id="currentWindowDesc">Select any time window below to jump directly to its rak'ah sequence and hadith rewards.</p>
           <div class="cycle-strip" id="cycleStrip"></div>
 
@@ -295,6 +326,8 @@
   <script src="data/translations_bn.js"></script>
   <script src="data/translations_ur.js"></script>
   <script src="data/translations_hi.js"></script>
+  <script src="prayer-times.js"></script>
+  <script src="share-card.js"></script>
   <script src="shared-shell.js"></script>
   <script src="app.js"></script>
 </body>

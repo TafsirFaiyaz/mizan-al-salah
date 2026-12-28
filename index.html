@@ -70,7 +70,22 @@
       </div>
     </section>
 
-    <!-- Daily Companion Strip: Name of the Day + Current Prayer Window -->
+    <!-- Guided Spiritual Companion: How Are You Feeling Right Now? -->
+    <section class="heart-section" id="heart-companion">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow" id="heartEyebrow">Guided Companion</span>
+            <h2 id="heartHeading">How are you feeling right now?</h2>
+            <p class="section-sub" id="heartSub">Choose what is on your heart today to receive a matching Name of Allah, a prophetic dua, a Qur'anic verse, and a recommended prayer.</p>
+          </div>
+        </div>
+        <div class="heart-chips" id="heartChips" role="tablist" aria-label="Select how you are feeling"></div>
+        <div class="heart-stage" id="heartStage" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- Daily Companion Strip: Name of the Day + Local Prayer Times & Qibla -->
     <section class="companion-section">
       <div class="container">
         <div class="companion-grid">
@@ -161,6 +176,7 @@
   <script src="data/salahData.js"></script>
   <script src="data/portalData.js"></script>
   <script src="data/i18n.js"></script>
+  <script src="prayer-times.js"></script>
   <script src="shared-shell.js"></script>
   <script src="home.js"></script>
 </body>

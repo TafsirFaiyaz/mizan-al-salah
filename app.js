@@ -331,41 +331,149 @@
     }
   }
 
-  // 24-Hour Cycle Widget
-  function renderCycleWidget() {
-    const now = new Date();
-    const hourDecimal = now.getHours() + now.getMinutes() / 60;
-    const clockEl = document.getElementById("liveClock");
-    clockEl.textContent = now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+  // 24-Hour Local Prayer Times & Qibla Widget
+  let ptWired = false;
+  function wirePrayerTimeControls() {
+    if (ptWired || !window.MIZAN_PRAYER_TIMES) return;
+    ptWired = true;
+    const PT = window.MIZAN_PRAYER_TIMES;
+    const citySel = document.getElementById("ptCitySelect");
+    const asrSel = document.getElementById("ptAsrSelect");
+    const gpsBtn = document.getElementById("ptGpsBtn");
+    const curLoc = PT.loadLocation();
 
-    let currentWindow = DATA.cycleWindows[DATA.cycleWindows.length - 1];
-    for (const w of DATA.cycleWindows) {
-      if (hourDecimal >= w.startHour && hourDecimal < w.endHour) {
-        currentWindow = w;
-        break;
-      }
+    if (citySel) {
+      const opts = PT.PRESET_CITIES.map(
+        (c) => `<option value="${escapeHTML(c.id)}" ${curLoc.id === c.id ? "selected" : ""}>${escapeHTML(c.name)}</option>`
+      ).join("");
+      const customOpt = curLoc.id === "gps" ? `<option value="gps" selected>${escapeHTML(curLoc.name)}</option>` : "";
+      citySel.innerHTML = customOpt + opts;
+      citySel.addEventListener("change", () => {
+        const picked = PT.PRESET_CITIES.find((c) => c.id === citySel.value);
+        if (picked) {
+          PT.saveLocation({ ...picked, asr: asrSel ? asrSel.value : picked.asr });
+          renderCycleWidget();
+        }
+      });
     }
-    if (hourDecimal < 3) {
-      currentWindow = DATA.cycleWindows[DATA.cycleWindows.length - 1];
+
+    if (asrSel) {
+      asrSel.value = curLoc.asr || "hanafi";
+      asrSel.addEventListener("change", () => {
+        const next = { ...PT.loadLocation(), asr: asrSel.value };
+        PT.saveLocation(next);
+        renderCycleWidget();
+      });
     }
+
+    if (gpsBtn) {
+      gpsBtn.addEventListener("click", () => {
+        if (!navigator.geolocation) {
+          showToast("Location unavailable on this device");
+          return;
+        }
+        gpsBtn.disabled = true;
+        gpsBtn.textContent = "...";
+        navigator.geolocation.getCurrentPosition(
+          (pos) => {
+            gpsBtn.disabled = false;
+            gpsBtn.textContent = "GPS";
+            const cur = PT.loadLocation();
+            const locObj = {
+              id: "gps",
+              name: `My Location (${pos.coords.latitude.toFixed(2)}°, ${pos.coords.longitude.toFixed(2)}°)`,
+              lat: pos.coords.latitude,
+              lng: pos.coords.longitude,
+              method: cur.method || "mwl",
+              asr: asrSel ? asrSel.value : cur.asr || "standard"
+            };
+            PT.saveLocation(locObj);
+            if (citySel) {
+              const existing = citySel.querySelector('option[value="gps"]');
+              if (existing) existing.remove();
+              citySel.insertAdjacentHTML("afterbegin", `<option value="gps" selected>${escapeHTML(locObj.name)}</option>`);
+              citySel.value = "gps";
+            }
+            renderCycleWidget();
+            showToast("Prayer times updated to your location");
+          },
+          () => {
+            gpsBtn.disabled = false;
+            gpsBtn.textContent = "GPS";
+            showToast("Select a city from the list instead");
+          },
+          { timeout: 8000 }
+        );
+      });
+    }
+  }
+
+  function renderCycleWidget() {
+    wirePrayerTimeControls();
+    const now = new Date();
+    const clockEl = document.getElementById("liveClock");
+    if (clockEl) clockEl.textContent = now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
 
     const lp = getLocalePack();
-    const getWinLabel = (w) => (lp && lp.cycleNames && lp.cycleNames[w.id]) || w.label;
-
-    document.getElementById("currentWindowTitle").textContent = `${t("cycleCurrent")}: ${getWinLabel(currentWindow)}`;
-    document.getElementById("currentWindowDesc").textContent = t("cycleHint", { time: currentWindow.time });
+    const getWinLabel = (id, fallback) => (lp && lp.cycleNames && lp.cycleNames[id]) || fallback;
 
     const strip = document.getElementById("cycleStrip");
-    strip.innerHTML = DATA.cycleWindows
-      .map(
-        (w) => `
-      <button type="button" class="cycle-node ${w.id === currentWindow.id ? "now" : ""}"
-        data-target-view="${w.targetView}" data-target-id="${w.targetId}">
-        <span class="cycle-node-name">${escapeHTML(getWinLabel(w))}</span>
-        <span class="cycle-node-time">${escapeHTML(w.time)}</span>
-      </button>`
-      )
-      .join("");
+    if (window.MIZAN_PRAYER_TIMES) {
+      const snap = window.MIZAN_PRAYER_TIMES.getSnapshot(now);
+      const nextVal = document.getElementById("ptNextVal");
+      const qiblaDeg = document.getElementById("ptQiblaDeg");
+      const qiblaArrow = document.getElementById("qiblaArrowGroup");
+
+      document.getElementById("currentWindowTitle").textContent = `${t("cycleCurrent")}: ${getWinLabel(snap.currentWindow.id, snap.currentWindow.label)}`;
+      document.getElementById("currentWindowDesc").textContent = `${snap.loc.name} · Sunrise ${snap.formatted.sunrise} · Last Third ${snap.formatted.tahajjud}`;
+      if (nextVal) nextVal.textContent = `${snap.nextPrayer.label} · ${snap.nextPrayer.timeFormatted} (in ${snap.nextPrayer.countdown})`;
+      if (qiblaDeg) qiblaDeg.textContent = `${snap.qibla.degrees}° ${snap.qibla.compass}`;
+      if (qiblaArrow) qiblaArrow.setAttribute("transform", `rotate(${snap.qibla.degrees} 22 22)`);
+
+      const nodes = [
+        { id: "fajr", label: getWinLabel("fajr", "Fajr"), time: snap.formatted.fajr, view: "daily", target: "fajr" },
+        { id: "ishraq", label: getWinLabel("ishraq", "Ishraq"), time: snap.formatted.ishraq, view: "extra", target: "ishraq" },
+        { id: "duha", label: getWinLabel("duha", "Duha"), time: snap.formatted.duha, view: "extra", target: "duha" },
+        { id: "zuhr", label: getWinLabel("zuhr", "Zuhr"), time: snap.formatted.zuhr, view: "daily", target: "zuhr" },
+        { id: "asr", label: getWinLabel("asr", "Asr"), time: snap.formatted.asr, view: "daily", target: "asr" },
+        { id: "maghrib", label: getWinLabel("maghrib", "Maghrib"), time: snap.formatted.maghrib, view: "daily", target: "maghrib" },
+        { id: "isha", label: getWinLabel("isha", "Isha"), time: snap.formatted.isha, view: "daily", target: "isha" },
+        { id: "tahajjud", label: getWinLabel("tahajjud", "Tahajjud"), time: snap.formatted.tahajjud, view: "extra", target: "tahajjud" }
+      ];
+
+      strip.innerHTML = nodes
+        .map(
+          (w) => `
+        <button type="button" class="cycle-node ${w.id === snap.currentWindow.id ? "now" : ""}"
+          data-target-view="${w.view}" data-target-id="${w.target}">
+          <span class="cycle-node-name">${escapeHTML(w.label)}</span>
+          <span class="cycle-node-time">${escapeHTML(w.time)}</span>
+        </button>`
+        )
+        .join("");
+    } else {
+      const hourDecimal = now.getHours() + now.getMinutes() / 60;
+      let currentWindow = DATA.cycleWindows[DATA.cycleWindows.length - 1];
+      for (const w of DATA.cycleWindows) {
+        if (hourDecimal >= w.startHour && hourDecimal < w.endHour) {
+          currentWindow = w;
+          break;
+        }
+      }
+      if (hourDecimal < 3) currentWindow = DATA.cycleWindows[DATA.cycleWindows.length - 1];
+      document.getElementById("currentWindowTitle").textContent = `${t("cycleCurrent")}: ${getWinLabel(currentWindow.id, currentWindow.label)}`;
+      document.getElementById("currentWindowDesc").textContent = t("cycleHint", { time: currentWindow.time });
+      strip.innerHTML = DATA.cycleWindows
+        .map(
+          (w) => `
+        <button type="button" class="cycle-node ${w.id === currentWindow.id ? "now" : ""}"
+          data-target-view="${w.targetView}" data-target-id="${w.targetId}">
+          <span class="cycle-node-name">${escapeHTML(getWinLabel(w.id, w.label))}</span>
+          <span class="cycle-node-time">${escapeHTML(w.time)}</span>
+        </button>`
+        )
+        .join("");
+    }
 
     strip.querySelectorAll(".cycle-node").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -406,6 +514,7 @@
             ${showContextChip && h.contextLabel ? `<span class="context-chip">${escapeHTML(h.contextLabel)}</span>` : ""}
           </div>
           <div class="hadith-card-actions">
+            <button type="button" class="small-action-btn share-hadith-btn" data-id="${escapeHTML(h.id)}">Share Card</button>
             <button type="button" class="small-action-btn copy-hadith-btn" data-id="${escapeHTML(h.id)}">${escapeHTML(t("copyBtn"))}</button>
             <button type="button" class="small-action-btn save-hadith-btn ${isSaved ? "saved" : ""}" data-id="${escapeHTML(h.id)}">
               ${escapeHTML(isSaved ? t("savedBtn") : t("saveBtn"))}
@@ -524,6 +633,24 @@
         }
         const panel = document.getElementById(btn.getAttribute("aria-controls"));
         if (panel) panel.hidden = !nextOpen;
+      });
+    });
+
+    container.querySelectorAll(".share-hadith-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (!window.MIZAN_SHARE_CARD) return;
+        const raw = ALL_HADITHS.find((item) => item.id === btn.dataset.id);
+        if (!raw) return;
+        const h = getLocalizedHadith(raw);
+        const src = h.isHadeethEnc ? `${h.reference} · Source: HadeethEnc.com` : `${h.reference} (${h.grade})`;
+        window.MIZAN_SHARE_CARD.open({
+          kicker: h.contextLabel || "Authentic Hadith",
+          title: h.reward,
+          arabic: h.arabic,
+          body: h.text,
+          source: src,
+          dir: state.lang === "ur" ? "rtl" : "ltr"
+        });
       });
     });
 

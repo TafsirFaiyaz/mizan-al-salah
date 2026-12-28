@@ -93,12 +93,31 @@
     const titleEl = document.getElementById("homeWindowTitle");
     const descEl = document.getElementById("homeWindowDesc");
     const cardEl = document.getElementById("prayerWindowCard");
-    if (!clockEl || !DATA.worshipCycle || !DATA.worshipCycle.length) return;
+    if (!clockEl) return;
 
     const now = new Date();
-    const hour = now.getHours();
     clockEl.textContent = now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
 
+    if (window.MIZAN_PRAYER_TIMES) {
+      const snap = window.MIZAN_PRAYER_TIMES.getSnapshot(now);
+      if (titleEl) {
+        titleEl.textContent = `Next: ${snap.nextPrayer.label} at ${snap.nextPrayer.timeFormatted} (in ${snap.nextPrayer.countdown})`;
+      }
+      if (descEl) {
+        descEl.textContent = `${snap.loc.name} · ${snap.currentWindow.label} · Qibla ${snap.qibla.degrees}° ${snap.qibla.compass} · Tap for full local timetable & Qibla`;
+      }
+      if (cardEl) {
+        const href =
+          snap.currentWindow.targetType === "daily"
+            ? "salah.html?wakt=" + encodeURIComponent(snap.currentWindow.targetId)
+            : "salah.html?extra=" + encodeURIComponent(snap.currentWindow.targetId);
+        cardEl.setAttribute("href", href);
+      }
+      return;
+    }
+
+    if (!DATA.worshipCycle || !DATA.worshipCycle.length) return;
+    const hour = now.getHours();
     const activeSlot =
       DATA.worshipCycle.find((slot) => {
         if (slot.startHour <= slot.endHour) return hour >= slot.startHour && hour < slot.endHour;
@@ -116,6 +135,172 @@
         cardEl.setAttribute("href", href);
       }
     }
+  }
+
+  // Guided Companion: "How Are You Feeling Right Now?"
+  const HEART_UI = {
+    en: {
+      eyebrow: "Guided Companion",
+      heading: "How are you feeling right now?",
+      sub: "Choose what is on your heart today to receive a matching Name of Allah, a prophetic dua, a Qur'anic verse, and a recommended prayer.",
+      cardName: "Call Upon Allah",
+      cardDua: "Make This Dua",
+      cardVerse: "Read This Verse",
+      cardSalah: "Stand in Prayer"
+    },
+    bn: {
+      eyebrow: "আত্মিক সহচর",
+      heading: "এই মুহূর্তে আপনার মনের অবস্থা কেমন?",
+      sub: "আপনার বর্তমান অনুভূতি বেছে নিন, সাথে সাথেই পাবেন উপযুক্ত আল্লাহর নাম, নবীর দোয়া, কুরআনের আয়াত ও সুন্নাহ নামাজ।",
+      cardName: "আল্লাহকে ডাকুন",
+      cardDua: "এই দোয়াটি পড়ুন",
+      cardVerse: "এই আয়াতটি পড়ুন",
+      cardSalah: "নামাজে দাঁড়ান"
+    },
+    ur: {
+      eyebrow: "روحانی رفیق",
+      heading: "اس وقت آپ کیسا محسوس کر رہے ہیں؟",
+      sub: "اپنی کیفیت منتخب کریں اور اسی لمحے مناسب اسمِ الٰہی، مسنون دعا، قرآنی آیت اور نفل نماز پائیں۔",
+      cardName: "اللہ کو اس نام سے پکاریں",
+      cardDua: "یہ دعا پڑھیں",
+      cardVerse: "یہ آیت پڑھیں",
+      cardSalah: "نماز میں کھڑے ہوں"
+    },
+    hi: {
+      eyebrow: "आध्यात्मिक साथी",
+      heading: "इस समय आप कैसा महसूस कर रहे हैं?",
+      sub: "अपने मन की स्थिति चुनें और तुरंत उपयुक्त अल्लाह का नाम, नबी की दुआ, क़ुरआन की आयत और नमाज़ पाएँ।",
+      cardName: "अल्लाह को इस नाम से पुकारें",
+      cardDua: "यह दुआ पढ़ें",
+      cardVerse: "यह आयत पढ़ें",
+      cardSalah: "नमाज़ में खड़े हों"
+    }
+  };
+
+  const HEART_STATES = [
+    {
+      id: "anxious",
+      label: { en: "Anxious or Worried", bn: "দুশ্চিন্তাগ্রস্ত", ur: "فکرمند یا پریشان", hi: "चिंतित या परेशान" },
+      name: { ar: "السَّلَامُ", title: "As-Salam (#5)", sub: "The Source of Peace and Safety", href: "99-names-of-allah.html#name-5" },
+      dua: { ar: "لَا إِلَٰهَ إِلَّا أَنتَ سُبْحَانَكَ إِنِّي كُنتُ مِنَ الظَّالِمِينَ", title: "Dua of Prophet Yunus (AS)", sub: "Cry for relief from distress (21:87)", href: "duas-of-the-prophets.html#yunus" },
+      verse: { title: "Surah Ash-Sharh (94)", sub: "Indeed, with hardship comes ease", href: "juz-amma.html#s94" },
+      salah: { title: "Salatul Tahajjud", sub: "Pour your heart out in the quiet last third of the night", href: "salah.html?extra=tahajjud" }
+    },
+    {
+      id: "overwhelmed",
+      label: { en: "Overwhelmed", bn: "বিপর্যস্ত ও ক্লান্ত", ur: "مغلوب یا تھکا ہوا", hi: "अभिभूत और थका हुआ" },
+      name: { ar: "الْوَكِيلُ", title: "Al-Wakil (#52)", sub: "The Disposer of Affairs, the Trustee", href: "99-names-of-allah.html#name-52" },
+      dua: { ar: "أَنِّي مَغْلُوبٌ فَانتَصِرْ", title: "Dua of Prophet Nuh (AS)", sub: "Three words when you cannot carry any more (54:10)", href: "duas-of-the-prophets.html#nuh" },
+      verse: { title: "Al-Baqara · 2:153", sub: "Seek help through patience and prayer; Allah is with the patient", href: "topical-verse-index.html#v-2-153" },
+      salah: { title: "Salatul Duha", sub: "Four rak'ahs in the morning and Allah suffices your whole day", href: "salah.html?extra=duha" }
+    },
+    {
+      id: "grateful",
+      label: { en: "Grateful & Blessed", bn: "কৃতজ্ঞ ও আনন্দিত", ur: "شکر گزار", hi: "कृतज्ञ और प्रसन्न" },
+      name: { ar: "الْوَهَّابُ", title: "Al-Wahhab (#16)", sub: "The Ever-Bestowing Giver", href: "99-names-of-allah.html#name-16" },
+      dua: { ar: "رَبِّ أَوْزِعْنِي أَنْ أَشْكُرَ نِعْمَتَكَ", title: "Dua of Prophet Sulayman (AS)", sub: "Asking to stay grateful for every blessing (27:19)", href: "duas-of-the-prophets.html#sulayman" },
+      verse: { title: "Ibrahim · 14:7", sub: "If you are grateful, I will surely increase you", href: "topical-verse-index.html#v-14-7" },
+      salah: { title: "Salatul Duha (360 Joints)", sub: "Two rak'ahs that fulfill charity for every joint in your body", href: "salah.html?extra=duha" }
+    },
+    {
+      id: "guidance",
+      label: { en: "Seeking Guidance", bn: "সিদ্ধান্তহীনতায়", ur: "رہنمائی کی تلاش", hi: "मार्गदर्शन की तलाश" },
+      name: { ar: "الْهَادِي", title: "Al-Hadi (#94)", sub: "The Guide to the Straight Path", href: "99-names-of-allah.html#name-94" },
+      dua: { ar: "رَبِّ إِنِّي لِمَا أَنزَلْتَ إِلَيَّ مِنْ خَيْرٍ فَقِيرٌ", title: "Dua of Prophet Musa (AS)", sub: "Asking Allah for whatever good He sends down (28:24)", href: "duas-of-the-prophets.html#musa" },
+      verse: { title: "At-Talaaq · 65:3", sub: "He will provide from where you never expected", href: "topical-verse-index.html#v-65-3" },
+      salah: { title: "Salatul Istikhara", sub: "Two rak'ahs plus the prophetic guidance supplication", href: "salah.html?extra=istikhara" }
+    },
+    {
+      id: "forgiveness",
+      label: { en: "Seeking Forgiveness", bn: "ক্ষমা প্রার্থনা", ur: "مغفرت کی طلب", hi: "क्षमा की तलाश" },
+      name: { ar: "الْغَفَّارُ", title: "Al-Ghaffar (#14)", sub: "The All-Forgiving Who Conceals Sins", href: "99-names-of-allah.html#name-14" },
+      dua: { ar: "رَبَّنَا ظَلَمْنَا أَنفُسَنَا وَإِن لَّمْ تَغْفِرْ لَنَا", title: "Dua of Prophet Adam (AS)", sub: "The first dua of sincere repentance (7:23)", href: "duas-of-the-prophets.html#adam" },
+      verse: { title: "Az-Zumar · 39:53", sub: "Do not despair of the mercy of Allah", href: "topical-verse-index.html#v-39-53" },
+      salah: { title: "Salatul Tawbah", sub: "Make wudu, pray two calm rak'ahs, and ask Allah's pardon", href: "salah.html?extra=tawbah" }
+    },
+    {
+      id: "exam",
+      label: { en: "Before an Exam", bn: "পরীক্ষা বা সাক্ষাৎকার", ur: "امتحان سے پہلے", hi: "परीक्षा से पहले" },
+      name: { ar: "الْفَتَّاحُ", title: "Al-Fattah (#18)", sub: "The Opener of Doors & Understanding", href: "99-names-of-allah.html#name-18" },
+      dua: { ar: "رَبِّ اشْرَحْ لِي صَدْرِي وَيَسِّرْ لِي أَمْرِي", title: "Exams & Study Duas", sub: "Musa's dua for clarity, ease, and steady speech (20:25-28)", href: "duas-life-milestones.html#study" },
+      verse: { title: "Surah Ad-Duha (93)", sub: "Your Lord has neither forsaken you nor is displeased", href: "juz-amma.html#s93" },
+      salah: { title: "Tahiyyatul Wudu", sub: "Two focused rak'ahs after wudu to calm the heart", href: "salah.html?extra=tahiyyatul-wudu" }
+    },
+    {
+      id: "low-iman",
+      label: { en: "Low in Iman", bn: "ঈমানে দুর্বলতা", ur: "ایمانی کمزوری", hi: "ईमान में कमी" },
+      name: { ar: "الْوَدُودُ", title: "Al-Wadud (#47)", sub: "The Most Loving", href: "99-names-of-allah.html#name-47" },
+      dua: { ar: "رَبِّ اجْعَلْنِي مُقِيمَ الصَّلَاةِ", title: "Dua of Prophet Ibrahim (AS)", sub: "Asking Allah to make you steadfast in prayer (14:40)", href: "duas-of-the-prophets.html#ibrahim" },
+      verse: { title: "The Good Tree Parable (14:24)", sub: "How a rooted word of faith grows steady and fruitful", href: "quranic-parables.html#good-word" },
+      salah: { title: "Fajr & Its 2 Sunnah", sub: "Better than the world and everything in it", href: "salah.html?wakt=fajr" }
+    },
+    {
+      id: "grieving",
+      label: { en: "Grieving or Hurting", bn: "শোক ও কষ্টে", ur: "غم یا تکلیف میں", hi: "दुःख या पीड़ा में" },
+      name: { ar: "اللَّطِيفُ", title: "Al-Latif (#30)", sub: "The Subtle, the Gentle", href: "99-names-of-allah.html#name-30" },
+      dua: { ar: "أَنِّي مَسَّنِيَ الضُّرُّ وَأَنتَ أَرْحَمُ الرَّاحِمِينَ", title: "Grief & Anxiety Duas", sub: "Prophet Ayyub's quiet call to the Most Merciful (21:83)", href: "duas-life-milestones.html#grief" },
+      verse: { title: "Al-Baqara · 2:156", sub: "Indeed we belong to Allah, and to Him we return", href: "topical-verse-index.html#v-2-156" },
+      salah: { title: "Salatul Awwabin", sub: "Returning gently to Allah during the quiet hours", href: "salah.html?extra=awwabin" }
+    }
+  ];
+
+  let activeHeartId = "anxious";
+
+  function renderHeartCompanion() {
+    const chipsEl = document.getElementById("heartChips");
+    const stageEl = document.getElementById("heartStage");
+    if (!chipsEl || !stageEl) return;
+
+    const ui = HEART_UI[currentLang] || HEART_UI.en;
+    const eb = document.getElementById("heartEyebrow");
+    const hd = document.getElementById("heartHeading");
+    const sb = document.getElementById("heartSub");
+    if (eb) eb.textContent = ui.eyebrow;
+    if (hd) hd.textContent = ui.heading;
+    if (sb) sb.textContent = ui.sub;
+
+    chipsEl.innerHTML = HEART_STATES.map((st) => {
+      const isAct = st.id === activeHeartId;
+      const lbl = st.label[currentLang] || st.label.en;
+      return `<button type="button" role="tab" aria-selected="${isAct}" class="heart-chip ${isAct ? "active" : ""}" data-heart-id="${st.id}">${escapeHTML(lbl)}</button>`;
+    }).join("");
+
+    chipsEl.querySelectorAll(".heart-chip").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeHeartId = btn.dataset.heartId;
+        renderHeartCompanion();
+      });
+    });
+
+    const cur = HEART_STATES.find((s) => s.id === activeHeartId) || HEART_STATES[0];
+    stageEl.innerHTML = `
+      <div class="heart-grid">
+        <a class="heart-card" href="${escapeHTML(cur.name.href)}">
+          <span class="heart-card-tag">${escapeHTML(ui.cardName)}</span>
+          <div class="heart-ar arabic-text" lang="ar" dir="rtl">${escapeHTML(cur.name.ar)}</div>
+          <h4>${escapeHTML(cur.name.title)}</h4>
+          <p>${escapeHTML(cur.name.sub)}</p>
+        </a>
+        <a class="heart-card" href="${escapeHTML(cur.dua.href)}">
+          <span class="heart-card-tag">${escapeHTML(ui.cardDua)}</span>
+          <div class="heart-ar heart-ar-sm arabic-text" lang="ar" dir="rtl">${escapeHTML(cur.dua.ar)}</div>
+          <h4>${escapeHTML(cur.dua.title)}</h4>
+          <p>${escapeHTML(cur.dua.sub)}</p>
+        </a>
+        <a class="heart-card" href="${escapeHTML(cur.verse.href)}">
+          <span class="heart-card-tag">${escapeHTML(ui.cardVerse)}</span>
+          <h4>${escapeHTML(cur.verse.title)}</h4>
+          <p>${escapeHTML(cur.verse.sub)}</p>
+          <span class="heart-go">Read verse →</span>
+        </a>
+        <a class="heart-card" href="${escapeHTML(cur.salah.href)}">
+          <span class="heart-card-tag">${escapeHTML(ui.cardSalah)}</span>
+          <h4>${escapeHTML(cur.salah.title)}</h4>
+          <p>${escapeHTML(cur.salah.sub)}</p>
+          <span class="heart-go">Open prayer guide →</span>
+        </a>
+      </div>
+    `;
   }
 
   function renderPortalBento() {
@@ -423,6 +608,7 @@
   function renderAll() {
     applyStaticStrings();
     renderPortalBento();
+    renderHeartCompanion();
     renderDailySpotlight();
     renderPrayerWindowCard();
     renderResumePill();

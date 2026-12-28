@@ -1353,6 +1353,190 @@ article.name .reflection {
   text-align: right;
 }
 
+/* Hifz Memorization Mode (Juz 'Amma & 99 Names of Allah) */
+.hifz-panel {
+  margin: 1.25rem auto 0;
+  max-width: 780px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 1rem 1.15rem;
+  box-shadow: var(--shadow-sm);
+  display: grid;
+  gap: 0.65rem;
+  text-align: start;
+}
+
+.hifz-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.hifz-progress-info {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+}
+
+.hifz-eyebrow {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--gold);
+}
+
+.hifz-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.hifz-btn {
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 0.44rem 0.88rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.hifz-btn:hover {
+  border-color: var(--emerald);
+  color: var(--emerald);
+}
+
+.hifz-btn.active {
+  background: var(--emerald);
+  border-color: var(--emerald);
+  color: #ffffff;
+}
+
+[data-theme="dark"] .hifz-btn.active {
+  color: #08120e;
+}
+
+.hifz-hint {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.hifz-subbar {
+  margin: 0.65rem auto 0;
+  max-width: 780px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem 0.8rem;
+  padding: 0.55rem 0.95rem;
+  border-radius: 12px;
+  background: var(--gold-soft);
+  border: 1px solid var(--gold-border);
+}
+
+.hifz-subbar[hidden] {
+  display: none;
+}
+
+.hifz-sub-tip {
+  font-size: 0.77rem;
+  color: var(--text-muted);
+}
+
+.surah-head-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  justify-content: flex-end;
+}
+
+.qe-loop-btn,
+.hifz-check-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.34rem 0.68rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.qe-loop-btn:hover,
+.hifz-check-btn:hover {
+  border-color: var(--emerald);
+  color: var(--emerald);
+}
+
+.qe-loop-btn.active,
+.hifz-check-btn.checked {
+  background: var(--emerald-soft);
+  border-color: var(--emerald);
+  color: var(--emerald);
+}
+
+article.card.is-memorized,
+article.name.is-memorized {
+  border-inline-start: 4px solid var(--emerald);
+}
+
+.name-card-actions {
+  margin-top: 0.65rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  align-items: center;
+}
+
+/* Soft Blur & Tap-to-Reveal in Hifz / Quiz Modes */
+body.juz-hifz-mode[data-hifz-blur="translation"] .qe-vbv-tr,
+body.juz-hifz-mode[data-hifz-blur="translation"] .translation,
+body.juz-hifz-mode[data-hifz-blur="arabic"] .qe-vbv-ar,
+body.juz-hifz-mode[data-hifz-blur="arabic"] .arabic.surah-text {
+  filter: blur(7px);
+  cursor: pointer;
+  user-select: none;
+  transition: filter 0.2s ease;
+}
+
+body.juz-hifz-mode .hifz-revealed {
+  filter: none !important;
+  user-select: auto !important;
+}
+
+body.names-quiz-mode article.name .n-meaning,
+body.names-quiz-mode article.name .reflection {
+  filter: blur(6px);
+  user-select: none;
+  transition: filter 0.2s ease;
+}
+
+body.names-quiz-mode article.name {
+  cursor: pointer;
+}
+
+body.names-quiz-mode article.name.revealed .n-meaning,
+body.names-quiz-mode article.name.revealed .reflection {
+  filter: none;
+  user-select: auto;
+}
+
 /* Closing Finale Banner */
 .finale {
   margin-top: 3rem;

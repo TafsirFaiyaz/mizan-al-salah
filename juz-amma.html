@@ -41,7 +41,16 @@
         <option value="husary">Reciter: Mahmoud Al-Husary</option>
         <option value="minshawi">Reciter: Al-Minshawi</option>
       </select>
+      <button type="button" class="hifz-btn" id="qeHifzBtn" aria-pressed="false">Hifz Mode (<span id="qeHifzCount">0/37</span>)</button>
       <button type="button" class="qe-tafsir-all-btn" id="qeToggleAllTafsirBtn" hidden>Expand All Tafsir</button>
+    </div>
+    <div class="hifz-subbar" id="qeHifzSubbar" hidden>
+      <span class="hifz-eyebrow">Hifz Practice</span>
+      <div class="qe-view-pills" role="group" aria-label="Choose what to blur while memorizing">
+        <button type="button" class="qe-view-btn active" data-hifz-blur="translation">Blur Translation</button>
+        <button type="button" class="qe-view-btn" data-hifz-blur="arabic">Blur Arabic</button>
+      </div>
+      <span class="hifz-sub-tip">Tap any blurred text to reveal · Use Loop on audio to repeat a surah</span>
     </div>
 
     <div class="qe-attribution-banner" id="qeAttributionBanner" aria-live="polite">
@@ -629,6 +638,7 @@
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg>
   </button>
 
+  <script src="share-card.js"></script>
   <script src="shared-shell.js"></script>
   <script src="juz-amma.js"></script>
 </body>
