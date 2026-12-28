@@ -10,6 +10,52 @@
     ur: window.SALAH_LOCALE_UR,
     hi: window.SALAH_LOCALE_HI
   };
+  window.HADEETHENC_LANG = window.HADEETHENC_LANG || {};
+  const hePendingLoads = {};
+
+  const HE_UI = {
+    en: {
+      missingTitle: "Official explanation not yet published on HadeethEnc.com",
+      missingBody: "Only the official translation is currently published on HadeethEnc.com for this language. Per HadeethEnc terms, we do not auto-translate missing explanations. Switch to English, Bangla, or Urdu to read the full scholarly explanation.",
+      reportNote: "Verbatim text and explanation published free of charge. Report any textual error to"
+    },
+    bn: {
+      missingTitle: "এই ভাষায় HadeethEnc.com-এ এখনো ব্যাখ্যা প্রকাশিত হয়নি",
+      missingBody: "এই ভাষায় বর্তমানে কেবল হাদিসের অনুবাদ প্রকাশিত আছে। HadeethEnc-এর নীতিমালা অনুযায়ী অনুপস্থিত ব্যাখ্যা স্বয়ংক্রিয়ভাবে অনুবাদ করা হয়নি। পূর্ণ ব্যাখ্যা পড়তে ইংরেজি, বাংলা বা উর্দু নির্বাচন করুন।",
+      reportNote: "মূল প্রকাশিত পাঠ অনুযায়ী সম্পূর্ণ ও বিনামূল্যে প্রদর্শিত। কোনো ত্রুটি চোখে পড়লে জানান:"
+    },
+    ur: {
+      missingTitle: "اس زبان میں HadeethEnc.com پر تشریح ابھی شائع نہیں ہوئی",
+      missingBody: "اس زبان میں فی الحال صرف حدیث کا ترجمہ شائع ہے۔ HadeethEnc کے اصولوں کے مطابق غیر شائع شدہ تشریح کا خودکار ترجمہ شامل نہیں کیا گیا۔ مکمل تشریح کے لیے اردو، انگریزی یا بنگلہ منتخب کریں۔",
+      reportNote: "اصل شائع شدہ متن کے مطابق مکمل اور مفت پیش کیا گیا ہے۔ کسی بھی غلطی کی اطلاع دیں:"
+    },
+    hi: {
+      missingTitle: "आधिकारिक हिंदी व्याख्या अभी HadeethEnc.com पर प्रकाशित नहीं है",
+      missingBody: "इस हदीस का केवल आधिकारिक हिंदी अनुवाद वर्तमान में HadeethEnc.com पर प्रकाशित है। HadeethEnc की शर्तों के अनुसार अनुपलब्ध व्याख्या का स्वचालित अनुवाद नहीं जोड़ा गया है। पूर्ण HadeethEnc व्याख्या पढ़ने के लिए ऊपर English, বাংলা या اردو चुनें।",
+      reportNote: "मूल प्रकाशित पाठ के अनुसार पूर्ण और निःशुल्क प्रस्तुत। किसी त्रुटि की सूचना दें:"
+    }
+  };
+
+  function formatVerbatimHTML(str) {
+    return escapeHTML(str).replace(/\r?\n/g, "<br />");
+  }
+
+  function loadHadeethEncBundle(lang) {
+    if (window.HADEETHENC_LANG[lang]) return Promise.resolve(window.HADEETHENC_LANG[lang]);
+    if (hePendingLoads[lang]) return hePendingLoads[lang];
+    hePendingLoads[lang] = new Promise((resolve, reject) => {
+      const s = document.createElement("script");
+      s.src = `data/hadeethenc/${lang}.js`;
+      s.async = true;
+      s.onload = () => {
+        if (window.HADEETHENC_LANG[lang]) resolve(window.HADEETHENC_LANG[lang]);
+        else reject(new Error(`Missing window.HADEETHENC_LANG["${lang}"]`));
+      };
+      s.onerror = () => reject(new Error(`Failed to load data/hadeethenc/${lang}.js`));
+      document.head.appendChild(s);
+    });
+    return hePendingLoads[lang];
+  }
 
   const TODAY_KEY = new Date().toISOString().slice(0, 10);
   const STORAGE_KEYS = {
@@ -131,6 +177,10 @@
     const lp = getLocalePack();
     const loc = lp && lp.hadiths && canonicalKey ? lp.hadiths[canonicalKey] : null;
 
+    const heBundle = window.HADEETHENC_LANG && window.HADEETHENC_LANG[state.lang];
+    const heEntry = heBundle && heBundle.entries && canonicalKey ? heBundle.entries[canonicalKey] : null;
+    const isHadeethEnc = Boolean(heEntry && heEntry.available);
+
     let contextLabel = "";
     if (hadith.prayerId && hadith.unitId) {
       const p = DATA.dailyPrayers.find((x) => x.id === hadith.prayerId);
@@ -146,19 +196,47 @@
       }
     }
 
+    if (isHadeethEnc) {
+      return {
+        ...hadith,
+        canonicalKey,
+        contextLabel,
+        isHadeethEnc: true,
+        heAttribution: heEntry.attribution || "",
+        heGrade: heEntry.grade || "",
+        reward: (loc && loc.reward) || hadith.reward,
+        narrator: (loc && loc.narrator) || hadith.narrator,
+        text: heEntry.hadeeth || (loc && loc.english) || hadith.english,
+        benefit: (loc && loc.benefit) || hadith.benefit,
+        sharh: {
+          isHadeethEnc: true,
+          hasExplanation: Boolean(heEntry.hasExplanation),
+          source: "Source: HadeethEnc.com",
+          explanation: heEntry.hasExplanation ? heEntry.explanation : "",
+          points: heEntry.hasExplanation && Array.isArray(heEntry.hints) ? heEntry.hints : [],
+          wordsMeanings: Array.isArray(heEntry.wordsMeanings) ? heEntry.wordsMeanings : [],
+          hadeethEncUrl: heEntry.url || "https://hadeethenc.com"
+        }
+      };
+    }
+
     return {
       ...hadith,
       canonicalKey,
       contextLabel,
+      isHadeethEnc: false,
       reward: (loc && loc.reward) || hadith.reward,
       narrator: (loc && loc.narrator) || hadith.narrator,
       text: (loc && loc.english) || hadith.english,
       benefit: (loc && loc.benefit) || hadith.benefit,
       sharh: {
+        isHadeethEnc: false,
+        hasExplanation: Boolean((loc && loc.sharhText) || (enSharh && enSharh.explanation)),
         source: (loc && loc.sharhSource) || (enSharh && enSharh.source) || "",
         explanation: (loc && loc.sharhText) || (enSharh && enSharh.explanation) || "",
         points: (loc && loc.sharhPoints) || (enSharh && enSharh.points) || [],
-        hadeethEncUrl: (enSharh && enSharh.hadeethEncUrl) || "https://hadeethenc.com"
+        wordsMeanings: [],
+        hadeethEncUrl: ""
       }
     };
   }
@@ -169,6 +247,18 @@
     toast.classList.add("show");
     clearTimeout(showToast._timer);
     showToast._timer = setTimeout(() => toast.classList.remove("show"), 2300);
+  }
+
+  function rerenderActiveViews() {
+    renderCycleWidget();
+    updateTrackerBadges();
+    if (state.activeView === "daily") renderDailyView();
+    if (state.activeView === "extra") renderExtraView();
+    if (state.activeView === "search") renderSearchIndex();
+    if (state.activeView === "tracker") renderTrackerView();
+    if (state.activeView === "benchmark") renderBenchmarks();
+    const drawer = document.getElementById("bookmarksDrawer");
+    if (drawer && !drawer.hidden) renderBookmarksDrawer();
   }
 
   // Language & Theme Application
@@ -194,16 +284,17 @@
       el.setAttribute("placeholder", t(key));
     });
 
-    // Re-render all dynamic sections
-    renderCycleWidget();
-    updateTrackerBadges();
-    if (state.activeView === "daily") renderDailyView();
-    if (state.activeView === "extra") renderExtraView();
-    if (state.activeView === "search") renderSearchIndex();
-    if (state.activeView === "tracker") renderTrackerView();
-    if (state.activeView === "benchmark") renderBenchmarks();
-    const drawer = document.getElementById("bookmarksDrawer");
-    if (drawer && !drawer.hidden) renderBookmarksDrawer();
+    // Render immediately, then refresh once lazy-loaded HadeethEnc bundle arrives
+    rerenderActiveViews();
+    if (!window.HADEETHENC_LANG[langCode]) {
+      loadHadeethEncBundle(langCode)
+        .then(() => {
+          if (state.lang === langCode) rerenderActiveViews();
+        })
+        .catch(() => {
+          // Keep classical fallback silently if offline bundle unavailable
+        });
+    }
   }
 
   function applyTheme(theme) {
@@ -325,18 +416,24 @@
           <p class="arabic-matn" lang="ar" dir="rtl">${escapeHTML(h.arabic)}</p>
         </div>
         <p class="hadith-narrator">${escapeHTML(t("narratedBy"))} ${escapeHTML(h.narrator)}</p>
-        <p class="hadith-english">"${escapeHTML(h.text)}"</p>
+        <p class="hadith-english">${h.isHadeethEnc ? formatVerbatimHTML(h.text) : `&ldquo;${escapeHTML(h.text)}&rdquo;`}</p>
         <div class="hadith-benefit">
           <strong>${escapeHTML(t("keyVirtue"))}</strong> ${escapeHTML(h.benefit)}
         </div>
 
         ${
-          h.sharh.explanation
+          h.sharh.hasExplanation || h.sharh.isHadeethEnc
             ? `
           <div class="sharh-section">
             <button type="button" class="sharh-toggle-btn" data-sharh-id="${escapeHTML(h.id)}" aria-expanded="${isSharhOpen}" aria-controls="${escapeHTML(sharhDomId)}">
               <span class="sharh-toggle-left">
-                <span class="sharh-toggle-title">${escapeHTML(isSharhOpen ? t("sharhToggleClose") : t("sharhToggleOpen"))}</span>
+                <span class="sharh-toggle-title">${escapeHTML(
+                  h.sharh.isHadeethEnc && !h.sharh.hasExplanation
+                    ? (HE_UI[state.lang] || HE_UI.en).missingTitle
+                    : isSharhOpen
+                    ? t("sharhToggleClose")
+                    : t("sharhToggleOpen")
+                )}</span>
                 <span class="sharh-toggle-preview">${escapeHTML(h.sharh.source)}</span>
               </span>
               <span class="sharh-chevron" aria-hidden="true">&#9662;</span>
@@ -344,16 +441,46 @@
             <div class="sharh-panel" id="${escapeHTML(sharhDomId)}" ${isSharhOpen ? "" : "hidden"}>
               <div class="sharh-panel-head">
                 <span class="sharh-panel-title">${escapeHTML(t("sharhTitle"))}</span>
-                <span class="sharh-source-badge">${escapeHTML(t("sharhSourceLabel"))} ${escapeHTML(h.sharh.source)}</span>
+                <span class="sharh-source-badge">${
+                  h.sharh.isHadeethEnc
+                    ? `Source: <a class="source-link" href="${escapeHTML(h.sharh.hadeethEncUrl)}" target="_blank" rel="noopener noreferrer">HadeethEnc.com</a>`
+                    : `${escapeHTML(t("sharhSourceLabel"))} ${escapeHTML(h.sharh.source)}`
+                }</span>
               </div>
-              <p class="sharh-text">${escapeHTML(h.sharh.explanation)}</p>
               ${
-                h.sharh.points && h.sharh.points.length
+                h.sharh.hasExplanation
                   ? `
-                <p class="sharh-points-label">${escapeHTML(t("sharhTakeaways"))}</p>
-                <ul class="sharh-points">
-                  ${h.sharh.points.map((pt) => `<li>${escapeHTML(pt)}</li>`).join("")}
-                </ul>
+                <p class="sharh-text">${h.sharh.isHadeethEnc ? formatVerbatimHTML(h.sharh.explanation) : escapeHTML(h.sharh.explanation)}</p>
+                ${
+                  h.sharh.wordsMeanings && h.sharh.wordsMeanings.length
+                    ? `
+                  <ul class="sharh-points">
+                    ${h.sharh.wordsMeanings.map((wm) => `<li><strong>${escapeHTML(wm.word)}:</strong> ${escapeHTML(wm.meaning)}</li>`).join("")}
+                  </ul>
+                `
+                    : ""
+                }
+                ${
+                  h.sharh.points && h.sharh.points.length
+                    ? `
+                  <p class="sharh-points-label">${escapeHTML(t("sharhTakeaways"))}</p>
+                  <ul class="sharh-points">
+                    ${h.sharh.points.map((pt) => `<li>${formatVerbatimHTML(pt)}</li>`).join("")}
+                  </ul>
+                `
+                    : ""
+                }
+              `
+                  : `<p class="he-missing-note">${escapeHTML((HE_UI[state.lang] || HE_UI.en).missingBody)}</p>`
+              }
+              ${
+                h.sharh.isHadeethEnc
+                  ? `
+                <p class="sharh-attribution-foot">
+                  <strong>Source: <a class="source-link" href="${escapeHTML(h.sharh.hadeethEncUrl)}" target="_blank" rel="noopener noreferrer">HadeethEnc.com</a></strong>${
+                    h.heAttribution ? ` · ${escapeHTML(h.heAttribution)}${h.heGrade ? ` (${escapeHTML(h.heGrade)})` : ""}` : ""
+                  }. ${escapeHTML((HE_UI[state.lang] || HE_UI.en).reportNote)} <a class="source-link" href="mailto:admin@islamhouse.com">admin@islamhouse.com</a>.
+                </p>
               `
                   : ""
               }
@@ -364,10 +491,18 @@
         }
 
         <div class="hadith-footer">
-          <span>${escapeHTML(t("sourceLabel"))} <strong>${escapeHTML(h.reference)}</strong></span>
+          <span>${escapeHTML(t("sourceLabel"))} <strong>${escapeHTML(h.reference)}</strong>${
+            h.isHadeethEnc
+              ? ` · <span class="he-source-inline">Source: <a class="source-link" href="${escapeHTML(h.sharh.hadeethEncUrl)}" target="_blank" rel="noopener noreferrer">HadeethEnc.com</a></span>`
+              : ""
+          }</span>
           <span class="footer-verify-links">
             <a class="source-link" href="${escapeHTML(h.sunnahUrl)}" target="_blank" rel="noopener noreferrer">${escapeHTML(t("verifySunnah"))} &rarr;</a>
-            <a class="source-link" href="${escapeHTML(h.sharh.hadeethEncUrl)}" target="_blank" rel="noopener noreferrer">${escapeHTML(t("verifyHadeethEnc"))} &rarr;</a>
+            ${
+              h.sharh.hadeethEncUrl
+                ? `<a class="source-link" href="${escapeHTML(h.sharh.hadeethEncUrl)}" target="_blank" rel="noopener noreferrer">${escapeHTML(t("verifyHadeethEnc"))} &rarr;</a>`
+                : ""
+            }
           </span>
         </div>
       </article>
@@ -381,8 +516,12 @@
         const nextOpen = !state.openSharhIds[id];
         state.openSharhIds[id] = nextOpen;
         btn.setAttribute("aria-expanded", String(nextOpen));
+        const raw = ALL_HADITHS.find((item) => item.id === id);
+        const h = raw ? getLocalizedHadith(raw) : null;
         const titleEl = btn.querySelector(".sharh-toggle-title");
-        if (titleEl) titleEl.textContent = nextOpen ? t("sharhToggleClose") : t("sharhToggleOpen");
+        if (titleEl && !(h && h.sharh.isHadeethEnc && !h.sharh.hasExplanation)) {
+          titleEl.textContent = nextOpen ? t("sharhToggleClose") : t("sharhToggleOpen");
+        }
         const panel = document.getElementById(btn.getAttribute("aria-controls"));
         if (panel) panel.hidden = !nextOpen;
       });
@@ -393,7 +532,11 @@
         const raw = ALL_HADITHS.find((item) => item.id === btn.dataset.id);
         if (!raw) return;
         const h = getLocalizedHadith(raw);
-        const text = `${h.arabic}\n\n"${h.text}"\n- ${h.narrator} (${h.reference}, ${h.grade})\n\n[${t("sharhTitle")}: ${h.sharh.source}]\n${h.sharh.explanation}\n\n${h.sunnahUrl}`;
+        const sharhBlock = h.sharh.hasExplanation
+          ? `\n\n[${t("sharhTitle")}: ${h.sharh.source}]\n${h.sharh.explanation}`
+          : "";
+        const sourceLine = h.isHadeethEnc ? `\nSource: HadeethEnc.com (${h.sharh.hadeethEncUrl})` : "";
+        const text = `${h.arabic}\n\n"${h.text}"\n- ${h.narrator} (${h.reference}, ${h.grade})${sharhBlock}${sourceLine}\n${h.sunnahUrl}`;
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(text).then(() => showToast(t("toastCopied")));
         } else {
