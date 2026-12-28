@@ -1,4 +1,4 @@
-const CACHE_NAME = "mizan-al-salah-v3";
+const CACHE_NAME = "mizan-al-salah-v4";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -6,6 +6,7 @@ const CORE_ASSETS = [
   "./juz-amma.html",
   "./duas-of-the-prophets.html",
   "./duas-life-milestones.html",
+  "./heart-companion.html",
   "./99-names-of-allah.html",
   "./25-prophets.html",
   "./quranic-parables.html",
@@ -23,6 +24,7 @@ const CORE_ASSETS = [
   "./prayer-times.js",
   "./share-card.js",
   "./hifz-names.js",
+  "./heart-companion.js",
   "./data/salahData.js",
   "./data/portalData.js",
   "./data/i18n.js",

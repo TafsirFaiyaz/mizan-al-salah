@@ -74,6 +74,12 @@ window.PORTAL_DATA = {
     { type: "Topical Verses", title: "10 Verses on Gratitude (Shukr)", href: "topical-verse-index.html#gratitude", tags: "gratitude shukr increase favors blessings luqman" },
     { type: "Topical Verses", title: "10 Verses on Provision (Rizq)", href: "topical-verse-index.html#provision", tags: "provision rizq sustenance maryam talaq expect" },
     { type: "Topical Verses", title: "10 Verses on Mercy (Rahmah)", href: "topical-verse-index.html#mercy", tags: "mercy rahmah despair zumar 39:53 spouses" },
-    { type: "Topical Verses", title: "10 Verses on Forgiveness (Maghfirah)", href: "topical-verse-index.html#forgiveness", tags: "forgiveness maghfirah repentance tawbah sins" }
+    { type: "Topical Verses", title: "10 Verses on Forgiveness (Maghfirah)", href: "topical-verse-index.html#forgiveness", tags: "forgiveness maghfirah repentance tawbah sins" },
+
+    // Heart Companion (12 Emotional & Spiritual States)
+    { type: "Heart Companion", title: "Heart Companion: How Are You Feeling? (12 States)", href: "heart-companion.html", tags: "heart companion feeling anxious worried sad grieving overwhelmed angry lonely sleep guidance iman" },
+    { type: "Heart Companion", title: "Feeling Anxious, Worried, or Overwhelmed", href: "heart-companion.html#anxious", tags: "anxious worried panic stress overwhelmed tired peace salam" },
+    { type: "Heart Companion", title: "Feeling Sad, Grieving, or Lonely", href: "heart-companion.html#grieving", tags: "sad grief grieving crying hurt lonely alone unheard" },
+    { type: "Heart Companion", title: "Feeling Angry, Low in Iman, or Restless Before Sleep", href: "heart-companion.html#angry", tags: "angry anger frustrated low iman dry heart restless sleep insomnia witr" }
   ]
 };

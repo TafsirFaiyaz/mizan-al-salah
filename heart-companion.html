@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Heart Companion | Mizan al-Salah</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#0F5132" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Mizan al-Salah" />
+  <meta property="og:title" content="Heart Companion | Mizan al-Salah" />
+  <meta property="og:description" content="Tell us how your heart feels right now and receive a matching Name of Allah, an authentic Qur'anic or Prophetic dua, an anchor verse, a recommended Salah, and a gentle Sunnah step." />
+  <meta property="og:url" content="https://tafsirfaiyaz.github.io/mizan-al-salah/heart-companion.html" />
+  <meta property="og:image" content="https://tafsirfaiyaz.github.io/mizan-al-salah/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Heart Companion | Mizan al-Salah" />
+  <meta name="twitter:description" content="Guided Islamic spiritual remedies for 12 emotional states with authentic Qur'an verses, Prophetic duas, Names of Allah, and Sunnah prayers." />
+  <meta name="twitter:image" content="https://tafsirfaiyaz.github.io/mizan-al-salah/og-image.png" />
+  <meta name="description" content="Heart Companion: choose what is on your heart across 12 states to receive a matching Name of Allah, authentic dua, Qur'anic verse, recommended prayer, and gentle Sunnah step." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:wght@500;600;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="library.css" />
+</head>
+<body>
+  <div class="geo-pattern" aria-hidden="true"></div>
+  <div id="sharedHeaderMount"></div>
+
+  <main class="lib-wrap" id="main">
+    <header class="lib-hero">
+      <div class="kicker" id="hcKicker">Guided Spiritual Companion</div>
+      <h1 id="hcTitle">Heart Companion</h1>
+      <div class="arabic-title" lang="ar" dir="rtl">رَفِيقُ الْقَلْب</div>
+      <div class="rule"></div>
+      <p class="lede" id="hcLede">How are you feeling right now? Choose what is on your heart today to receive a matching Name of Allah, an authentic dua, a Qur'anic anchor verse, a recommended prayer, and one calm Sunnah step.</p>
+
+      <div class="hc-view-toggle-wrap">
+        <div class="qe-view-pills" role="group" aria-label="Heart Companion display mode">
+          <button type="button" class="qe-view-btn active" id="hcModeFocusBtn" data-hc-view="focus" aria-pressed="true">Focused Remedy</button>
+          <button type="button" class="qe-view-btn" id="hcModeAllBtn" data-hc-view="all" aria-pressed="false">Browse All 12 States</button>
+        </div>
+      </div>
+    </header>
+
+    <section class="hc-selector-section" aria-label="Choose how your heart feels">
+      <div class="hc-chips" id="hcChips" role="tablist" aria-label="Emotional and spiritual states"></div>
+    </section>
+
+    <section class="hc-stage-section" id="hcStage" aria-live="polite"></section>
+  </main>
+
+  <div id="sharedFooterMount"></div>
+
+  <script src="shared-shell.js"></script>
+  <script src="share-card.js"></script>
+  <script src="heart-companion.js"></script>
+</body>
+</html>

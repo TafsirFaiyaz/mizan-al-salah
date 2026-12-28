@@ -2,7 +2,7 @@
   "use strict";
 
   const STORAGE_LANG = "mizan_salah_lang";
-  const STORAGE_VIEW = "mizan_juz_view_mode"; // mushaf | vbv | single
+  const STORAGE_VIEW = "mizan_juz_view_mode"; // mushaf | single
   const STORAGE_SCOPE = "mizan_juz_surah_scope"; // all | single
   const STORAGE_ACTIVE_SURAH = "mizan_juz_active_surah";
   const STORAGE_RECITER = "mizan_juz_reciter";
@@ -34,7 +34,6 @@
       scopeAll: "All Surahs",
       scopeSingle: "One Surah",
       modeMushaf: "Full Surah",
-      modeVbv: "Verse List",
       modeSingle: "One Ayah",
       prevSurah: "← Previous Surah",
       nextSurah: "Next Surah →",
@@ -70,7 +69,6 @@
       scopeAll: "সব সূরা",
       scopeSingle: "একটি সূরা",
       modeMushaf: "পূর্ণ সূরা",
-      modeVbv: "আয়াত তালিকা",
       modeSingle: "এক আয়াত",
       prevSurah: "← পূর্ববর্তী সূরা",
       nextSurah: "পরবর্তী সূরা →",
@@ -106,7 +104,6 @@
       scopeAll: "تمام سورتیں",
       scopeSingle: "ایک سورت",
       modeMushaf: "مکمل سورت",
-      modeVbv: "آیت بہ آیت",
       modeSingle: "ایک آیت",
       prevSurah: "← پچھلی سورت",
       nextSurah: "اگلی سورت →",
@@ -142,7 +139,6 @@
       scopeAll: "सभी सूरतें",
       scopeSingle: "एक सूरह",
       modeMushaf: "पूर्ण सूरह",
-      modeVbv: "आयत सूची",
       modeSingle: "एक आयत",
       prevSurah: "← पिछली सूरह",
       nextSurah: "अगली सूरह →",
@@ -204,9 +200,9 @@
   let activeLang = loadStorage(STORAGE_LANG, "en");
   if (!SUPPORTED_LANGS.includes(activeLang)) activeLang = "en";
 
-  // Keep previous format as clean default: all surahs + full surah (mushaf)
+  // Default mode: all surahs + full surah (mushaf)
   let viewMode = loadStorage(STORAGE_VIEW, "mushaf");
-  if (!["mushaf", "vbv", "single"].includes(viewMode)) viewMode = "mushaf";
+  if (viewMode !== "mushaf" && viewMode !== "single") viewMode = "mushaf";
   let surahScope = loadStorage(STORAGE_SCOPE, "all");
   if (surahScope !== "all" && surahScope !== "single") surahScope = "all";
 
@@ -606,17 +602,11 @@
     }
 
     const mushafBtn = document.getElementById("qeModeMushafBtn");
-    const vbvBtn = document.getElementById("qeModeVbvBtn");
     const singleBtn = document.getElementById("qeModeSingleBtn");
     if (mushafBtn) {
       mushafBtn.textContent = copy.modeMushaf;
       mushafBtn.classList.toggle("active", viewMode === "mushaf");
       mushafBtn.setAttribute("aria-pressed", String(viewMode === "mushaf"));
-    }
-    if (vbvBtn) {
-      vbvBtn.textContent = copy.modeVbv;
-      vbvBtn.classList.toggle("active", viewMode === "vbv");
-      vbvBtn.setAttribute("aria-pressed", String(viewMode === "vbv"));
     }
     if (singleBtn) {
       singleBtn.textContent = copy.modeSingle;
@@ -760,29 +750,6 @@
 
     if (viewMode === "single") {
       mainContentHTML = renderSingleAyahHTML(s, rows, arList, lang, textDir, copy);
-    } else if (viewMode === "vbv") {
-      // Serene, box-free editorial verse-by-verse list with hairline dividers
-      mainContentHTML = `
-        <div class="qe-vbv-list">
-          ${rows
-            .map((r, idx) => {
-              const arText = arList[idx] || "";
-              const fnHTML =
-                r.f && r.f.trim()
-                  ? `<div class="qe-vbv-fn" dir="${textDir}" lang="${lang}"><span class="qe-fn-vnum">${escapeHTML(copy.ayahLabel)} ${r.a}:</span> ${formatVerbatimHTML(r.f)}</div>`
-                  : "";
-              return `
-                <div class="qe-vbv-row">
-                  <div class="qe-vbv-meta"><span class="qe-vbv-badge">${s}:${r.a}</span></div>
-                  ${arText ? `<div class="qe-vbv-ar arabic" lang="ar" dir="rtl">${escapeHTML(arText)} <span class="vnum">${toArabicIndic(r.a)}</span></div>` : ""}
-                  <div class="qe-vbv-tr" dir="${textDir}" lang="${lang}">${formatVerbatimHTML(r.t)}</div>
-                  ${fnHTML}
-                </div>
-              `;
-            })
-            .join("")}
-        </div>
-      `;
     } else {
       const footnotes = rows.filter((r) => r.f && r.f.trim());
       mainContentHTML = footnotes.length
@@ -934,7 +901,7 @@
       surahScope = opts.surahScope;
       saveStorage(STORAGE_SCOPE, surahScope);
     }
-    if (opts.ayahMode && ["mushaf", "vbv", "single"].includes(opts.ayahMode)) {
+    if (opts.ayahMode && (opts.ayahMode === "mushaf" || opts.ayahMode === "single")) {
       viewMode = opts.ayahMode;
       saveStorage(STORAGE_VIEW, viewMode);
     }

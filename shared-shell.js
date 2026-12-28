@@ -21,6 +21,7 @@
     { href: "juz-amma.html", key: "juz", ar: "جزء عمّ", count: "37 Surahs" },
     { href: "duas-of-the-prophets.html", key: "prophetsDuas", ar: "دعوات الأنبياء", count: "55 Duas" },
     { href: "duas-life-milestones.html", key: "lifeDuas", ar: "أدعية الحياة", count: "27 Duas" },
+    { href: "heart-companion.html", key: "heart", ar: "رفيق القلب", count: "12 States" },
     { href: "99-names-of-allah.html", key: "names", ar: "أسماء الله", count: "99 Names" },
     { href: "25-prophets.html", key: "prophets", ar: "٢٥ نبياً", count: "25 Prophets" },
     { href: "quranic-parables.html", key: "parables", ar: "أمثال القرآن", count: "23 Parables" },
@@ -36,7 +37,7 @@
       menuLabel: "All Collections",
       drawerTitle: "Browse All Collections",
       backHome: "← Home",
-      browseAll: "All 8 Collections ▾",
+      browseAll: "All 9 Collections ▾",
       readerTitle: "Reading Comfort",
       themeLabel: "Theme",
       themeLight: "Light",
@@ -56,7 +57,6 @@
       surahScopeAll: "All 37 Surahs",
       surahScopeOne: "One Surah",
       ayahModeFull: "Full Surah",
-      ayahModeList: "Verse List",
       ayahModeOne: "One Ayah",
       backupLabel: "Your Progress Backup",
       exportBtn: "Export JSON",
@@ -74,6 +74,7 @@
         juz: "Juz 'Amma",
         prophetsDuas: "Prophets' Duas",
         lifeDuas: "Life Duas",
+        heart: "Heart Companion",
         names: "99 Names",
         prophets: "25 Prophets",
         parables: "Parables",
@@ -92,7 +93,7 @@
       menuLabel: "সব বিভাগ",
       drawerTitle: "সব বিভাগ দেখুন",
       backHome: "← মূল পাতা",
-      browseAll: "সব ৮টি বিভাগ ▾",
+      browseAll: "সব ৯টি বিভাগ ▾",
       readerTitle: "পাঠের স্বাচ্ছন্দ্য",
       themeLabel: "থিম",
       themeLight: "হালকা",
@@ -112,7 +113,6 @@
       surahScopeAll: "সব ৩৭ সূরা",
       surahScopeOne: "একটি সূরা",
       ayahModeFull: "পূর্ণ সূরা",
-      ayahModeList: "আয়াত তালিকা",
       ayahModeOne: "এক আয়াত",
       backupLabel: "অগ্রগতির ব্যাকআপ",
       exportBtn: "এক্সপোর্ট",
@@ -130,6 +130,7 @@
         juz: "জুয আম্মা",
         prophetsDuas: "নবীদের দোয়া",
         lifeDuas: "জীবনের দোয়া",
+        heart: "হৃদয়ের সাথী",
         names: "৯৯ নাম",
         prophets: "২৫ নবী",
         parables: "উপমা",
@@ -148,7 +149,7 @@
       menuLabel: "تمام شعبے",
       drawerTitle: "تمام شعبے دیکھیں",
       backHome: "← مرکزی صفحہ",
-      browseAll: "تمام 8 شعبے ▾",
+      browseAll: "تمام 9 شعبے ▾",
       readerTitle: "مطالعہ کی سہولت",
       themeLabel: "تھیم",
       themeLight: "روشن",
@@ -168,7 +169,6 @@
       surahScopeAll: "تمام 37 سورتیں",
       surahScopeOne: "ایک سورت",
       ayahModeFull: "مکمل سورت",
-      ayahModeList: "آیت بہ آیت",
       ayahModeOne: "ایک آیت",
       backupLabel: "محفوظ ڈیٹا بیک اپ",
       exportBtn: "ایکسپورٹ",
@@ -186,6 +186,7 @@
         juz: "جزء عمّ",
         prophetsDuas: "انبیاء کی دعائیں",
         lifeDuas: "زندگی کی دعائیں",
+        heart: "دل کا ساتھی",
         names: "99 نام",
         prophets: "25 انبیاء",
         parables: "قرآنی امثال",
@@ -204,7 +205,7 @@
       menuLabel: "सभी संग्रह",
       drawerTitle: "सभी संग्रह देखें",
       backHome: "← मुख्य पृष्ठ",
-      browseAll: "सभी 8 संग्रह ▾",
+      browseAll: "सभी 9 संग्रह ▾",
       readerTitle: "पढ़ने की सुविधा",
       themeLabel: "थीम",
       themeLight: "लाइट",
@@ -224,7 +225,6 @@
       surahScopeAll: "सभी 37 सूरतें",
       surahScopeOne: "एक सूरह",
       ayahModeFull: "पूर्ण सूरह",
-      ayahModeList: "आयत सूची",
       ayahModeOne: "एक आयत",
       backupLabel: "प्रगति बैकअप",
       exportBtn: "एक्सपोर्ट",
@@ -242,6 +242,7 @@
         juz: "जुज़ अम्मा",
         prophetsDuas: "नबियों की दुआएँ",
         lifeDuas: "जीवन की दुआएँ",
+        heart: "दिल का साथी",
         names: "99 नाम",
         prophets: "25 पैग़ंबर",
         parables: "मिसालें",
@@ -348,8 +349,8 @@
     if (zenToggle) zenToggle.checked = Boolean(readerPrefs.zen);
 
     if (currentPage === "juz-amma.html") {
-      const sScope = loadJSON("mizan_juz_surah_scope", "all");
-      const aMode = loadJSON("mizan_juz_view_mode", "mushaf");
+      const sScope = loadJSON("mizan_juz_surah_scope", "all") === "single" ? "single" : "all";
+      const aMode = loadJSON("mizan_juz_view_mode", "mushaf") === "single" ? "single" : "mushaf";
       pop.querySelectorAll("[data-juz-scope]").forEach((b) => {
         b.classList.toggle("active", b.dataset.juzScope === sScope);
       });
@@ -523,9 +524,8 @@
                 <button type="button" class="rp-seg-btn" data-juz-scope="all">${pack.surahScopeAll}</button>
                 <button type="button" class="rp-seg-btn" data-juz-scope="single">${pack.surahScopeOne}</button>
               </div>
-              <div class="rp-seg">
+              <div class="rp-seg rp-seg-2">
                 <button type="button" class="rp-seg-btn" data-juz-ayah-mode="mushaf">${pack.ayahModeFull}</button>
-                <button type="button" class="rp-seg-btn" data-juz-ayah-mode="vbv">${pack.ayahModeList}</button>
                 <button type="button" class="rp-seg-btn" data-juz-ayah-mode="single">${pack.ayahModeOne}</button>
               </div>
             </div>

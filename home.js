@@ -148,7 +148,8 @@
       cardName: "Call Upon Allah",
       cardDua: "Make This Dua",
       cardVerse: "Read This Verse",
-      cardSalah: "Stand in Prayer"
+      cardSalah: "Stand in Prayer",
+      openFull: "Open full Heart Companion (12 states, full duas & Sunnah steps) →"
     },
     bn: {
       eyebrow: "আত্মিক সহচর",
@@ -157,7 +158,8 @@
       cardName: "আল্লাহকে ডাকুন",
       cardDua: "এই দোয়াটি পড়ুন",
       cardVerse: "এই আয়াতটি পড়ুন",
-      cardSalah: "নামাজে দাঁড়ান"
+      cardSalah: "নামাজে দাঁড়ান",
+      openFull: "সম্পূর্ণ হৃদয়ের সাথী পাতা খুলুন (১২টি অবস্থা ও সুন্নাহ আমল) →"
     },
     ur: {
       eyebrow: "روحانی رفیق",
@@ -166,7 +168,8 @@
       cardName: "اللہ کو اس نام سے پکاریں",
       cardDua: "یہ دعا پڑھیں",
       cardVerse: "یہ آیت پڑھیں",
-      cardSalah: "نماز میں کھڑے ہوں"
+      cardSalah: "نماز میں کھڑے ہوں",
+      openFull: "مکمل دل کا ساتھی صفحہ کھولیں (12 کیفیات اور سنت اعمال) →"
     },
     hi: {
       eyebrow: "आध्यात्मिक साथी",
@@ -175,7 +178,8 @@
       cardName: "अल्लाह को इस नाम से पुकारें",
       cardDua: "यह दुआ पढ़ें",
       cardVerse: "यह आयत पढ़ें",
-      cardSalah: "नमाज़ में खड़े हों"
+      cardSalah: "नमाज़ में खड़े हों",
+      openFull: "पूरा दिल का साथी पृष्ठ खोलें (12 स्थितियाँ और सुन्नत अमल) →"
     }
   };
 
@@ -301,6 +305,9 @@
           <p>${escapeHTML(cur.salah.sub)}</p>
           <span class="heart-go">Open prayer guide →</span>
         </a>
+      </div>
+      <div class="heart-full-link-row">
+        <a class="heart-full-link" href="heart-companion.html#${escapeHTML(cur.id)}">${escapeHTML(ui.openFull)}</a>
       </div>
     `;
   }
@@ -479,6 +486,31 @@
           { label: "Provision", href: "topical-verse-index.html#provision" },
           { label: "Mercy", href: "topical-verse-index.html#mercy" },
           { label: "Forgiveness", href: "topical-verse-index.html#forgiveness" }
+        ]
+      },
+      {
+        wide: true,
+        accent: "featured-gold",
+        kicker: { en: "Guided Spiritual Companion", bn: "আত্মিক সহচর", ur: "روحانی رفیق", hi: "आध्यात्मिक साथी" },
+        title: { en: "Heart Companion: How Are You Feeling?", bn: "হৃদয়ের সাথী: মনের অবস্থা অনুযায়ী আমল", ur: "دل کا ساتھی: آپ کیسا محسوس کر رہے ہیں؟", hi: "दिल का साथी: मन की स्थिति के अनुसार राह" },
+        arabic: "رَفِيقُ الْقَلْب",
+        desc: {
+          en: "Twelve emotional and spiritual states paired with a Name of Allah, an authentic Qur'anic or Prophetic dua, an anchor verse, a recommended Salah, and a gentle Sunnah step.",
+          bn: "দুশ্চিন্তা, শোক, কৃতজ্ঞতা, ক্ষমা, রাগ, একাকীত্ব ও ঘুমের আগে অস্থিরতাসহ ১২টি অনুভূতির জন্য আল্লাহর নাম, সহিহ দোয়া, আয়াত ও সুন্নাহ আমল।",
+          ur: "پریشانی، غم، شکر، مغفرت، تنہائی، غصہ اور نیند سے پہلے بے چینی سمیت 12 کیفیات کے لیے اسماء الحسنیٰ، مستند دعائیں، آیات اور سنت اعمال۔",
+          hi: "चिंता, दुःख, कृतज्ञता, क्षमा, अकेलापन, क्रोध और सोने से पहले बेचैनी सहित 12 स्थितियों के लिए अल्लाह का नाम, दुआ, आयत और सुन्नत अमल।"
+        },
+        count: "12 Emotional States · Shareable Cards",
+        ctaHref: "heart-companion.html",
+        pills: [
+          { label: "Anxious", href: "heart-companion.html#anxious" },
+          { label: "Overwhelmed", href: "heart-companion.html#overwhelmed" },
+          { label: "Grieving", href: "heart-companion.html#grieving" },
+          { label: "Grateful", href: "heart-companion.html#grateful" },
+          { label: "Seeking Guidance", href: "heart-companion.html#guidance" },
+          { label: "Lonely", href: "heart-companion.html#lonely" },
+          { label: "Angry", href: "heart-companion.html#angry" },
+          { label: "Before Sleep", href: "heart-companion.html#sleep" }
         ]
       }
     ];
