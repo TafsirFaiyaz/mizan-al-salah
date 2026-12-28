@@ -1,0 +1,30 @@
+{
+  "name": "Mizan al-Salah: Islamic Study Sanctuary",
+  "short_name": "Mizan al-Salah",
+  "description": "Free multilingual Islamic sanctuary with unit-by-unit Salah hadith & Sharh, Juz 'Amma with audio & tafsir, prophetic & life duas, 99 Names of Allah, 25 prophets, parables, and topical verses.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0b1310",
+  "theme_color": "#0F5132",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

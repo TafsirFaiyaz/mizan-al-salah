@@ -96,7 +96,9 @@
     if (!clockEl) return;
 
     const now = new Date();
-    clockEl.textContent = now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+    const hijri = typeof window.MIZAN_HIJRI_DATE === "function" ? window.MIZAN_HIJRI_DATE(now) : "";
+    const timeStr = now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+    clockEl.textContent = hijri ? `${timeStr} · ${hijri}` : timeStr;
 
     if (window.MIZAN_PRAYER_TIMES) {
       const snap = window.MIZAN_PRAYER_TIMES.getSnapshot(now);
@@ -369,7 +371,7 @@
           ur: "13 انبیاء کی 55 مستند دعائیں عربی، تلفظ، ترجمہ اور پس منظر کے ساتھ۔",
           hi: "13 पैग़ंबरों की 55 प्रामाणिक दुआएँ अरबी, उच्चारण, अर्थ और संदर्भ सहित।"
         },
-        count: "55 Duas · 13 Prophets",
+        count: "55 Duas · 4 Languages",
         ctaHref: "duas-of-the-prophets.html",
         pills: [
           { label: "Adam", href: "duas-of-the-prophets.html#adam" },

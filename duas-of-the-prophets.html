@@ -5,7 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>The Duas of the Prophets in the Qur'an | Mizan al-Salah & Islamic Study Library</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <link rel="manifest" href="manifest.json" />
   <meta name="theme-color" content="#0F5132" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Mizan al-Salah" />
+  <meta property="og:title" content="Duas of the Prophets in the Qur'an (55 Duas) | Mizan al-Salah" />
+  <meta property="og:description" content="Fifty-five Qur'anic supplications of the Prophets with Arabic, transliteration, verbatim 4-language QuranEnc translations and footnotes, context, and lessons." />
+  <meta property="og:url" content="https://tafsirfaiyaz.github.io/mizan-al-salah/duas-of-the-prophets.html" />
+  <meta property="og:image" content="https://tafsirfaiyaz.github.io/mizan-al-salah/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Duas of the Prophets in the Qur'an (55 Duas) | Mizan al-Salah" />
+  <meta name="twitter:description" content="Fifty-five Qur'anic supplications of the Prophets with Arabic, transliteration, verbatim 4-language QuranEnc translations and footnotes, context, and lessons." />
+  <meta name="twitter:image" content="https://tafsirfaiyaz.github.io/mizan-al-salah/og-image.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -20,10 +32,25 @@
 
 
   <header class="lib-hero">
-    <div class="kicker">Qur'anic Supplications</div>
-    <h1>The Duas of the Prophets<br>in the Qur'an</h1>
+    <div class="kicker" id="qeKicker">Qur'anic Supplications</div>
+    <h1 id="qeTitle">The Duas of the Prophets in the Qur'an</h1>
+    <div class="arabic-title" lang="ar" dir="rtl">دَعَوَاتُ الأَنْبِيَاء</div>
     <div class="rule"></div>
-    <p class="lede">Meanings and the reasons they made them, the supplications of the Prophets in the most powerful moments of their lives, in Arabic, transliteration, and English.</p>
+    <p class="lede" id="qeLede">Fifty-five authentic supplications of the Prophets from the Noble Qur'an with full vocalized Arabic, transliteration, verbatim 4-language QuranEnc translations with complete footnotes, context, and lessons.</p>
+
+    <div class="qe-toolbar" role="region" aria-label="Translation language">
+      <div class="qe-lang-pills" role="group" aria-label="Select translation language">
+        <button type="button" class="qe-lang-btn active" data-lang="en" aria-pressed="true">English</button>
+        <button type="button" class="qe-lang-btn" data-lang="bn" aria-pressed="false">বাংলা</button>
+        <button type="button" class="qe-lang-btn" data-lang="ur" aria-pressed="false">اردو</button>
+        <button type="button" class="qe-lang-btn" data-lang="hi" aria-pressed="false">हिन्दी</button>
+      </div>
+    </div>
+
+    <div class="qe-attribution-banner" id="qeAttributionBanner" aria-live="polite">
+      <p class="qe-banner-status">Loading official QuranEnc text...</p>
+    </div>
+
     <div class="lib-search-bar">
       <div class="lib-search-input-wrap">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
@@ -684,5 +711,6 @@
 
   <script src="share-card.js"></script>
   <script src="shared-shell.js"></script>
+  <script src="prophets-duas.js"></script>
 </body>
 </html>

@@ -5,13 +5,33 @@
   const PORTAL = window.PORTAL_DATA || { featuredNames: [], quickIndex: [] };
   const I18N = window.SALAH_I18N;
   const SHARH_EN = window.SALAH_SHARH_EN;
-  const LOCALES = {
-    bn: window.SALAH_LOCALE_BN,
-    ur: window.SALAH_LOCALE_UR,
-    hi: window.SALAH_LOCALE_HI
-  };
+  const localePendingLoads = {};
   window.HADEETHENC_LANG = window.HADEETHENC_LANG || {};
   const hePendingLoads = {};
+
+  function getLocalePack() {
+    if (state.lang === "bn") return window.SALAH_LOCALE_BN || null;
+    if (state.lang === "ur") return window.SALAH_LOCALE_UR || null;
+    if (state.lang === "hi") return window.SALAH_LOCALE_HI || null;
+    return null;
+  }
+
+  function loadSalahLocaleBundle(lang) {
+    if (lang === "en") return Promise.resolve(null);
+    const globalKey = lang === "bn" ? "SALAH_LOCALE_BN" : lang === "ur" ? "SALAH_LOCALE_UR" : lang === "hi" ? "SALAH_LOCALE_HI" : null;
+    if (!globalKey) return Promise.resolve(null);
+    if (window[globalKey]) return Promise.resolve(window[globalKey]);
+    if (localePendingLoads[lang]) return localePendingLoads[lang];
+    localePendingLoads[lang] = new Promise((resolve, reject) => {
+      const s = document.createElement("script");
+      s.src = `data/translations_${lang}.js`;
+      s.async = true;
+      s.onload = () => resolve(window[globalKey] || null);
+      s.onerror = () => reject(new Error(`Failed to load data/translations_${lang}.js`));
+      document.head.appendChild(s);
+    });
+    return localePendingLoads[lang];
+  }
 
   const HE_UI = {
     en: {
@@ -148,10 +168,6 @@
     return str;
   }
 
-  function getLocalePack() {
-    return LOCALES[state.lang] || null;
-  }
-
   function getLocalizedPrayer(prayer) {
     const lp = getLocalePack();
     const ov = lp && lp.dailyPrayers && lp.dailyPrayers[prayer.id];
@@ -284,16 +300,19 @@
       el.setAttribute("placeholder", t(key));
     });
 
-    // Render immediately, then refresh once lazy-loaded HadeethEnc bundle arrives
+    // Render immediately, then refresh once lazy-loaded locale + HadeethEnc bundles arrive
     rerenderActiveViews();
+    const loads = [];
+    if (langCode !== "en" && !getLocalePack()) {
+      loads.push(loadSalahLocaleBundle(langCode).catch(() => null));
+    }
     if (!window.HADEETHENC_LANG[langCode]) {
-      loadHadeethEncBundle(langCode)
-        .then(() => {
-          if (state.lang === langCode) rerenderActiveViews();
-        })
-        .catch(() => {
-          // Keep classical fallback silently if offline bundle unavailable
-        });
+      loads.push(loadHadeethEncBundle(langCode).catch(() => null));
+    }
+    if (loads.length) {
+      Promise.all(loads).then(() => {
+        if (state.lang === langCode) rerenderActiveViews();
+      });
     }
   }
 
@@ -413,6 +432,10 @@
     const now = new Date();
     const clockEl = document.getElementById("liveClock");
     if (clockEl) clockEl.textContent = now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+    const hijriEl = document.getElementById("hijriDateBadge");
+    if (hijriEl && typeof window.MIZAN_HIJRI_DATE === "function") {
+      hijriEl.textContent = window.MIZAN_HIJRI_DATE(now);
+    }
 
     const lp = getLocalePack();
     const getWinLabel = (id, fallback) => (lp && lp.cycleNames && lp.cycleNames[id]) || fallback;

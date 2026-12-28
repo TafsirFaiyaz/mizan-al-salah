@@ -1373,15 +1373,56 @@ h1, h2, h3 {
   transition: width 0.08s linear;
 }
 
-/* Universal Aa Reading Comfort Popover */
+/* Accessibility Skip Link */
+.skip-link {
+  position: fixed;
+  top: -100px;
+  inset-inline-start: 16px;
+  z-index: 120;
+  background: var(--emerald);
+  color: #ffffff;
+  padding: 0.6rem 1.05rem;
+  border-radius: 999px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: var(--shadow-md);
+  transition: top 0.16s ease;
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+/* Universal Aa Reading Comfort Pill (prominent on the right side, zero overlap) */
 .reader-pop-anchor {
   position: relative;
+}
+
+.reader-aa-pill {
+  height: 38px;
+  padding: 0 0.78rem;
+  border-radius: 10px;
+  border: 1px solid var(--gold-border);
+  background: var(--gold-soft);
+  color: var(--emerald);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: border-color 0.18s ease, background-color 0.18s ease, transform 0.14s ease;
+}
+
+.reader-aa-pill:hover,
+.reader-aa-pill[aria-expanded="true"] {
+  border-color: var(--emerald);
+  background: var(--emerald-soft);
 }
 
 .aa-chip {
   font-family: "Cormorant Garamond", Georgia, serif;
   font-weight: 700;
-  font-size: 1rem;
+  font-size: 1.08rem;
   letter-spacing: -0.02em;
   line-height: 1;
 }
@@ -1390,8 +1431,10 @@ h1, h2, h3 {
   position: absolute;
   top: calc(100% + 10px);
   inset-inline-end: 0;
-  width: min(300px, 88vw);
-  z-index: 85;
+  width: min(312px, calc(100vw - 24px));
+  max-height: calc(100vh - 96px);
+  overflow-y: auto;
+  z-index: 96;
   background: var(--surface);
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-md);
@@ -1399,6 +1442,40 @@ h1, h2, h3 {
   box-shadow: var(--shadow-md);
   display: grid;
   gap: 0.82rem;
+}
+
+.rp-backup-group {
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--border);
+}
+
+.rp-backup-status {
+  font-size: 0.74rem;
+  color: var(--emerald);
+  min-height: 0.9rem;
+}
+
+/* Polite English-only collection notice when non-English language is selected */
+.lang-notice-banner {
+  margin: 1rem auto 0;
+  max-width: 740px;
+  padding: 0.65rem 1rem;
+  border-radius: 10px;
+  border: 1px solid var(--gold-border);
+  background: var(--gold-soft);
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  line-height: 1.6;
+  text-align: start;
+}
+
+/* Hijri date badge beside live clock */
+.hijri-date-badge {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-top: 0.18rem;
+  display: block;
 }
 
 .reader-popover[hidden] {
@@ -3526,8 +3603,8 @@ html[dir="rtl"] .portal-search-wrap .portal-search-box input {
   }
 
   .arabic-matn {
-    font-size: 21px;
-    line-height: 1.95;
+    font-size: var(--arabic-size, 25px);
+    line-height: 2;
   }
 
   .search-toolbar {
@@ -3567,6 +3644,22 @@ html[dir="rtl"] .portal-search-wrap .portal-search-box input {
   }
 }
 
+@media (max-width: 600px) {
+  .reader-aa-pill {
+    height: 36px;
+    padding: 0 0.65rem;
+  }
+
+  .reader-popover {
+    position: fixed;
+    top: 64px;
+    inset-inline: 12px;
+    width: auto;
+    max-width: none;
+    max-height: calc(100vh - 82px);
+  }
+}
+
 @media (max-width: 520px) {
   .brand-sub {
     display: none;
@@ -3574,10 +3667,5 @@ html[dir="rtl"] .portal-search-wrap .portal-search-box input {
 
   .extra-grid {
     grid-template-columns: 1fr;
-  }
-
-  .reader-popover {
-    inset-inline-end: -54px;
-    width: min(290px, 90vw);
   }
 }

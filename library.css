@@ -504,14 +504,24 @@ article.dua h3 {
   font-weight: 400;
 }
 
-/* Arabic, Transliteration, Meaning */
+/* Arabic, Transliteration, Meaning: ALL dynamically obey --arabic-size from Aa slider */
 .arabic,
 .arabic .text,
+.surah-text,
+.surah.long .surah-text {
+  font-family: "Amiri", "Traditional Arabic", serif;
+  font-size: var(--arabic-size, 25px) !important;
+  line-height: 2.18;
+  color: var(--text);
+  direction: rtl;
+  text-align: right;
+}
+
 .n-arabic {
   font-family: "Amiri", "Traditional Arabic", serif;
-  font-size: var(--arabic-size, 24px);
-  line-height: 2.15;
-  color: var(--text);
+  font-size: calc(var(--arabic-size, 25px) * 1.18) !important;
+  line-height: 1.75;
+  color: var(--emerald);
   direction: rtl;
   text-align: right;
 }
@@ -525,21 +535,12 @@ article.dua .block.arabic {
   margin-top: 0.95rem;
 }
 
-body.hide-arabic article.card .arabic,
-body.hide-arabic article.dua .block.arabic,
-body.hide-arabic .n-arabic,
-body.hide-arabic .qe-vbv-ar {
-  display: none;
-}
-
 .surah-text {
-  font-size: 1.48rem;
   line-height: 2.35;
 }
 
 .surah.long .surah-text {
-  font-size: 1.34rem;
-  line-height: 2.2;
+  line-height: 2.25;
 }
 
 .vnum {
@@ -1699,19 +1700,16 @@ body.names-quiz-mode article.name.revealed .reflection {
   }
 
   .arabic,
-  .arabic .text {
-    font-size: clamp(1.22rem, 5.2vw, 1.48rem);
-    line-height: 2;
+  .arabic .text,
+  .surah-text,
+  .surah.long .surah-text {
+    font-size: var(--arabic-size, 25px) !important;
+    line-height: 2.1;
     overflow-wrap: break-word;
   }
 
-  .surah-text {
-    font-size: clamp(1.25rem, 5.4vw, 1.48rem);
-    line-height: 2.18;
-  }
-
   .n-arabic {
-    font-size: 1.6rem;
+    font-size: calc(var(--arabic-size, 25px) * 1.12) !important;
   }
 
   article.card .arabic,

@@ -4,12 +4,16 @@
   const STORAGE_KEYS = {
     theme: "mizan_salah_theme",
     lang: "mizan_salah_lang",
-    arabic: "mizan_salah_show_arabic",
     reader: "mizan_reader_prefs",
     lastRead: "mizan_last_read"
   };
 
   const VALID_THEMES = ["light", "sepia", "dark"];
+  const ENGLISH_ONLY_PAGES = new Set([
+    "duas-life-milestones.html",
+    "99-names-of-allah.html",
+    "25-prophets.html"
+  ]);
 
   const NAV_ITEMS = [
     { href: "index.html", key: "home", ar: "الرئيسية", count: "Portal" },
@@ -26,6 +30,7 @@
   const SHELL_I18N = {
     en: {
       dir: "ltr",
+      skipMain: "Skip to main content",
       brandTitle: "Mizan al-Salah",
       brandSub: "Islamic Study Sanctuary",
       menuLabel: "All Collections",
@@ -47,9 +52,16 @@
       spaceRelaxed: "Relaxed",
       zenLabel: "Focus Mode (distraction-free)",
       zenExit: "Exit Focus Mode",
+      backupLabel: "Your Progress Backup",
+      exportBtn: "Export JSON",
+      importBtn: "Import JSON",
+      backupRestored: "Progress restored! Reloading...",
+      backupInvalid: "Invalid backup file.",
       resetReader: "Reset defaults",
       studyNotesToggle: "Study Guide & Notes",
       jumpGridToggle: "Jump to Name (1 to 99)",
+      aboutLink: "About & Sources",
+      englishOnlyNote: "",
       items: {
         home: "Home",
         salah: "Salah & Hadith",
@@ -68,6 +80,7 @@
     },
     bn: {
       dir: "ltr",
+      skipMain: "মূল পাঠে যান",
       brandTitle: "মিযানুস সালাহ",
       brandSub: "ইসলামি স্টাডি লাইব্রেরি",
       menuLabel: "সব বিভাগ",
@@ -89,9 +102,16 @@
       spaceRelaxed: "আরামদায়ক",
       zenLabel: "ফোকাস মোড (নিরিবিলি পাঠ)",
       zenExit: "ফোকাস মোড বন্ধ করুন",
+      backupLabel: "অগ্রগতির ব্যাকআপ",
+      exportBtn: "এক্সপোর্ট",
+      importBtn: "ইমপোর্ট",
+      backupRestored: "ব্যাকআপ পুনরুদ্ধার হয়েছে! রিলোড হচ্ছে...",
+      backupInvalid: "ভুল ব্যাকআপ ফাইল।",
       resetReader: "ডিফল্ট রিসেট",
       studyNotesToggle: "পাঠ নির্দেশিকা ও নোট",
       jumpGridToggle: "নামে যান (১ থেকে ৯৯)",
+      aboutLink: "পরিচিতি ও তথ্যসূত্র",
+      englishOnlyNote: "এই বিভাগের বিবরণ বর্তমানে ইংরেজিতে প্রদর্শিত হচ্ছে (আরবি পাঠ ও নেভিগেশন বাংলায় সক্রিয়)। নামাজ ও হাদিস, জুয আম্মা, নবীদের দোয়া, উপমা এবং বিষয়ভিত্তিক আয়াত সম্পূর্ণ বাংলায় উপলব্ধ।",
       items: {
         home: "মূল পাতা",
         salah: "নামাজ ও হাদিস",
@@ -110,6 +130,7 @@
     },
     ur: {
       dir: "rtl",
+      skipMain: "اصل متن پر جائیں",
       brandTitle: "میزانُ الصلاۃ",
       brandSub: "اسلامی اسٹڈی لائبریری",
       menuLabel: "تمام شعبے",
@@ -131,9 +152,16 @@
       spaceRelaxed: "کشادہ",
       zenLabel: "فوکس موڈ (پُرسکون مطالعہ)",
       zenExit: "فوکس موڈ بند کریں",
+      backupLabel: "محفوظ ڈیٹا بیک اپ",
+      exportBtn: "ایکسپورٹ",
+      importBtn: "امپورٹ",
+      backupRestored: "ڈیٹا بحال ہو گیا! ریفریش ہو رہا ہے...",
+      backupInvalid: "غلط بیک اپ فائل۔",
       resetReader: "ڈیفالٹ بحال کریں",
       studyNotesToggle: "مطالعہ کی رہنمائی اور نوٹس",
       jumpGridToggle: "نام پر جائیں (1 تا 99)",
+      aboutLink: "تعارف اور مصادر",
+      englishOnlyNote: "اس شعبے کا متن فی الحال انگریزی میں موجود ہے (عربی متن اور نیویگیشن اردو میں فعال ہیں)۔ نماز و حدیث، جزء عمّ، انبیاء کی دعائیں، امثال اور موضوعاتی آیات مکمل اردو میں دستیاب ہیں۔",
       items: {
         home: "مرکزی صفحہ",
         salah: "نماز و حدیث",
@@ -152,6 +180,7 @@
     },
     hi: {
       dir: "ltr",
+      skipMain: "मुख्य पाठ पर जाएँ",
       brandTitle: "मीज़ान-उस-सलाह",
       brandSub: "इस्लामी स्टडी लाइब्रेरी",
       menuLabel: "सभी संग्रह",
@@ -173,9 +202,16 @@
       spaceRelaxed: "आरामदायक",
       zenLabel: "फ़ोकस मोड (शांत पठन)",
       zenExit: "फ़ोकस मोड बंद करें",
+      backupLabel: "प्रगति बैकअप",
+      exportBtn: "एक्सपोर्ट",
+      importBtn: "इम्पोर्ट",
+      backupRestored: "बैकअप पुनर्स्थापित! रीलोड हो रहा है...",
+      backupInvalid: "अमान्य बैकअप फ़ाइल।",
       resetReader: "डिफ़ॉल्ट रीसेट",
       studyNotesToggle: "अध्ययन नोट्स",
       jumpGridToggle: "नाम पर जाएँ (1 से 99)",
+      aboutLink: "परिचय व स्रोत",
+      englishOnlyNote: "इस संग्रह का विवरण वर्तमान में अंग्रेज़ी में है (अरबी पाठ और नेविगेशन हिंदी में सक्रिय हैं)। नमाज़ व हदीस, जुज़ अम्मा, नबियों की दुआएँ, मिसालें और विषयवार आयतें पूर्ण हिंदी में उपलब्ध हैं।",
       items: {
         home: "मुख्य पृष्ठ",
         salah: "नमाज़ व हदीस",
@@ -215,18 +251,16 @@
   const currentPage = rawPage === "" || rawPage === "/" ? "index.html" : rawPage;
   let lang = loadJSON(STORAGE_KEYS.lang, "en");
   if (!SHELL_I18N[lang]) lang = "en";
-  let showArabic = loadJSON(STORAGE_KEYS.arabic, true);
   let theme = loadJSON(STORAGE_KEYS.theme, "light");
   if (!VALID_THEMES.includes(theme)) theme = "light";
 
   const DEFAULT_READER = {
-    arabicSize: 24,
+    arabicSize: 25,
     textScale: "normal",
     spacing: "normal",
     zen: false
   };
   let readerPrefs = { ...DEFAULT_READER, ...(loadJSON(STORAGE_KEYS.reader, {}) || {}) };
-  // Never start stuck in Zen mode across full page reloads
   readerPrefs.zen = false;
 
   function applyTheme(next) {
@@ -242,19 +276,8 @@
     applyTheme(VALID_THEMES[(idx + 1) % VALID_THEMES.length]);
   }
 
-  function applyArabic(next, notify) {
-    showArabic = next;
-    document.body.classList.toggle("hide-arabic", !showArabic);
-    const btn = document.getElementById("toggleArabicBtn");
-    if (btn) btn.setAttribute("aria-pressed", String(showArabic));
-    saveJSON(STORAGE_KEYS.arabic, showArabic);
-    if (notify) {
-      window.dispatchEvent(new CustomEvent("mizan:arabicchange", { detail: { showArabic } }));
-    }
-  }
-
   function applyReaderPrefs(save) {
-    const arPx = Math.min(34, Math.max(18, Number(readerPrefs.arabicSize) || 24));
+    const arPx = Math.min(40, Math.max(18, Number(readerPrefs.arabicSize) || 25));
     readerPrefs.arabicSize = arPx;
     document.documentElement.style.setProperty("--arabic-size", arPx + "px");
 
@@ -301,6 +324,53 @@
     if (zenToggle) zenToggle.checked = Boolean(readerPrefs.zen);
   }
 
+  function exportUserBackup() {
+    const data = {};
+    try {
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (k && k.startsWith("mizan_")) {
+          data[k] = localStorage.getItem(k);
+        }
+      }
+    } catch {
+      // ignore
+    }
+    const blob = new Blob([JSON.stringify({ app: "mizan-al-salah", exportedAt: new Date().toISOString(), data }, null, 2)], {
+      type: "application/json"
+    });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `mizan-al-salah-backup-${new Date().toISOString().slice(0, 10)}.json`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  function importUserBackup(file) {
+    const statusEl = document.getElementById("rpBackupStatus");
+    const pack = SHELL_I18N[lang] || SHELL_I18N.en;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const parsed = JSON.parse(String(reader.result || ""));
+        if (!parsed || parsed.app !== "mizan-al-salah" || !parsed.data || typeof parsed.data !== "object") {
+          throw new Error("Invalid schema");
+        }
+        for (const [k, v] of Object.entries(parsed.data)) {
+          if (k.startsWith("mizan_") && typeof v === "string") {
+            localStorage.setItem(k, v);
+          }
+        }
+        if (statusEl) statusEl.textContent = pack.backupRestored;
+        setTimeout(() => window.location.reload(), 650);
+      } catch {
+        if (statusEl) statusEl.textContent = pack.backupInvalid;
+      }
+    };
+    reader.readAsText(file);
+  }
+
   function openMobileDrawer() {
     const backdrop = document.getElementById("mobileNavBackdrop");
     if (!backdrop) return;
@@ -322,10 +392,40 @@
     if (btn) btn.setAttribute("aria-expanded", "false");
   }
 
+  function renderEnglishOnlyNotice() {
+    const old = document.getElementById("englishOnlyNotice");
+    if (!ENGLISH_ONLY_PAGES.has(currentPage)) {
+      if (old) old.remove();
+      return;
+    }
+    const pack = SHELL_I18N[lang] || SHELL_I18N.en;
+    if (lang === "en" || !pack.englishOnlyNote) {
+      if (old) old.remove();
+      return;
+    }
+    let el = old;
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "englishOnlyNotice";
+      el.className = "lang-notice-banner";
+      const hero = document.querySelector(".lib-hero");
+      const searchBar = document.querySelector(".lib-search-bar");
+      if (searchBar) searchBar.insertAdjacentElement("beforebegin", el);
+      else if (hero) hero.appendChild(el);
+    }
+    el.textContent = pack.englishOnlyNote;
+  }
+
   function renderShell() {
     const pack = SHELL_I18N[lang] || SHELL_I18N.en;
     document.documentElement.setAttribute("lang", lang);
     document.documentElement.setAttribute("dir", pack.dir);
+    document.body.classList.remove("hide-arabic");
+
+    // Ensure <main> has an id for Skip-to-main accessibility link
+    const mainEl = document.querySelector("main");
+    if (mainEl && !mainEl.id) mainEl.id = "main-content";
+    const skipTarget = mainEl ? "#" + mainEl.id : "#top";
 
     const showBookmarks = document.body.dataset.showBookmarks === "true";
     let bookmarkCount = 0;
@@ -378,6 +478,7 @@
           : "";
 
       headerMount.innerHTML = `
+        <a class="skip-link" href="${skipTarget}">${pack.skipMain}</a>
         ${progressBarHTML}
         <header class="site-header">
           <div class="container header-inner">
@@ -400,54 +501,6 @@
                   <option value="hi" ${lang === "hi" ? "selected" : ""}>हिन्दी</option>
                 </select>
               </div>
-              <div class="reader-pop-anchor">
-                <button class="icon-btn reader-aa-btn" id="readerPrefsBtn" type="button" title="${pack.readerTitle}" aria-label="${pack.readerTitle}" aria-expanded="false" aria-controls="readerPopover">
-                  <span class="aa-chip">Aa</span>
-                </button>
-                <div class="reader-popover" id="readerPopover" role="dialog" aria-label="${pack.readerTitle}" hidden>
-                  <div class="rp-head">
-                    <strong>${pack.readerTitle}</strong>
-                    <button type="button" class="rp-reset-btn" id="resetReaderBtn">${pack.resetReader}</button>
-                  </div>
-                  <div class="rp-group">
-                    <span class="rp-label">${pack.themeLabel}</span>
-                    <div class="rp-seg">
-                      <button type="button" class="rp-seg-btn" data-set-theme="light">${pack.themeLight}</button>
-                      <button type="button" class="rp-seg-btn" data-set-theme="sepia">${pack.themeSepia}</button>
-                      <button type="button" class="rp-seg-btn" data-set-theme="dark">${pack.themeDark}</button>
-                    </div>
-                  </div>
-                  <div class="rp-group">
-                    <div class="rp-label-row">
-                      <span class="rp-label">${pack.arabicSizeLabel}</span>
-                      <span class="rp-val" id="readerArabicVal">${readerPrefs.arabicSize}px</span>
-                    </div>
-                    <input type="range" id="readerArabicSlider" min="18" max="34" step="1" value="${readerPrefs.arabicSize}" />
-                  </div>
-                  <div class="rp-group">
-                    <span class="rp-label">${pack.textSizeLabel}</span>
-                    <div class="rp-seg">
-                      <button type="button" class="rp-seg-btn" data-set-scale="normal">${pack.sizeNormal}</button>
-                      <button type="button" class="rp-seg-btn" data-set-scale="large">${pack.sizeLarge}</button>
-                      <button type="button" class="rp-seg-btn" data-set-scale="xlarge">${pack.sizeXLarge}</button>
-                    </div>
-                  </div>
-                  <div class="rp-group">
-                    <span class="rp-label">${pack.spacingLabel}</span>
-                    <div class="rp-seg rp-seg-2">
-                      <button type="button" class="rp-seg-btn" data-set-spacing="normal">${pack.spaceNormal}</button>
-                      <button type="button" class="rp-seg-btn" data-set-spacing="relaxed">${pack.spaceRelaxed}</button>
-                    </div>
-                  </div>
-                  <label class="rp-zen-row">
-                    <span>${pack.zenLabel}</span>
-                    <input type="checkbox" id="readerZenToggle" ${readerPrefs.zen ? "checked" : ""} />
-                  </label>
-                </div>
-              </div>
-              <button class="icon-btn" id="toggleArabicBtn" type="button" title="Toggle Arabic text" aria-label="Toggle Arabic text" aria-pressed="${showArabic}">
-                <span class="arabic-chip">ع</span>
-              </button>
               ${bookmarksBtnHTML}
               <button class="icon-btn" id="themeToggleBtn" type="button" title="Switch theme (Light / Sepia / Dark)" aria-label="Switch theme">
                 <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -469,6 +522,60 @@
                   <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
                 </svg>
               </button>
+              <div class="reader-pop-anchor">
+                <button class="reader-aa-pill" id="readerPrefsBtn" type="button" title="${pack.readerTitle}" aria-label="${pack.readerTitle}" aria-expanded="false" aria-controls="readerPopover">
+                  <span class="aa-chip">Aa</span>
+                </button>
+                <div class="reader-popover" id="readerPopover" role="dialog" aria-label="${pack.readerTitle}" hidden>
+                  <div class="rp-head">
+                    <strong>${pack.readerTitle}</strong>
+                    <button type="button" class="rp-reset-btn" id="resetReaderBtn">${pack.resetReader}</button>
+                  </div>
+                  <div class="rp-group">
+                    <span class="rp-label">${pack.themeLabel}</span>
+                    <div class="rp-seg">
+                      <button type="button" class="rp-seg-btn" data-set-theme="light">${pack.themeLight}</button>
+                      <button type="button" class="rp-seg-btn" data-set-theme="sepia">${pack.themeSepia}</button>
+                      <button type="button" class="rp-seg-btn" data-set-theme="dark">${pack.themeDark}</button>
+                    </div>
+                  </div>
+                  <div class="rp-group">
+                    <div class="rp-label-row">
+                      <span class="rp-label">${pack.arabicSizeLabel}</span>
+                      <span class="rp-val" id="readerArabicVal">${readerPrefs.arabicSize}px</span>
+                    </div>
+                    <input type="range" id="readerArabicSlider" min="18" max="40" step="1" value="${readerPrefs.arabicSize}" />
+                  </div>
+                  <div class="rp-group">
+                    <span class="rp-label">${pack.textSizeLabel}</span>
+                    <div class="rp-seg">
+                      <button type="button" class="rp-seg-btn" data-set-scale="normal">${pack.sizeNormal}</button>
+                      <button type="button" class="rp-seg-btn" data-set-scale="large">${pack.sizeLarge}</button>
+                      <button type="button" class="rp-seg-btn" data-set-scale="xlarge">${pack.sizeXLarge}</button>
+                    </div>
+                  </div>
+                  <div class="rp-group">
+                    <span class="rp-label">${pack.spacingLabel}</span>
+                    <div class="rp-seg rp-seg-2">
+                      <button type="button" class="rp-seg-btn" data-set-spacing="normal">${pack.spaceNormal}</button>
+                      <button type="button" class="rp-seg-btn" data-set-spacing="relaxed">${pack.spaceRelaxed}</button>
+                    </div>
+                  </div>
+                  <label class="rp-zen-row">
+                    <span>${pack.zenLabel}</span>
+                    <input type="checkbox" id="readerZenToggle" ${readerPrefs.zen ? "checked" : ""} />
+                  </label>
+                  <div class="rp-group rp-backup-group">
+                    <span class="rp-label">${pack.backupLabel}</span>
+                    <div class="rp-seg rp-seg-2">
+                      <button type="button" class="rp-seg-btn" id="exportBackupBtn">${pack.exportBtn}</button>
+                      <button type="button" class="rp-seg-btn" id="importBackupBtn">${pack.importBtn}</button>
+                    </div>
+                    <input type="file" id="importBackupInput" accept="application/json,.json" hidden />
+                    <span class="rp-backup-status" id="rpBackupStatus"></span>
+                  </div>
+                </div>
+              </div>
               <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" type="button" title="${pack.menuLabel}" aria-label="${pack.menuLabel}">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <line x1="3" y1="6" x2="21" y2="6"></line>
@@ -503,6 +610,13 @@
             </div>
             <nav class="mobile-nav-list" aria-label="Collections list">
               ${drawerLinks}
+              <a class="mnav-item ${currentPage === "about.html" ? "active" : ""}" href="about.html">
+                <span class="mnav-left">
+                  <span class="mnav-title">${pack.aboutLink}</span>
+                  <span class="mnav-count">Methodology</span>
+                </span>
+                <span class="mnav-ar arabic-text" lang="ar" dir="rtl">مصادر</span>
+              </a>
             </nav>
           </aside>
         </div>
@@ -514,14 +628,11 @@
         renderShell();
         applyReaderPrefs(false);
         updateCollapseLabels();
+        renderEnglishOnlyNotice();
         window.dispatchEvent(new CustomEvent("mizan:langchange", { detail: { lang } }));
       });
 
       document.getElementById("themeToggleBtn").addEventListener("click", cycleTheme);
-
-      document.getElementById("toggleArabicBtn").addEventListener("click", () => {
-        applyArabic(!showArabic, true);
-      });
 
       const readerBtn = document.getElementById("readerPrefsBtn");
       const readerPop = document.getElementById("readerPopover");
@@ -575,6 +686,19 @@
             readerPrefs = { ...DEFAULT_READER };
             applyTheme("light");
             applyReaderPrefs(true);
+          });
+        }
+
+        const expBtn = document.getElementById("exportBackupBtn");
+        const impBtn = document.getElementById("importBackupBtn");
+        const impInput = document.getElementById("importBackupInput");
+        if (expBtn) expBtn.addEventListener("click", exportUserBackup);
+        if (impBtn && impInput) {
+          impBtn.addEventListener("click", () => impInput.click());
+          impInput.addEventListener("change", () => {
+            if (impInput.files && impInput.files[0]) {
+              importUserBackup(impInput.files[0]);
+            }
           });
         }
       }
@@ -631,6 +755,7 @@
                   <a href="juz-amma.html">${pack.items.juz}</a>
                   <a href="duas-of-the-prophets.html">${pack.items.prophetsDuas}</a>
                   <a href="99-names-of-allah.html">${pack.items.names}</a>
+                  <a href="about.html">${pack.aboutLink}</a>
                 </div>
               </div>
               <div class="footer-group">
@@ -654,7 +779,6 @@
   function wrapCalmCollapsibles() {
     const pack = SHELL_I18N[lang] || SHELL_I18N.en;
 
-    // Wrap .notes ("How to use this collection") into a sleek collapsible <details> so reading starts calmer
     const notesBox = document.querySelector(".lib-hero .notes");
     if (notesBox && !notesBox.closest("details.calm-collapse")) {
       const heading = notesBox.querySelector("h2");
@@ -670,7 +794,6 @@
       details.appendChild(notesBox);
     }
 
-    // Wrap large 1-99 jump index grid on 99-names-of-allah.html
     const indexBox = document.querySelector(".lib-wrap > .index");
     if (indexBox && !indexBox.closest("details.calm-collapse")) {
       const lbl = indexBox.querySelector(".idx-label");
@@ -693,7 +816,7 @@
   }
 
   function wireContinueReadingMemory() {
-    if (currentPage === "index.html") return;
+    if (currentPage === "index.html" || currentPage === "about.html" || currentPage === "404.html") return;
     const navMeta = NAV_ITEMS.find((n) => n.href === currentPage);
     const collectionKey = navMeta ? navMeta.key : "salah";
 
@@ -707,14 +830,12 @@
       });
     }
 
-    // Save initial page visit cleanly
     const pageH1 = document.querySelector("h1")?.textContent.trim() || currentPage;
     const existing = loadJSON(STORAGE_KEYS.lastRead, null);
     if (!existing || existing.page !== currentPage) {
       saveProgress(currentPage + (window.location.search || "") + (window.location.hash || ""), pageH1);
     }
 
-    // Update when user clicks an internal anchor chip/TOC link
     document.addEventListener("click", (e) => {
       const link = e.target.closest('a[href^="#"]');
       if (link) {
@@ -741,7 +862,6 @@
       }
     });
 
-    // Gently track scroll position on library pages so returning resumes the exact card
     const trackables = Array.from(document.querySelectorAll("article.card[id], article.dua[id], article.name[id]"));
     if (trackables.length) {
       let scrollTimer = null;
@@ -772,7 +892,6 @@
   }
 
   function wirePageFeatures() {
-    // Auto-populate 99 Names quick jump grid if present
     const indexGrid = document.getElementById("indexGrid");
     if (indexGrid && indexGrid.children.length === 0) {
       for (let i = 1; i <= 99; i++) {
@@ -785,9 +904,9 @@
     }
 
     wrapCalmCollapsibles();
+    renderEnglishOnlyNotice();
     wireContinueReadingMemory();
 
-    // Live filter for article.card / article.dua / article.name
     const input = document.getElementById("searchInput");
     const count = document.getElementById("resultCount");
     const cards = Array.from(document.querySelectorAll("article.card, article.dua, article.name"));
@@ -819,7 +938,6 @@
       });
     }
 
-    // Close popover / drawer / Zen mode on Escape or outside click
     document.addEventListener("click", (e) => {
       if (!e.target.closest(".reader-pop-anchor")) {
         closeReaderPopover();
@@ -837,7 +955,6 @@
       }
     });
 
-    // Scroll listener: thin gold reading progress bar + Back-to-top button
     const bt = document.getElementById("backTop");
     if (bt) {
       bt.addEventListener("click", () => {
@@ -874,14 +991,31 @@
       { passive: true }
     );
     updateScrollUI();
+
+    // Register Service Worker for offline PWA access over HTTPS / localhost
+    if ("serviceWorker" in navigator && (window.location.protocol === "https:" || window.location.hostname === "localhost")) {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    }
   }
+
+  // Expose helper for Hijri date formatting across pages
+  window.MIZAN_HIJRI_DATE = function (dateObj) {
+    try {
+      return new Intl.DateTimeFormat("en-u-ca-islamic", {
+        day: "numeric",
+        month: "long",
+        year: "numeric"
+      }).format(dateObj || new Date());
+    } catch {
+      return "";
+    }
+  };
 
   let shellBooted = false;
   function bootShell() {
     if (shellBooted) return;
     shellBooted = true;
     applyTheme(theme);
-    applyArabic(showArabic, false);
     renderShell();
     applyReaderPrefs(false);
     wirePageFeatures();

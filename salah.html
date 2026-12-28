@@ -5,7 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Salah Virtues, Authentic Hadith &amp; Classical Sharh | Mizan al-Salah</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <link rel="manifest" href="manifest.json" />
   <meta name="theme-color" content="#0F5132" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Mizan al-Salah" />
+  <meta property="og:title" content="Salah Virtues, Authentic Hadith & Classical Sharh | Mizan al-Salah" />
+  <meta property="og:description" content="Unit-by-unit authentic hadith, verbatim HadeethEnc.com explanations, local Prayer Times & Qibla compass, and 12-Rawatib tracker in English, Bangla, Urdu, and Hindi." />
+  <meta property="og:url" content="https://tafsirfaiyaz.github.io/mizan-al-salah/salah.html" />
+  <meta property="og:image" content="https://tafsirfaiyaz.github.io/mizan-al-salah/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Salah Virtues, Authentic Hadith & Classical Sharh | Mizan al-Salah" />
+  <meta name="twitter:description" content="Unit-by-unit authentic hadith, verbatim HadeethEnc.com explanations, local Prayer Times & Qibla compass, and 12-Rawatib tracker in English, Bangla, Urdu, and Hindi." />
+  <meta name="twitter:image" content="https://tafsirfaiyaz.github.io/mizan-al-salah/og-image.png" />
   <meta name="description" content="Unit-by-unit authentic hadith and classical Sharh (Fath al-Bari, Al-Minhaj, Tuhfat al-Ahwadhi) for every Sunnah, Fard, Nafl, and Witr prayer, plus 10 extra prayers and a 12-Rawatib tracker in English, Bangla, Urdu, and Hindi." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -75,7 +87,10 @@
               <span class="eyebrow" data-i18n="cycleEyebrow">Local Prayer Times &amp; Qibla</span>
               <h2 class="cycle-title" id="currentWindowTitle">Daily Prayer Windows</h2>
             </div>
-            <span class="live-clock" id="liveClock">--:--</span>
+            <div style="text-align: end;">
+              <span class="live-clock" id="liveClock">--:--</span>
+              <span class="hijri-date-badge" id="hijriDateBadge"></span>
+            </div>
           </div>
 
           <div class="pt-controls" id="ptControls">
@@ -323,9 +338,6 @@
   <script src="data/salahData.js"></script>
   <script src="data/i18n.js"></script>
   <script src="data/sharhEn.js"></script>
-  <script src="data/translations_bn.js"></script>
-  <script src="data/translations_ur.js"></script>
-  <script src="data/translations_hi.js"></script>
   <script src="prayer-times.js"></script>
   <script src="share-card.js"></script>
   <script src="shared-shell.js"></script>
