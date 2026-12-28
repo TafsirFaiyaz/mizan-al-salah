@@ -126,7 +126,8 @@ body.nav-drawer-open {
 }
 
 /* Multilingual script typography */
-html[lang="bn"] body {
+html[lang="bn"] body,
+html[lang="as"] body {
   font-family: "Noto Sans Bengali", "Plus Jakarta Sans", sans-serif;
   line-height: 1.72;
 }
@@ -140,13 +141,24 @@ html[lang="bn"] .wakt-tab-name,
 html[lang="bn"] .extra-item-title,
 html[lang="bn"] .unit-count,
 html[lang="bn"] .summary-value,
-html[lang="bn"] .metric-num {
+html[lang="bn"] .metric-num,
+html[lang="as"] h1,
+html[lang="as"] h2,
+html[lang="as"] h3,
+html[lang="as"] h4,
+html[lang="as"] .brand-title,
+html[lang="as"] .wakt-tab-name,
+html[lang="as"] .extra-item-title,
+html[lang="as"] .unit-count,
+html[lang="as"] .summary-value,
+html[lang="as"] .metric-num {
   font-family: "Noto Sans Bengali", Georgia, serif;
 }
 
 html[lang="ur"] body,
 html[lang="ar"] body,
-html[lang="fa"] body {
+html[lang="fa"] body,
+html[lang="ps"] body {
   font-family: "Noto Naskh Arabic", "Amiri", "Segoe UI", sans-serif;
   line-height: 1.9;
 }
@@ -180,7 +192,17 @@ html[lang="fa"] .wakt-tab-name,
 html[lang="fa"] .extra-item-title,
 html[lang="fa"] .unit-count,
 html[lang="fa"] .summary-value,
-html[lang="fa"] .metric-num {
+html[lang="fa"] .metric-num,
+html[lang="ps"] h1,
+html[lang="ps"] h2,
+html[lang="ps"] h3,
+html[lang="ps"] h4,
+html[lang="ps"] .brand-title,
+html[lang="ps"] .wakt-tab-name,
+html[lang="ps"] .extra-item-title,
+html[lang="ps"] .unit-count,
+html[lang="ps"] .summary-value,
+html[lang="ps"] .metric-num {
   font-family: "Noto Naskh Arabic", "Amiri", serif;
 }
 

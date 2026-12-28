@@ -7,7 +7,7 @@
   const STORAGE_ACTIVE_SURAH = "mizan_juz_active_surah";
   const STORAGE_RECITER = "mizan_juz_reciter";
   const STORAGE_HIFZ = "mizan_hifz_surahs";
-  const SUPPORTED_LANGS = ["en", "ar", "bn", "ur", "hi", "id", "tr", "fr", "es", "ru", "fa", "de", "ms", "sw"];
+  const SUPPORTED_LANGS = ["en", "ar", "bn", "ur", "hi", "id", "tr", "fr", "es", "ru", "fa", "de", "ms", "sw", "zh", "tl", "ml", "ta", "te", "as", "ps", "th", "vi", "bs"];
   window.JUZ_AMMA_LANG = window.JUZ_AMMA_LANG || {};
 
   const RECITERS = {

@@ -6,8 +6,8 @@
   const STORAGE_LANG = "mizan_salah_lang";
   const STORAGE_SCOPE = "mizan_nawawi_scope";
   const STORAGE_ACTIVE = "mizan_nawawi_active";
-  const SUPPORTED = ["en", "ar", "bn", "ur", "hi", "id", "tr", "fr", "es", "ru", "fa", "de", "ms", "sw"];
-  const RTL_LANGS = new Set(["ar", "ur", "fa"]);
+  const SUPPORTED = ["en", "ar", "bn", "ur", "hi", "id", "tr", "fr", "es", "ru", "fa", "de", "ms", "sw", "zh", "tl", "ml", "ta", "te", "as", "ps", "th", "vi", "bs"];
+  const RTL_LANGS = new Set(["ar", "ur", "fa", "ps"]);
   window.NAWAWI_LANG = window.NAWAWI_LANG || {};
   const pendingLoads = {};
 
