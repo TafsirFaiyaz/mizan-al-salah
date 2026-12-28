@@ -1,4 +1,4 @@
-const CACHE_NAME = "mizan-al-salah-v5";
+const CACHE_NAME = "mizan-al-salah-v6";
 const CORE_ASSETS = [
   "./",
   "./index.html",

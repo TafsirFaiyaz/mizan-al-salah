@@ -1093,8 +1093,7 @@
     }
 
     // Privacy-first GoatCounter Analytics (no cookies, free for personal/non-commercial sites)
-    // To activate live visitor stats across all pages, set GOATCOUNTER_SITE below to your GoatCounter code (e.g. "mizanalsalah").
-    const GOATCOUNTER_SITE = "";
+    const GOATCOUNTER_SITE = "tafsir";
     if (
       GOATCOUNTER_SITE &&
       window.location.protocol === "https:" &&
