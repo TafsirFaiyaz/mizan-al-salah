@@ -232,7 +232,8 @@ html[dir="rtl"] .lib-search-input-wrap input {
 }
 
 /* Chips (Prophets, Surahs, 99 Names) */
-.chips.index-grid {
+.chips,
+.index-grid {
   display: flex;
   flex-wrap: wrap;
   gap: 7px;
@@ -300,7 +301,8 @@ section.summary {
   scroll-margin-top: 132px;
 }
 
-.block-head.prophet-head {
+.block-head,
+.prophet-head {
   display: flex;
   align-items: baseline;
   gap: 0.85rem;
@@ -310,7 +312,8 @@ section.summary {
   border-bottom: 2px solid var(--border);
 }
 
-.block-head .num.prophet-head .num {
+.block-head .num,
+.prophet-head .num {
   font-family: "Cormorant Garamond", Georgia, serif;
   font-weight: 700;
   color: var(--gold);
@@ -318,7 +321,8 @@ section.summary {
   letter-spacing: 0.06em;
 }
 
-.block-head h2.prophet-head h2,
+.block-head h2,
+.prophet-head h2,
 section.summary h2 {
   font-family: "Cormorant Garamond", Georgia, serif;
   font-weight: 700;
@@ -326,14 +330,17 @@ section.summary h2 {
   color: var(--text);
 }
 
-.block-head .ar.prophet-head .arabic {
+.block-head .ar,
+.prophet-head .arabic {
   margin-inline-start: auto;
   font-family: "Amiri", serif;
   font-size: 1.55rem;
   color: var(--gold);
 }
 
-.block-intro.prophet-intro.summary .lead {
+.block-intro,
+.prophet-intro,
+.summary .lead {
   color: var(--text-muted);
   font-size: 0.94rem;
   margin: 0.45rem 0 1.25rem;
@@ -351,7 +358,8 @@ section.summary h2 {
   font-weight: 700;
 }
 
-.group-head::before.group-head::after {
+.group-head::before,
+.group-head::after {
   content: "";
   flex: 1;
   height: 1px;
@@ -385,13 +393,15 @@ article.name.hidden {
   display: none;
 }
 
-.card-head.dua-head {
+.card-head,
+.dua-head {
   display: flex;
   gap: 1rem;
   align-items: flex-start;
 }
 
-.card-num.badge {
+.card-num,
+.badge {
   flex: 0 0 auto;
   min-width: 38px;
   height: 38px;
@@ -408,7 +418,8 @@ article.name.hidden {
   font-family: "Cormorant Garamond", Georgia, serif;
 }
 
-.card-titles.dua-head .titles {
+.card-titles,
+.dua-head .titles {
   flex: 1;
   min-width: 0;
 }
@@ -438,7 +449,9 @@ article.dua h3 {
 }
 
 /* Arabic, Transliteration, Meaning */
-.arabic.arabic .text.n-arabic {
+.arabic,
+.arabic .text,
+.n-arabic {
   font-family: "Amiri", "Traditional Arabic", serif;
   font-size: var(--arabic-size, 24px);
   line-height: 2.15;
@@ -500,7 +513,8 @@ article.dua .block {
   margin-top: 0.85rem;
 }
 
-.meaning.meaning .text {
+.meaning,
+.meaning .text {
   font-family: "Cormorant Garamond", Georgia, serif;
   font-size: 1.24rem;
   font-style: italic;
@@ -526,7 +540,8 @@ article.dua .block {
   vertical-align: 0.25em;
 }
 
-.body.why .text {
+.body,
+.why .text {
   font-size: 0.94rem;
   color: var(--text-muted);
   margin-top: 0.7rem;
@@ -541,7 +556,8 @@ article.dua .block {
   margin: 0.9rem 0 0.3rem;
 }
 
-article.dua .block .label.callout .label {
+article.dua .block .label,
+.callout .label {
   margin-top: 0;
 }
 
@@ -572,7 +588,8 @@ ul.themes li::before {
 /* Callouts & Reflections */
 .callout,
 article.dua .lesson,
-article.dua .context.aside {
+article.dua .context,
+.aside {
   border-radius: 10px;
   padding: 0.85rem 1.05rem;
   margin-top: 0.9rem;
@@ -602,7 +619,8 @@ article.dua .context .label {
   color: var(--gold);
 }
 
-.callout.note.aside {
+.callout.note,
+.aside {
   border-inline-start: 3px solid var(--border-strong);
   background: var(--bg-soft);
 }
@@ -802,6 +820,303 @@ article.name .reflection {
   align-items: center;
 }
 
+/* QuranEnc Multilingual Juz 'Amma Toolbar, Footnotes, Tafsir & Attribution */
+.qe-toolbar {
+  margin: 1.35rem auto 0;
+  max-width: 780px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+}
+
+.qe-lang-pills {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  padding: 0.28rem;
+  border-radius: 999px;
+}
+
+.qe-lang-btn {
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 0.84rem;
+  font-weight: 600;
+  padding: 0.42rem 0.9rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.qe-lang-btn:hover {
+  color: var(--text);
+}
+
+.qe-lang-btn.active {
+  background: var(--emerald);
+  color: #ffffff;
+  box-shadow: var(--shadow-sm);
+}
+
+[data-theme="dark"] .qe-lang-btn.active {
+  color: #08120e;
+}
+
+.qe-tafsir-all-btn {
+  border: 1px solid var(--gold-border);
+  background: var(--gold-soft);
+  color: var(--gold);
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 0.48rem 0.95rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: border-color 0.16s ease, background-color 0.16s ease;
+}
+
+.qe-tafsir-all-btn:hover {
+  border-color: var(--gold);
+}
+
+.qe-tafsir-all-btn[hidden] {
+  display: none;
+}
+
+.qe-attribution-banner {
+  margin: 1.15rem auto 0;
+  max-width: 780px;
+  text-align: start;
+  background: var(--surface);
+  border: 1px solid var(--gold-border);
+  border-inline-start: 4px solid var(--emerald);
+  border-radius: var(--radius-md);
+  padding: 1rem 1.2rem;
+  box-shadow: var(--shadow-sm);
+  display: grid;
+  gap: 0.55rem;
+}
+
+.qe-attr-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.45rem 0.65rem;
+  font-size: 0.85rem;
+  color: var(--text);
+}
+
+.qe-attr-tag {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 0.15rem 0.52rem;
+  border-radius: 999px;
+  background: var(--emerald-soft);
+  color: var(--emerald);
+  white-space: nowrap;
+}
+
+.qe-book-ref .qe-attr-tag {
+  background: var(--gold-soft);
+  color: var(--gold);
+}
+
+.qe-attr-text a,
+.qe-attr-foot a,
+.qe-source-line a,
+.qe-en-tafsir-link a {
+  color: var(--emerald);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.qe-attr-text a:hover,
+.qe-attr-foot a:hover,
+.qe-source-line a:hover,
+.qe-en-tafsir-link a:hover {
+  text-decoration: underline;
+}
+
+.qe-attr-rights,
+.qe-attr-foot {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.qe-banner-status {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+.qe-banner-status.qe-error {
+  color: #b42318;
+}
+
+.translation[dir="rtl"] {
+  font-family: "Noto Naskh Arabic", "Amiri", serif;
+  font-size: 1.08rem;
+  line-height: 2.05;
+  text-align: right;
+}
+
+.qe-dynamic-box {
+  margin-top: 0.75rem;
+  display: grid;
+  gap: 0.65rem;
+}
+
+.qe-footnotes {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-inline-start: 3px solid var(--gold);
+  border-radius: 10px;
+  padding: 0.8rem 1rem;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+.qe-footnotes[dir="rtl"] {
+  font-family: "Noto Naskh Arabic", "Amiri", serif;
+  font-size: 0.96rem;
+  line-height: 1.95;
+  text-align: right;
+}
+
+.qe-fn-head {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--gold);
+  margin-bottom: 0.45rem;
+}
+
+.qe-fn-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.4rem;
+}
+
+.qe-fn-vnum {
+  font-weight: 700;
+  color: var(--emerald);
+  margin-inline-end: 0.25rem;
+}
+
+.qe-source-line {
+  font-size: 0.77rem;
+  color: var(--text-subtle);
+  padding-top: 0.45rem;
+  border-top: 1px dashed var(--border);
+}
+
+.qe-tafsir-wrap {
+  margin-top: 0.2rem;
+}
+
+.qe-tafsir-toggle {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.68rem 0.95rem;
+  border-radius: 10px;
+  border: 1px solid var(--gold-border);
+  background: var(--gold-soft);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+  text-align: start;
+  transition: border-color 0.16s ease;
+}
+
+.qe-tafsir-toggle:hover {
+  border-color: var(--gold);
+}
+
+.qe-chevron {
+  color: var(--gold);
+  transition: transform 0.2s ease;
+  flex-shrink: 0;
+}
+
+.qe-tafsir-toggle[aria-expanded="true"] .qe-chevron {
+  transform: rotate(180deg);
+}
+
+.qe-tafsir-panel {
+  margin-top: 0.5rem;
+  padding: 0.95rem 1.1rem;
+  border-radius: 12px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-inline-start: 3px solid var(--emerald);
+  display: grid;
+  gap: 0.75rem;
+}
+
+.qe-tafsir-panel[hidden] {
+  display: none;
+}
+
+.qe-tafsir-body {
+  font-size: 0.92rem;
+  line-height: 1.82;
+  color: var(--text);
+  display: grid;
+  gap: 0.55rem;
+}
+
+.qe-tafsir-body[dir="rtl"] {
+  font-family: "Noto Naskh Arabic", "Amiri", serif;
+  font-size: 1.06rem;
+  line-height: 2.08;
+  text-align: right;
+}
+
+.qe-tafsir-range {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--gold);
+  margin-bottom: 0.2rem;
+}
+
+.qe-tafsir-p {
+  margin: 0;
+}
+
+.qe-en-tafsir-link {
+  font-size: 0.81rem;
+  color: var(--text-muted);
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.62rem 0.9rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 0.45rem;
+  align-items: baseline;
+}
+
+.qe-en-author {
+  color: var(--text-subtle);
+  font-size: 0.78rem;
+}
+
 /* Closing Finale Banner */
 .finale {
   margin-top: 3rem;
@@ -905,17 +1220,36 @@ article.name .reflection {
     padding: 1rem 1.15rem;
   }
 
+  .qe-attribution-banner {
+    padding: 0.85rem 1rem;
+  }
+
+  .qe-lang-btn {
+    padding: 0.38rem 0.72rem;
+    font-size: 0.8rem;
+  }
+
+  .qe-tafsir-panel {
+    padding: 0.8rem 0.9rem;
+  }
+
+  .qe-footnotes {
+    padding: 0.7rem 0.85rem;
+  }
+
   .toc-grid {
     grid-template-columns: repeat(2, 1fr);
     gap: 0.6rem;
   }
 
-  .block-head h2.prophet-head h2,
+  .block-head h2,
+  .prophet-head h2,
   section.summary h2 {
     font-size: 1.55rem;
   }
 
-  .block-head .ar.prophet-head .arabic {
+  .block-head .ar,
+  .prophet-head .arabic {
     margin-inline-start: 0;
     font-size: 1.35rem;
   }
@@ -926,12 +1260,14 @@ article.name .reflection {
     padding: 1rem 1.05rem;
   }
 
-  .card-head.dua-head,
+  .card-head,
+  .dua-head,
   article.name {
     gap: 0.7rem;
   }
 
-  .card-num.badge {
+  .card-num,
+  .badge {
     min-width: 34px;
     height: 34px;
     font-size: 0.9rem;
@@ -942,7 +1278,8 @@ article.name .reflection {
     font-size: 1.24rem;
   }
 
-  .arabic.arabic .text {
+  .arabic,
+  .arabic .text {
     font-size: clamp(1.22rem, 5.2vw, 1.48rem);
     line-height: 2;
     overflow-wrap: break-word;
@@ -997,7 +1334,14 @@ article.name .reflection {
     margin: 12mm;
   }
 
-  .site-header.collection-bar.mobile-page-bar.mobile-nav-backdrop.lib-search-bar.backtop.geo-pattern.site-footer {
+  .site-header,
+  .collection-bar,
+  .mobile-page-bar,
+  .mobile-nav-backdrop,
+  .lib-search-bar,
+  .backtop,
+  .geo-pattern,
+  .site-footer {
     display: none !important;
   }
 
@@ -1019,7 +1363,8 @@ article.name .reflection {
 
   article.card,
   article.dua,
-  article.name.tl-item {
+  article.name,
+  .tl-item {
     break-inside: avoid;
     box-shadow: none;
   }

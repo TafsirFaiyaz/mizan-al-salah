@@ -157,12 +157,12 @@
         title: { en: "Juz 'Amma: All 37 Surahs", bn: "জুয আম্মা: সম্পূর্ণ ৩৭টি সূরা", ur: "جزء عمّ: مکمل 37 سورتیں", hi: "जुज़ अम्मा: सभी 37 सूरतें" },
         arabic: "جُزْءُ عَمَّ",
         desc: {
-          en: "Surahs 78 to 114 in full vocalized Arabic, verse-by-verse English translation, Makki/Madani context, and reflection notes.",
-          bn: "সূরা আন-নাবা থেকে আন-নাস পর্যন্ত ৩৭টি সূরা, সম্পূর্ণ আরবি, অনুবাদ ও সংক্ষিপ্ত শিক্ষাসহ।",
-          ur: "سورۃ النبأ سے سورۃ الناس تک مکمل 37 سورتیں اعراب، ترجمے اور مختصر تدبر کے ساتھ۔",
-          hi: "सूरह अन-नबा से अन-नास तक सभी 37 सूरतें पूर्ण अरबी, अनुवाद और चिंतन के साथ।"
+          en: "Surahs 78 to 114 in full vocalized Arabic with official 4-language QuranEnc translations, complete footnotes, and authentic tafsirs (Al-Mukhtasar & Tafsir As-Saadi).",
+          bn: "সূরা আন-নাবা থেকে আন-নাস পর্যন্ত ৩৭টি সূরা, পূর্ণ আরবি, QuranEnc-এর প্রামাণ্য ৪ ভাষার অনুবাদ, সম্পূর্ণ পাদটীকা ও তাফসির আল-মুখতাসারসহ।",
+          ur: "سورۃ النبأ سے سورۃ الناس تک مکمل 37 سورتیں اعراب، QuranEnc کے 4 زبانوں کے مستند تراجم، مکمل حواشی اور تفسیر السعدی کے ساتھ۔",
+          hi: "सूरह अन-नबा से अन-नास तक सभी 37 सूरतें पूर्ण अरबी, QuranEnc के 4 भाषाओं के प्रामाणिक अनुवाद, संपूर्ण फ़ुटनोट और तफ़सीर अल-मुख़्तसर सहित।"
         },
-        count: "37 Surahs · Surahs 78–114",
+        count: "37 Surahs · 4 Languages + Tafsir",
         ctaHref: "juz-amma.html",
         pills: [
           { label: "An-Naba (78)", href: "juz-amma.html#s78" },

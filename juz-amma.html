@@ -19,21 +19,36 @@
   <main class="lib-wrap">
 
   <header class="lib-hero">
-    <div class="kicker">The Thirtieth Part</div>
-    <h1>Juz ʾAmma</h1>
+    <div class="kicker" id="jaKicker">The Thirtieth Part</div>
+    <h1 id="jaTitle">Juz 'Amma</h1>
     <div class="arabic-title" lang="ar" dir="rtl">جُزْءُ عَمَّ</div>
     <div class="rule"></div>
-    <p class="lede">The thirty-seventh and final part of the Qur’an (Surahs 78 to 114) with the full Arabic text, an English translation, the key themes of each surah, and a lesson to carry away.</p>
+    <p class="lede" id="jaLede">The thirtieth and final part of the Qur'an (Surahs 78 to 114) with full vocalized Arabic, official QuranEnc translations with complete footnotes in four languages, authentic tafsirs, key themes, and lessons.</p>
+
+    <div class="qe-toolbar" role="region" aria-label="Language and tafsir controls">
+      <div class="qe-lang-pills" role="group" aria-label="Select translation language">
+        <button type="button" class="qe-lang-btn active" data-lang="en" aria-pressed="true">English</button>
+        <button type="button" class="qe-lang-btn" data-lang="bn" aria-pressed="false">বাংলা</button>
+        <button type="button" class="qe-lang-btn" data-lang="ur" aria-pressed="false">اردو</button>
+        <button type="button" class="qe-lang-btn" data-lang="hi" aria-pressed="false">हिन्दी</button>
+      </div>
+      <button type="button" class="qe-tafsir-all-btn" id="qeToggleAllTafsirBtn" hidden>Expand All Tafsir</button>
+    </div>
+
+    <div class="qe-attribution-banner" id="qeAttributionBanner" aria-live="polite">
+      <p class="qe-banner-status">Loading official QuranEnc text...</p>
+    </div>
+
     <div class="lib-search-bar">
       <div class="lib-search-input-wrap">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-        <input id="searchInput" type="search" placeholder="Search a surah, theme or verse…" autocomplete="off">
+        <input id="searchInput" type="search" placeholder="Search a surah, verse, footnote, or theme..." autocomplete="off">
       </div>
       <div class="result-count" id="resultCount"></div>
     </div><div class="notes">
 <h2>How to use this collection</h2>
-<p><em>Juz ʾAmma</em> is the thirtieth part of the Qur’an, running from Surah an-Naba (78) to Surah an-Nas (114). It contains the surahs most of us learn first, and return to for a lifetime.</p>
-<p>Each entry gives the full Arabic text, a translation (Sahih International), the key themes of the surah, and one lesson to carry away. The themes are study aids, not a substitute for tafsir; read them alongside a trusted commentary and, where you can, a teacher.</p>
+<p><em>Juz 'Amma</em> is the thirtieth part of the Qur'an, running from Surah an-Naba (78) to Surah an-Nas (114). It contains the surahs most of us learn first, and return to for a lifetime.</p>
+<p>Switch between English, Bangla, Urdu, and Hindi above to read official QuranEnc translations shown verbatim with their complete footnotes, alongside authentic tafsirs (Al-Mukhtasar in Bangla and Hindi, Tafsir As-Saadi in Urdu, and the IslamHouse.com commentary reference in English). Only the active language bundle is loaded so mobile browsing stays fast.</p>
 <p>Recite the Arabic aloud slowly. The short surahs reward repetition: the same words open differently at different seasons of life.</p>
 </div>
   </header>
@@ -606,5 +621,6 @@
   </button>
 
   <script src="shared-shell.js"></script>
+  <script src="juz-amma.js"></script>
 </body>
 </html>
