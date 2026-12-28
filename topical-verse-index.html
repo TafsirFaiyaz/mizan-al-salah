@@ -12,28 +12,43 @@
   <link rel="stylesheet" href="styles.css" />
   <link rel="stylesheet" href="library.css" />
 </head>
-<body>
+<body data-qe-page="topical">
   <div class="geo-pattern" aria-hidden="true"></div>
   <div id="sharedHeaderMount"></div>
 
   <main class="lib-wrap">
 
   <header class="lib-hero">
-    <div class="kicker">Five Themes · Fifty Verses</div>
-    <h1>A Topical Verse Index</h1>
+    <div class="kicker" id="qeKicker">Five Themes · Fifty Verses</div>
+    <h1 id="qeTitle">A Topical Verse Index</h1>
     <div class="arabic-title" lang="ar" dir="rtl">مَوَاضِيعُ الْقُرْآنِ</div>
     <div class="rule"></div>
-    <p class="lede">Fifty verses on patience, gratitude, provision, mercy and forgiveness, with Arabic, transliteration, translation, and a reflection for each.</p>
+    <p class="lede" id="qeLede">Fifty verses on patience, gratitude, provision, mercy, and forgiveness with full Arabic, transliteration, official 4-language QuranEnc translations and footnotes, authentic tafsirs, and reflections.</p>
+
+    <div class="qe-toolbar" role="region" aria-label="Language and tafsir controls">
+      <div class="qe-lang-pills" role="group" aria-label="Select translation language">
+        <button type="button" class="qe-lang-btn active" data-lang="en" aria-pressed="true">English</button>
+        <button type="button" class="qe-lang-btn" data-lang="bn" aria-pressed="false">বাংলা</button>
+        <button type="button" class="qe-lang-btn" data-lang="ur" aria-pressed="false">اردو</button>
+        <button type="button" class="qe-lang-btn" data-lang="hi" aria-pressed="false">हिन्दी</button>
+      </div>
+      <button type="button" class="qe-tafsir-all-btn" id="qeToggleAllTafsirBtn" hidden>Expand All Tafsir</button>
+    </div>
+
+    <div class="qe-attribution-banner" id="qeAttributionBanner" aria-live="polite">
+      <p class="qe-banner-status">Loading official QuranEnc text...</p>
+    </div>
+
     <div class="lib-search-bar">
       <div class="lib-search-input-wrap">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-        <input id="searchInput" type="search" placeholder="Search a theme, verse or word…" autocomplete="off">
+        <input id="searchInput" type="search" placeholder="Search a theme, verse, footnote, or tafsir..." autocomplete="off">
       </div>
       <div class="result-count" id="resultCount"></div>
     </div><div class="notes">
 <h2>How to use this collection</h2>
 <p>This is a working index, not a complete concordance: fifty verses gathered under five themes (patience, gratitude, provision, mercy and forgiveness) chosen for how often they are needed and how directly they speak.</p>
-<p>Each entry gives the Arabic, a transliteration, a translation (Sahih International), and a short reflection. Some verses are quoted in full and are long; read them in their surah when you can, because context changes what a verse is doing.</p>
+<p>Switch between English, Bangla, Urdu, and Hindi above to read official QuranEnc translations verbatim with complete footnotes alongside authentic tafsirs (Al-Mukhtasar in Bangla and Hindi, and Tafsir As-Saadi in Urdu). Read each verse within its surah context whenever you can.</p>
 <p>Use it the way you would use an index: find the theme you are living through, read slowly, and take one verse into the day with you.</p>
 </div>
   </header>
@@ -732,5 +747,6 @@
   </button>
 
   <script src="shared-shell.js"></script>
+  <script src="quran-verses.js"></script>
 </body>
 </html>

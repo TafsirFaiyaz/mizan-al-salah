@@ -17,6 +17,7 @@
       readTafsir: "Read Tafsir",
       hideTafsir: "Hide Tafsir",
       footnotesTitle: "Footnotes (verbatim from published edition)",
+      ayahLabel: "Ayah",
       tafsirFootnotesTitle: "Tafsir Footnotes",
       loadingMsg: "Loading official QuranEnc text...",
       loadErrorMsg: "Could not load the selected language bundle. Please refresh the page.",
@@ -44,6 +45,7 @@
       readTafsir: "তাফসির পড়ুন",
       hideTafsir: "তাফসির লুকান",
       footnotesTitle: "পাদটীকা (মূল প্রকাশিত পাঠ অনুযায়ী সম্পূর্ণ)",
+      ayahLabel: "আয়াত",
       tafsirFootnotesTitle: "তাফসিরের পাদটীকা",
       loadingMsg: "QuranEnc-এর প্রামাণ্য বাংলা অনুবাদ ও তাফসির লোড হচ্ছে...",
       loadErrorMsg: "ভাষার ফাইল লোড করা যায়নি। অনুগ্রহ করে পৃষ্ঠাটি রিলোড করুন।",
@@ -71,6 +73,7 @@
       readTafsir: "تفسیر پڑھیں",
       hideTafsir: "تفسیر بند کریں",
       footnotesTitle: "حواشی (شائع شدہ متن کے مطابق مکمل)",
+      ayahLabel: "آیت",
       tafsirFootnotesTitle: "تفسیر کے حواشی",
       loadingMsg: "QuranEnc کا مستند اردو ترجمہ اور تفسیر لوڈ ہو رہی ہے...",
       loadErrorMsg: "زبان کی فائل لوڈ نہیں ہو سکی۔ براہِ کرم صفحہ ریفریش کریں۔",
@@ -98,6 +101,7 @@
       readTafsir: "तफ़सीर पढ़ें",
       hideTafsir: "तफ़सीर छुपाएँ",
       footnotesTitle: "फ़ुटनोट (मूल प्रकाशित पाठ के अनुसार संपूर्ण)",
+      ayahLabel: "आयत",
       tafsirFootnotesTitle: "तफ़सीर के फ़ुटनोट",
       loadingMsg: "QuranEnc का प्रामाणिक हिंदी अनुवाद और तफ़सीर लोड हो रहा है...",
       loadErrorMsg: "भाषा फ़ाइल लोड नहीं हो सकी। कृपया पृष्ठ को रीफ़्रेश करें।",
@@ -310,7 +314,7 @@
             <ol class="qe-fn-list">
               ${footnotes
                 .map(
-                  (r) => `<li><span class="qe-fn-vnum">${r.a}.</span> <span class="qe-fn-txt">${formatVerbatimHTML(r.f)}</span></li>`
+                  (r) => `<li><span class="qe-fn-vnum">${escapeHTML(copy.ayahLabel)} ${r.a}:</span> <span class="qe-fn-txt">${formatVerbatimHTML(r.f)}</span></li>`
                 )
                 .join("")}
             </ol>
@@ -338,9 +342,12 @@
         } else {
           const tafRows = rows.filter((r) => r.taf && r.taf.trim());
           bodyHTML = tafRows
-            .map(
-              (r) => `<div class="qe-tafsir-ayah"><span class="tn">${r.a}</span>${formatVerbatimHTML(r.taf)}</div>`
-            )
+            .map((r) => {
+              const trimmed = r.taf.trim();
+              const hasLeadingNum = /^[\d\u09E6-\u09EF\u0966-\u096F\u0660-\u0669]+[\.\)]\s/.test(trimmed);
+              const prefix = hasLeadingNum ? "" : `<span class="tn">${r.a}</span>`;
+              return `<div class="qe-tafsir-ayah">${prefix}${formatVerbatimHTML(r.taf)}</div>`;
+            })
             .join("");
 
           const tafFns = rows.filter((r) => r.taff && r.taff.trim());

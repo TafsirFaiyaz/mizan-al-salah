@@ -12,29 +12,44 @@
   <link rel="stylesheet" href="styles.css" />
   <link rel="stylesheet" href="library.css" />
 </head>
-<body>
+<body data-qe-page="parables">
   <div class="geo-pattern" aria-hidden="true"></div>
   <div id="sharedHeaderMount"></div>
 
   <main class="lib-wrap">
 
   <header class="lib-hero">
-    <div class="kicker">Amthal: Images of Truth</div>
-    <h1>The Parables of the Qur’an</h1>
+    <div class="kicker" id="qeKicker">Amthal: Images of Truth</div>
+    <h1 id="qeTitle">The Parables of the Qur'an</h1>
     <div class="arabic-title" lang="ar" dir="rtl">أَمْثَالُ الْقُرْآنِ</div>
     <div class="rule"></div>
-    <p class="lede">The tree and the mirage, the spider’s web and the storm at night, the Qur’an’s parables, with their verses and the lessons they press into the heart.</p>
+    <p class="lede" id="qeLede">Twenty-three Qur'anic parables with full Arabic, transliteration, official 4-language QuranEnc translations and footnotes, authentic tafsirs, imagery notes, and lessons.</p>
+
+    <div class="qe-toolbar" role="region" aria-label="Language and tafsir controls">
+      <div class="qe-lang-pills" role="group" aria-label="Select translation language">
+        <button type="button" class="qe-lang-btn active" data-lang="en" aria-pressed="true">English</button>
+        <button type="button" class="qe-lang-btn" data-lang="bn" aria-pressed="false">বাংলা</button>
+        <button type="button" class="qe-lang-btn" data-lang="ur" aria-pressed="false">اردو</button>
+        <button type="button" class="qe-lang-btn" data-lang="hi" aria-pressed="false">हिन्दी</button>
+      </div>
+      <button type="button" class="qe-tafsir-all-btn" id="qeToggleAllTafsirBtn" hidden>Expand All Tafsir</button>
+    </div>
+
+    <div class="qe-attribution-banner" id="qeAttributionBanner" aria-live="polite">
+      <p class="qe-banner-status">Loading official QuranEnc text...</p>
+    </div>
+
     <div class="lib-search-bar">
       <div class="lib-search-input-wrap">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-        <input id="searchInput" type="search" placeholder="Search a parable, image or lesson…" autocomplete="off">
+        <input id="searchInput" type="search" placeholder="Search a parable, verse, footnote, or lesson..." autocomplete="off">
       </div>
       <div class="result-count" id="resultCount"></div>
     </div><div class="notes">
 <h2>How to use this collection</h2>
-<p>The Qur’an calls its parables <em>amthal</em> (images that put a truth where the eye can see it). “And these examples We present to the people, but none will understand them except those of knowledge” (29:43).</p>
-<p>Each entry gives the verse in Arabic, a transliteration, a translation, the image itself, and the lesson it presses into the heart. Some parables run across several verses; the commentary describes the full scene while the verse gives the central line.</p>
-<p>Read an image slowly and ask where you are standing in it. The parables are not illustrations of other people’s lives.</p>
+<p>The Qur'an calls its parables <em>amthal</em> (images that put a truth where the eye can see it). “And these examples We present to the people, but none will understand them except those of knowledge” (29:43).</p>
+<p>Switch between English, Bangla, Urdu, and Hindi above to read official QuranEnc translations verbatim with complete footnotes alongside authentic tafsirs (Al-Mukhtasar in Bangla and Hindi, and Tafsir As-Saadi in Urdu), followed by the parable imagery and lesson.</p>
+<p>Read an image slowly and ask where you are standing in it. The parables are not illustrations of other people's lives.</p>
 </div>
   </header>
 
@@ -433,5 +448,6 @@
   </button>
 
   <script src="shared-shell.js"></script>
+  <script src="quran-verses.js"></script>
 </body>
 </html>

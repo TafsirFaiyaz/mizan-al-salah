@@ -962,11 +962,21 @@ article.name .reflection {
   color: #b42318;
 }
 
-.translation[dir="rtl"] {
+.translation[dir="rtl"],
+.meaning.qe-verbatim-meaning[dir="rtl"] {
   font-family: "Noto Naskh Arabic", "Amiri", serif;
+  font-style: normal;
   font-size: 1.08rem;
   line-height: 2.05;
   text-align: right;
+}
+
+.meaning.qe-verbatim-meaning[lang="bn"],
+.meaning.qe-verbatim-meaning[lang="hi"] {
+  font-family: inherit;
+  font-style: normal;
+  font-size: 1.02rem;
+  line-height: 1.78;
 }
 
 .qe-dynamic-box {

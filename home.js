@@ -265,7 +265,7 @@
           ur: "پاکیزہ درخت، سراب، گہرے سمندر کی تاریکیاں اور مکڑی کا گھر: 23 قرآنی امثال۔",
           hi: "अच्छा वृक्ष, मृगतृष्णा, गहरे सागर का अंधकार और मकड़ी का घर: 23 क़ुरआनी मिसालें।"
         },
-        count: "23 Parables · 6 Themes",
+        count: "23 Parables · 4 Languages + Tafsir",
         ctaHref: "quranic-parables.html",
         pills: [
           { label: "Good Tree", href: "quranic-parables.html#good-word" },
@@ -284,7 +284,7 @@
           ur: "صبر، شکر، رزق، رحمت اور مغفرت: پانچ موضوعات پر 50 منتخب آیات اور تدبر۔",
           hi: "सब्र, शुक्र, रिज़्क़, रहमत और मग़फ़िरत: पाँच विषयों पर 50 चुनिंदा आयतें और चिंतन।"
         },
-        count: "50 Verses · 5 Themes",
+        count: "50 Verses · 4 Languages + Tafsir",
         ctaHref: "topical-verse-index.html",
         pills: [
           { label: "Patience", href: "topical-verse-index.html#patience" },
