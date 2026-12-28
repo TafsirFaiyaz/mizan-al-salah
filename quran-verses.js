@@ -2,7 +2,7 @@
   "use strict";
 
   const STORAGE_LANG = "mizan_salah_lang";
-  const SUPPORTED_LANGS = ["en", "bn", "ur", "hi"];
+  const SUPPORTED_LANGS = ["en", "ar", "bn", "ur", "hi", "id", "tr", "fr", "es", "ru", "fa", "de", "ms", "sw"];
   window.QURAN_VERSES_LANG = window.QURAN_VERSES_LANG || {};
 
   const PAGE_COPY = {

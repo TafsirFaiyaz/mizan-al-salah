@@ -2597,3 +2597,27 @@ body.names-quiz-mode article.name.revealed .reflection {
     grid-template-columns: 1fr;
   }
 }
+
+
+/* Inline 14-Language Selector inside Collection Toolbars */
+.qe-lang-select {
+  appearance: auto;
+  border: 1px solid var(--border);
+  background: var(--bg-soft);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 0.36rem 0.65rem;
+  border-radius: 999px;
+  cursor: pointer;
+  margin-inline-start: 0.2rem;
+  transition: border-color 0.16s ease, color 0.16s ease;
+}
+
+.qe-lang-select:hover,
+.qe-lang-select:focus {
+  outline: none;
+  border-color: var(--emerald);
+  color: var(--emerald);
+}

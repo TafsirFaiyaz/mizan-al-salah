@@ -6,7 +6,8 @@
   const STORAGE_LANG = "mizan_salah_lang";
   const STORAGE_SCOPE = "mizan_nawawi_scope";
   const STORAGE_ACTIVE = "mizan_nawawi_active";
-  const SUPPORTED = ["en", "bn", "ur", "hi"];
+  const SUPPORTED = ["en", "ar", "bn", "ur", "hi", "id", "tr", "fr", "es", "ru", "fa", "de", "ms", "sw"];
+  const RTL_LANGS = new Set(["ar", "ur", "fa"]);
   window.NAWAWI_LANG = window.NAWAWI_LANG || {};
   const pendingLoads = {};
 
@@ -191,8 +192,13 @@
     return pendingLoads[lang];
   }
 
+  function getCopy(lang) {
+    const base = COPY[lang] || COPY.en;
+    return RTL_LANGS.has(lang) ? { ...base, dir: "rtl" } : base;
+  }
+
   function updateChrome(lang, bundle) {
-    const c = COPY[lang] || COPY.en;
+    const c = getCopy(lang);
     const set = (id, val) => {
       const el = document.getElementById(id);
       if (el) el.textContent = val;
@@ -243,7 +249,7 @@
   }
 
   function renderList(lang, bundle) {
-    const c = COPY[lang] || COPY.en;
+    const c = getCopy(lang);
     const listEl = document.getElementById("nwList");
     const navBar = document.getElementById("nwSingleNavBar");
     const picker = document.getElementById("nwPicker");

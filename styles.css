@@ -144,7 +144,9 @@ html[lang="bn"] .metric-num {
   font-family: "Noto Sans Bengali", Georgia, serif;
 }
 
-html[lang="ur"] body {
+html[lang="ur"] body,
+html[lang="ar"] body,
+html[lang="fa"] body {
   font-family: "Noto Naskh Arabic", "Amiri", "Segoe UI", sans-serif;
   line-height: 1.9;
 }
@@ -158,7 +160,27 @@ html[lang="ur"] .wakt-tab-name,
 html[lang="ur"] .extra-item-title,
 html[lang="ur"] .unit-count,
 html[lang="ur"] .summary-value,
-html[lang="ur"] .metric-num {
+html[lang="ur"] .metric-num,
+html[lang="ar"] h1,
+html[lang="ar"] h2,
+html[lang="ar"] h3,
+html[lang="ar"] h4,
+html[lang="ar"] .brand-title,
+html[lang="ar"] .wakt-tab-name,
+html[lang="ar"] .extra-item-title,
+html[lang="ar"] .unit-count,
+html[lang="ar"] .summary-value,
+html[lang="ar"] .metric-num,
+html[lang="fa"] h1,
+html[lang="fa"] h2,
+html[lang="fa"] h3,
+html[lang="fa"] h4,
+html[lang="fa"] .brand-title,
+html[lang="fa"] .wakt-tab-name,
+html[lang="fa"] .extra-item-title,
+html[lang="fa"] .unit-count,
+html[lang="fa"] .summary-value,
+html[lang="fa"] .metric-num {
   font-family: "Noto Naskh Arabic", "Amiri", serif;
 }
 

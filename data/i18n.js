@@ -1,9 +1,19 @@
 window.SALAH_I18N = {
   languages: [
     { code: "en", label: "English", native: "English", dir: "ltr" },
+    { code: "ar", label: "Arabic", native: "العربية", dir: "rtl" },
     { code: "bn", label: "Bangla", native: "বাংলা", dir: "ltr" },
     { code: "ur", label: "Urdu", native: "اردو", dir: "rtl" },
-    { code: "hi", label: "Hindi", native: "हिन्दी", dir: "ltr" }
+    { code: "hi", label: "Hindi", native: "हिन्दी", dir: "ltr" },
+    { code: "id", label: "Indonesian", native: "Bahasa Indonesia", dir: "ltr" },
+    { code: "tr", label: "Turkish", native: "Türkçe", dir: "ltr" },
+    { code: "fr", label: "French", native: "Français", dir: "ltr" },
+    { code: "es", label: "Spanish", native: "Español", dir: "ltr" },
+    { code: "ru", label: "Russian", native: "Русский", dir: "ltr" },
+    { code: "fa", label: "Persian", native: "فارسی", dir: "rtl" },
+    { code: "de", label: "German", native: "Deutsch", dir: "ltr" },
+    { code: "ms", label: "Malay", native: "Bahasa Melayu", dir: "ltr" },
+    { code: "sw", label: "Swahili", native: "Kiswahili", dir: "ltr" }
   ],
 
   // Maps all 61 hadith card IDs to 46 canonical hadith keys

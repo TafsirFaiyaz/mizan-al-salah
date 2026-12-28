@@ -103,7 +103,8 @@
     typeFilter: "all"
   };
 
-  if (!I18N.ui[state.lang]) state.lang = "en";
+  const isValidSalahLang = (code) => I18N.languages.some((l) => l.code === code);
+  if (!isValidSalahLang(state.lang)) state.lang = "en";
 
   // Flatten all hadiths for search, bookmarks, and counts
   const ALL_HADITHS = [];
@@ -177,7 +178,8 @@
   function getLocalizedUnit(unit) {
     const lp = getLocalePack();
     const ov = lp && lp.units && lp.units[unit.id];
-    const kindLabel = (I18N.ui[state.lang].kindLabels && I18N.ui[state.lang].kindLabels[unit.kind]) || unit.kindLabel;
+    const uiPack = I18N.ui[state.lang] || I18N.ui.en;
+    const kindLabel = (uiPack.kindLabels && uiPack.kindLabels[unit.kind]) || unit.kindLabel;
     return ov ? { ...unit, ...ov, kindLabel } : { ...unit, kindLabel };
   }
 
@@ -279,7 +281,7 @@
 
   // Language & Theme Application
   function applyLanguage(langCode) {
-    if (!I18N.ui[langCode]) langCode = "en";
+    if (!I18N.languages.some((l) => l.code === langCode)) langCode = "en";
     state.lang = langCode;
     saveJSON(STORAGE_KEYS.lang, langCode);
 
@@ -303,7 +305,7 @@
     // Render immediately, then refresh once lazy-loaded locale + HadeethEnc bundles arrive
     rerenderActiveViews();
     const loads = [];
-    if (langCode !== "en" && !getLocalePack()) {
+    if (["bn", "ur", "hi"].includes(langCode) && !getLocalePack()) {
       loads.push(loadSalahLocaleBundle(langCode).catch(() => null));
     }
     if (!window.HADEETHENC_LANG[langCode]) {

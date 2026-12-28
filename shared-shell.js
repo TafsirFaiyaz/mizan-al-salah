@@ -8,6 +8,24 @@
     lastRead: "mizan_last_read"
   };
 
+  const ALL_LANGS = [
+    { code: "en", label: "English", dir: "ltr" },
+    { code: "ar", label: "العربية", dir: "rtl" },
+    { code: "bn", label: "বাংলা", dir: "ltr" },
+    { code: "ur", label: "اردو", dir: "rtl" },
+    { code: "hi", label: "हिन्दी", dir: "ltr" },
+    { code: "id", label: "Bahasa Indonesia", dir: "ltr" },
+    { code: "tr", label: "Türkçe", dir: "ltr" },
+    { code: "fr", label: "Français", dir: "ltr" },
+    { code: "es", label: "Español", dir: "ltr" },
+    { code: "ru", label: "Русский", dir: "ltr" },
+    { code: "fa", label: "فارسی", dir: "rtl" },
+    { code: "de", label: "Deutsch", dir: "ltr" },
+    { code: "ms", label: "Bahasa Melayu", dir: "ltr" },
+    { code: "sw", label: "Kiswahili", dir: "ltr" }
+  ];
+  window.MIZAN_LANGS = ALL_LANGS;
+
   const VALID_THEMES = ["light", "sepia", "dark"];
   const ENGLISH_ONLY_PAGES = new Set([
     "duas-life-milestones.html",
@@ -259,6 +277,246 @@
       footerNote: "मीज़ान-उस-सलाह: प्रामाणिक हदीस, क्लासिकल शरह, जुज़ अम्मा, नबियों की दुआएँ, अल्लाह के 99 नाम और क़ुरआनी संकलन का एकीकृत मंच।"
     }
   };
+
+  // Wave 1 global language UI packs (merged cleanly with English defaults)
+  const WAVE1_PACKS = {
+    ar: {
+      dir: "rtl",
+      brandTitle: "ميزان الصلاة",
+      brandSub: "مكتبة الدراسات الإسلامية",
+      menuLabel: "جميع الأقسام",
+      drawerTitle: "تصفح جميع الأقسام",
+      backHome: "← الرئيسية",
+      browseAll: "جميع الأقسام (10) ▾",
+      readerTitle: "راحة القراءة",
+      themeLabel: "المظهر",
+      themeLight: "فاتح",
+      themeSepia: "دافئ",
+      themeDark: "داكن",
+      arabicSizeLabel: "حجم الخط العربي",
+      textSizeLabel: "حجم النص",
+      juzSectionLabel: "طريقة قراءة جزء عمّ",
+      surahScopeAll: "جميع السور (37)",
+      surahScopeOne: "سورة واحدة",
+      ayahModeFull: "السورة كاملة",
+      ayahModeOne: "آية بآية",
+      aboutLink: "عن الموقع والمصادر",
+      englishOnlyNote: "يتوفر النص العربي والقوائم بالعربية، بينما شرح هذا القسم حالياً بالإنجليزية. تتوفر أقسام جزء عمّ، الأربعون النووية، دعوات الأنبياء، أمثال القرآن، مواضيع القرآن، وشروح الصلاة بالعربية كاملة.",
+      items: { home: "الرئيسية", salah: "الصلاة والحديث", juz: "جزء عمّ", nawawi: "الأربعون النووية", prophetsDuas: "دعوات الأنبياء", lifeDuas: "أدعية الحياة", heart: "رفيق القلب", names: "أسماء الله", prophets: "25 نبياً", parables: "أمثال القرآن", topics: "مواضيع القرآن" },
+      footerNavHeading: "الأقسام",
+      footerRefHeading: "المراجع والمصادر الموثوقة"
+    },
+    id: {
+      dir: "ltr",
+      brandSub: "Perpustakaan Studi Islam",
+      menuLabel: "Semua Koleksi",
+      drawerTitle: "Jelajahi Semua Koleksi",
+      backHome: "← Beranda",
+      browseAll: "Semua 10 Koleksi ▾",
+      readerTitle: "Kenyamanan Membaca",
+      themeLabel: "Tema",
+      arabicSizeLabel: "Ukuran Arab",
+      textSizeLabel: "Ukuran Teks",
+      juzSectionLabel: "Mode Baca Juz 'Amma",
+      surahScopeAll: "Semua 37 Surah",
+      surahScopeOne: "Satu Surah",
+      ayahModeFull: "Surah Penuh",
+      ayahModeOne: "Satu Ayat",
+      aboutLink: "Tentang & Sumber",
+      englishOnlyNote: "Deskripsi bagian ini saat ini dalam bahasa Inggris (teks Arab & navigasi dalam Bahasa Indonesia). Juz 'Amma, Hadis Arba'in, Doa Para Nabi, Perumpamaan, Ayat Tematik, dan Syarah Salat tersedia penuh dalam Bahasa Indonesia.",
+      items: { home: "Beranda", salah: "Salat & Hadis", juz: "Juz 'Amma", nawawi: "40 Hadis", prophetsDuas: "Doa Para Nabi", lifeDuas: "Doa Kehidupan", heart: "Teman Hati", names: "99 Asmaul Husna", prophets: "25 Nabi", parables: "Perumpamaan", topics: "Ayat Tematik" },
+      footerNavHeading: "Jelajahi",
+      footerRefHeading: "Referensi & Sumber Terpercaya"
+    },
+    tr: {
+      dir: "ltr",
+      brandSub: "İslami İlimler Kütüphanesi",
+      menuLabel: "Tüm Bölümler",
+      drawerTitle: "Tüm Bölümlere Göz At",
+      backHome: "← Ana Sayfa",
+      browseAll: "Tüm 10 Bölüm ▾",
+      readerTitle: "Okuma Konforu",
+      themeLabel: "Tema",
+      arabicSizeLabel: "Arapça Boyutu",
+      textSizeLabel: "Metin Boyutu",
+      juzSectionLabel: "Amme Cüzü Okuma Modu",
+      surahScopeAll: "Tüm 37 Sure",
+      surahScopeOne: "Tek Sure",
+      ayahModeFull: "Tam Sure",
+      ayahModeOne: "Tek Ayet",
+      aboutLink: "Hakkında & Kaynaklar",
+      englishOnlyNote: "Bu bölümün açıklamaları şu an İngilizcedir (Arapça metin ve menüler Türkçedir). Amme Cüzü, Kırk Hadis, Peygamber Duaları, Meseller, Konulu Ayetler ve Namaz Şerhleri tam Türkçe olarak mevcuttur.",
+      items: { home: "Ana Sayfa", salah: "Namaz & Hadis", juz: "Amme Cüzü", nawawi: "40 Hadis", prophetsDuas: "Peygamber Duaları", lifeDuas: "Hayat Duaları", heart: "Kalp Rehberi", names: "99 Esma", prophets: "25 Peygamber", parables: "Meseller", topics: "Konulu Ayetler" },
+      footerNavHeading: "Keşfet",
+      footerRefHeading: "Kaynaklar ve Güvenilir Merciler"
+    },
+    fr: {
+      dir: "ltr",
+      brandSub: "Bibliothèque d'Études Islamiques",
+      menuLabel: "Toutes les Collections",
+      drawerTitle: "Parcourir les Collections",
+      backHome: "← Accueil",
+      browseAll: "Les 10 Collections ▾",
+      readerTitle: "Confort de Lecture",
+      themeLabel: "Thème",
+      arabicSizeLabel: "Taille Arabe",
+      textSizeLabel: "Taille du Texte",
+      juzSectionLabel: "Lecture du Juz 'Amma",
+      surahScopeAll: "37 Sourates",
+      surahScopeOne: "Une Sourate",
+      ayahModeFull: "Sourate Complète",
+      ayahModeOne: "Un Verset",
+      aboutLink: "À propos & Sources",
+      englishOnlyNote: "Cette section est actuellement en anglais (texte arabe et menus en français). Juz 'Amma, Les 40 Hadiths, Invocations des Prophètes, Paraboles, Versets Thématiques et Hadiths de la Prière sont disponibles en français.",
+      items: { home: "Accueil", salah: "Prière & Hadiths", juz: "Juz 'Amma", nawawi: "40 Hadiths", prophetsDuas: "Duas des Prophètes", lifeDuas: "Duas de la Vie", heart: "Compagnon du Cœur", names: "99 Noms", prophets: "25 Prophètes", parables: "Paraboles", topics: "Versets par Thème" },
+      footerNavHeading: "Explorer",
+      footerRefHeading: "Références et Sources Fiables"
+    },
+    es: {
+      dir: "ltr",
+      brandSub: "Biblioteca de Estudios Islámicos",
+      menuLabel: "Todas las Colecciones",
+      drawerTitle: "Explorar Colecciones",
+      backHome: "← Inicio",
+      browseAll: "Las 10 Colecciones ▾",
+      readerTitle: "Comodidad de Lectura",
+      themeLabel: "Tema",
+      arabicSizeLabel: "Tamaño Árabe",
+      textSizeLabel: "Tamaño del Texto",
+      juzSectionLabel: "Modo de Lectura Juz 'Amma",
+      surahScopeAll: "37 Suras",
+      surahScopeOne: "Una Sura",
+      ayahModeFull: "Sura Completa",
+      ayahModeOne: "Una Aleya",
+      aboutLink: "Acerca de & Fuentes",
+      englishOnlyNote: "Esta sección está actualmente en inglés (texto árabe y navegación en español). Juz 'Amma, Los 40 Hadices, Súplicas de los Profetas, Parábolas, Versículos Temáticos y Hadices del Salah están disponibles en español.",
+      items: { home: "Inicio", salah: "Salah y Hadices", juz: "Juz 'Amma", nawawi: "40 Hadices", prophetsDuas: "Súplicas Proféticas", lifeDuas: "Súplicas Diarias", heart: "Guía del Corazón", names: "99 Nombres", prophets: "25 Profetas", parables: "Parábolas", topics: "Versículos" },
+      footerNavHeading: "Explorar",
+      footerRefHeading: "Referencias y Fuentes Confiables"
+    },
+    ru: {
+      dir: "ltr",
+      brandSub: "Исламская учебная библиотека",
+      menuLabel: "Все разделы",
+      drawerTitle: "Все разделы библиотеки",
+      backHome: "← Главная",
+      browseAll: "Все 10 разделов ▾",
+      readerTitle: "Удобство чтения",
+      themeLabel: "Тема",
+      arabicSizeLabel: "Арабский шрифт",
+      textSizeLabel: "Размер текста",
+      juzSectionLabel: "Режим чтения Джуз Амма",
+      surahScopeAll: "Все 37 сур",
+      surahScopeOne: "Одна сура",
+      ayahModeFull: "Вся сура",
+      ayahModeOne: "Один аят",
+      aboutLink: "О проекте и источники",
+      englishOnlyNote: "Этот раздел пока представлен на английском языке (арабский текст и меню на русском). Джуз Амма, 40 хадисов ан-Навави, Дуа пророков, Притчи, Тематические аяты и хадисы о намазе доступны на русском языке.",
+      items: { home: "Главная", salah: "Намаз и хадисы", juz: "Джуз Амма", nawawi: "40 хадисов", prophetsDuas: "Дуа пророков", lifeDuas: "Дуа в жизни", heart: "Спутник сердца", names: "99 имён", prophets: "25 пророков", parables: "Притчи", topics: "Аяты по темам" },
+      footerNavHeading: "Разделы",
+      footerRefHeading: "Источники и справочники"
+    },
+    fa: {
+      dir: "rtl",
+      brandTitle: "میزان الصلاة",
+      brandSub: "کتابخانه مطالعات اسلامی",
+      menuLabel: "همه بخش‌ها",
+      drawerTitle: "مشاهده همه بخش‌ها",
+      backHome: "← صفحه اصلی",
+      browseAll: "همه ۱۰ بخش ▾",
+      readerTitle: "راحتی مطالعه",
+      themeLabel: "پوسته",
+      themeLight: "روشن",
+      themeSepia: "گرم",
+      themeDark: "تاریک",
+      arabicSizeLabel: "اندازه خط عربی",
+      textSizeLabel: "اندازه متن",
+      juzSectionLabel: "حالت مطالعه جزء عمّ",
+      surahScopeAll: "همه ۳۷ سوره",
+      surahScopeOne: "یک سوره",
+      ayahModeFull: "سوره کامل",
+      ayahModeOne: "یک آیه",
+      aboutLink: "درباره ما و منابع",
+      englishOnlyNote: "توضیحات این بخش فعلاً به انگلیسی است (متن عربی و منوها فارسی هستند). جزء عمّ، چهل حدیث نووی، دعاهای پیامبران، امثال قرآن، آیات موضوعی و احادیث نماز به فارسی در دسترس هستند.",
+      items: { home: "صفحه اصلی", salah: "نماز و حدیث", juz: "جزء عمّ", nawawi: "۴۰ حدیث نووی", prophetsDuas: "دعاهای پیامبران", lifeDuas: "دعاهای زندگی", heart: "همدم دل", names: "۹۹ نام الله", prophets: "۲۵ پیامبر", parables: "امثال قرآن", topics: "آیات موضوعی" },
+      footerNavHeading: "بخش‌ها",
+      footerRefHeading: "منابع و مراجع معتبر"
+    },
+    de: {
+      dir: "ltr",
+      brandSub: "Islamische Studienbibliothek",
+      menuLabel: "Alle Sammlungen",
+      drawerTitle: "Alle Sammlungen ansehen",
+      backHome: "← Startseite",
+      browseAll: "Alle 10 Bereiche ▾",
+      readerTitle: "Lesekomfort",
+      themeLabel: "Design",
+      arabicSizeLabel: "Arabische Größe",
+      textSizeLabel: "Textgröße",
+      juzSectionLabel: "Juz 'Amma Lesemodus",
+      surahScopeAll: "Alle 37 Suren",
+      surahScopeOne: "Eine Sure",
+      ayahModeFull: "Ganze Sure",
+      ayahModeOne: "Ein Vers",
+      aboutLink: "Über & Quellen",
+      englishOnlyNote: "Dieser Bereich ist derzeit auf Englisch (arabischer Text und Menü auf Deutsch). Juz 'Amma, 40 Hadithe, Bittgebete der Propheten, Gleichnisse, Themenverse und Gebets-Hadithe sind auf Deutsch verfügbar.",
+      items: { home: "Startseite", salah: "Gebet & Hadith", juz: "Juz 'Amma", nawawi: "40 Hadithe", prophetsDuas: "Propheten-Duas", lifeDuas: "Lebens-Duas", heart: "Herzensbegleiter", names: "99 Namen", prophets: "25 Propheten", parables: "Gleichnisse", topics: "Themenverse" },
+      footerNavHeading: "Entdecken",
+      footerRefHeading: "Quellen & Referenzen"
+    },
+    ms: {
+      dir: "ltr",
+      brandSub: "Perpustakaan Pengajian Islam",
+      menuLabel: "Semua Koleksi",
+      drawerTitle: "Terokai Semua Koleksi",
+      backHome: "← Utama",
+      browseAll: "Semua 10 Koleksi ▾",
+      readerTitle: "Keselesaan Membaca",
+      themeLabel: "Tema",
+      arabicSizeLabel: "Saiz Arab",
+      textSizeLabel: "Saiz Teks",
+      juzSectionLabel: "Mod Bacaan Juz 'Amma",
+      surahScopeAll: "Semua 37 Surah",
+      surahScopeOne: "Satu Surah",
+      ayahModeFull: "Surah Penuh",
+      ayahModeOne: "Satu Ayat",
+      aboutLink: "Mengenai & Sumber",
+      englishOnlyNote: "Huraian bahagian ini kini dalam bahasa Inggeris (teks Arab & menu dalam Bahasa Melayu). Juz 'Amma, Hadis 40, Doa Para Nabi, Perumpamaan, dan Ayat Bertema tersedia dalam Bahasa Melayu.",
+      items: { home: "Utama", salah: "Solat & Hadis", juz: "Juz 'Amma", nawawi: "Hadis 40", prophetsDuas: "Doa Para Nabi", lifeDuas: "Doa Kehidupan", heart: "Teman Hati", names: "99 Nama Allah", prophets: "25 Nabi", parables: "Perumpamaan", topics: "Ayat Bertema" },
+      footerNavHeading: "Terokai",
+      footerRefHeading: "Rujukan & Sumber Dipercayai"
+    },
+    sw: {
+      dir: "ltr",
+      brandSub: "Maktaba ya Masomo ya Kiislamu",
+      menuLabel: "Mikusanyiko Yote",
+      drawerTitle: "Vinjari Mikusanyiko Yote",
+      backHome: "← Nyumbani",
+      browseAll: "Mikusanyiko 10 ▾",
+      readerTitle: "Starehe ya Kusoma",
+      themeLabel: "Mandhari",
+      arabicSizeLabel: "Ukubwa wa Kiarabu",
+      textSizeLabel: "Ukubwa wa Maandishi",
+      juzSectionLabel: "Mtindo wa Juz 'Amma",
+      surahScopeAll: "Sura Zote 37",
+      surahScopeOne: "Sura Moja",
+      ayahModeFull: "Sura Kamili",
+      ayahModeOne: "Aya Moja",
+      aboutLink: "Kuhusu & Vyanzo",
+      englishOnlyNote: "Sehemu hii kwa sasa iko kwa Kiingereza (Kiarabu na menyu ziko kwa Kiswahili). Juz 'Amma, Hadithi 40, Dua za Mitume, Mifano, Aya za Mada, na Hadithi za Swala zinapatikana kwa Kiswahili.",
+      items: { home: "Nyumbani", salah: "Swala & Hadithi", juz: "Juz 'Amma", nawawi: "Hadithi 40", prophetsDuas: "Dua za Mitume", lifeDuas: "Dua za Maisha", heart: "Rafiki wa Moyo", names: "Majina 99", prophets: "Mitume 25", parables: "Mifano", topics: "Aya za Mada" },
+      footerNavHeading: "Gundua",
+      footerRefHeading: "Marejeo na Vyanzo Halisi"
+    }
+  };
+
+  Object.entries(WAVE1_PACKS).forEach(([code, overrides]) => {
+    SHELL_I18N[code] = {
+      ...SHELL_I18N.en,
+      ...overrides,
+      items: { ...SHELL_I18N.en.items, ...(overrides.items || {}) }
+    };
+  });
 
   function loadJSON(key, fallback) {
     try {
@@ -555,10 +813,7 @@
             <div class="header-controls">
               <div class="lang-switcher">
                 <select id="langSelect" aria-label="Language">
-                  <option value="en" ${lang === "en" ? "selected" : ""}>English</option>
-                  <option value="bn" ${lang === "bn" ? "selected" : ""}>বাংলা</option>
-                  <option value="ur" ${lang === "ur" ? "selected" : ""}>اردو</option>
-                  <option value="hi" ${lang === "hi" ? "selected" : ""}>हिन्दी</option>
+                  ${ALL_LANGS.map((l) => `<option value="${l.code}" ${lang === l.code ? "selected" : ""}>${l.label}</option>`).join("")}
                 </select>
               </div>
               ${bookmarksBtnHTML}
@@ -697,6 +952,7 @@
         renderShell();
         applyReaderPrefs(false);
         updateCollapseLabels();
+        syncInlineLangSelects();
         renderEnglishOnlyNotice();
         window.dispatchEvent(new CustomEvent("mizan:langchange", { detail: { lang } }));
       });
@@ -984,7 +1240,33 @@
     }
   }
 
+  function syncInlineLangSelects() {
+    document.querySelectorAll(".qe-lang-select").forEach((sel) => {
+      if (sel.value !== lang) sel.value = lang;
+    });
+  }
+
+  function enhanceInlineLangToolbars() {
+    document.querySelectorAll(".qe-lang-pills").forEach((bar) => {
+      if (bar.querySelector(".qe-lang-select")) return;
+      const sel = document.createElement("select");
+      sel.className = "qe-lang-select";
+      sel.setAttribute("aria-label", "Choose from all 14 languages");
+      sel.innerHTML = ALL_LANGS.map((l) => `<option value="${l.code}" ${lang === l.code ? "selected" : ""}>${l.label}</option>`).join("");
+      sel.addEventListener("change", () => {
+        const next = sel.value;
+        const headerSel = document.getElementById("langSelect");
+        if (headerSel && headerSel.value !== next) {
+          headerSel.value = next;
+          headerSel.dispatchEvent(new Event("change"));
+        }
+      });
+      bar.appendChild(sel);
+    });
+  }
+
   function wirePageFeatures() {
+    enhanceInlineLangToolbars();
     const indexGrid = document.getElementById("indexGrid");
     if (indexGrid && indexGrid.children.length === 0) {
       for (let i = 1; i <= 99; i++) {
