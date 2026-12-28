@@ -366,18 +366,74 @@ section.summary h2 {
   background: var(--border);
 }
 
-/* Generic Cards, Dua Cards, Name Cards */
+/* Generic Cards, Dua Cards, Name Cards (calm airy spacing) */
 article.card,
 article.dua,
 article.name {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
-  padding: 1.35rem 1.5rem;
-  margin: 0.9rem 0;
+  padding: 1.45rem 1.6rem;
+  margin: 1.15rem 0;
   box-shadow: var(--shadow-sm);
   transition: box-shadow 0.18s ease, border-color 0.18s ease;
   scroll-margin-top: 132px;
+}
+
+/* Calm Collapsible Study Notes & 1-99 Jump Index */
+details.calm-collapse {
+  margin: 1.25rem auto 0;
+  max-width: 780px;
+  text-align: start;
+}
+
+details.calm-collapse > summary {
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.46rem 0.95rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.16s ease, color 0.16s ease;
+}
+
+details.calm-collapse > summary::-webkit-details-marker {
+  display: none;
+}
+
+details.calm-collapse > summary::after {
+  content: "▾";
+  color: var(--gold);
+  font-size: 0.78rem;
+  transition: transform 0.18s ease;
+}
+
+details.calm-collapse[open] > summary::after {
+  transform: rotate(180deg);
+}
+
+details.calm-collapse > summary:hover {
+  border-color: var(--emerald);
+  color: var(--emerald);
+}
+
+details.calm-collapse .notes {
+  margin-top: 0.75rem;
+}
+
+details.calm-index-collapse {
+  text-align: center;
+  max-width: 100%;
+}
+
+details.calm-index-collapse .index {
+  margin-top: 0.85rem;
 }
 
 article.card:hover,
@@ -471,7 +527,8 @@ article.dua .block.arabic {
 
 body.hide-arabic article.card .arabic,
 body.hide-arabic article.dua .block.arabic,
-body.hide-arabic .n-arabic {
+body.hide-arabic .n-arabic,
+body.hide-arabic .qe-vbv-ar {
   display: none;
 }
 
@@ -1125,6 +1182,175 @@ article.name .reflection {
 .qe-en-author {
   color: var(--text-subtle);
   font-size: 0.78rem;
+}
+
+/* Juz 'Amma View Mode Pills, Reciter Select, Audio Bar & Verse-by-Verse Layout */
+.qe-view-pills {
+  display: inline-flex;
+  gap: 0.25rem;
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  padding: 0.24rem;
+  border-radius: 999px;
+}
+
+.qe-view-btn {
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0.38rem 0.78rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.qe-view-btn.active {
+  background: var(--surface);
+  color: var(--emerald);
+  box-shadow: var(--shadow-sm);
+}
+
+.qe-reciter-select {
+  height: 36px;
+  padding: 0 0.75rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.qe-audio-btn {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  padding: 0.38rem 0.82rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.16s ease;
+  align-self: center;
+}
+
+.qe-audio-btn:hover {
+  border-color: var(--emerald);
+  color: var(--emerald);
+}
+
+.qe-audio-btn.playing {
+  background: var(--emerald);
+  border-color: var(--emerald);
+  color: #ffffff;
+}
+
+[data-theme="dark"] .qe-audio-btn.playing {
+  color: #08120e;
+}
+
+.qe-audio-strip {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-top: 0.7rem;
+  padding: 0.45rem 0.75rem;
+  border-radius: 10px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+}
+
+.qe-audio-strip[hidden] {
+  display: none;
+}
+
+.qe-audio-bar {
+  flex: 1;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--bg-soft);
+  overflow: hidden;
+}
+
+.qe-audio-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--emerald), var(--gold));
+  border-radius: 999px;
+  transition: width 0.2s linear;
+}
+
+.qe-audio-time {
+  font-size: 0.74rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.qe-vbv-list {
+  display: grid;
+  gap: 0.85rem;
+  margin-top: 0.9rem;
+}
+
+.qe-vbv-row {
+  padding: 0.95rem 1.05rem;
+  border-radius: 12px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  display: grid;
+  gap: 0.55rem;
+}
+
+.qe-vbv-ar {
+  font-family: "Amiri", "Traditional Arabic", serif;
+  font-size: var(--arabic-size, 24px);
+  line-height: 2.15;
+  color: var(--text);
+  direction: rtl;
+  text-align: right;
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+.qe-vbv-tr {
+  font-size: 0.95rem;
+  line-height: 1.78;
+  color: var(--text-muted);
+}
+
+.qe-vbv-tr[dir="rtl"] {
+  font-family: "Noto Naskh Arabic", "Amiri", serif;
+  font-size: 1.06rem;
+  line-height: 2.02;
+  text-align: right;
+}
+
+.qe-vbv-fn {
+  font-size: 0.82rem;
+  color: var(--text-subtle);
+  padding-inline-start: 0.75rem;
+  border-inline-start: 2px solid var(--gold);
+  line-height: 1.62;
+}
+
+.qe-vbv-fn[dir="rtl"] {
+  font-family: "Noto Naskh Arabic", "Amiri", serif;
+  font-size: 0.92rem;
+  line-height: 1.9;
+  text-align: right;
 }
 
 /* Closing Finale Banner */

@@ -31,7 +31,40 @@
   --radius-md: 16px;
   --radius-lg: 22px;
 
-  --arabic-size: 23px;
+  --arabic-size: 24px;
+  --read-scale: 1;
+}
+
+/* Warm Sepia Theme: Soft Low-Glare Paper for Relaxed Evening Reading */
+[data-theme="sepia"] {
+  --bg: #f4ebd9;
+  --bg-soft: #eae0ca;
+  --surface: #fbf5e8;
+  --surface-elevated: #fdf9f0;
+  --border: #ddd0b6;
+  --border-strong: #c6b492;
+  --text: #2c2217;
+  --text-muted: #5c4b39;
+  --text-subtle: #7f6d58;
+
+  --emerald: #1c5a3c;
+  --emerald-hover: #14432c;
+  --emerald-soft: #e3ece4;
+  --gold: #8c6018;
+  --gold-soft: #f3e6cb;
+  --gold-border: #d9be8d;
+  --teal: #23596d;
+  --teal-soft: #e2ecee;
+  --indigo: #463c9e;
+  --indigo-soft: #e9e7f5;
+
+  --grade-sahih-bg: #dfece2;
+  --grade-sahih-text: #1c5a3c;
+  --grade-hasan-bg: #f4e4c5;
+  --grade-hasan-text: #7d530e;
+
+  --shadow-sm: 0 2px 8px rgba(44, 34, 23, 0.05);
+  --shadow-md: 0 10px 28px rgba(44, 34, 23, 0.09);
 }
 
 [data-theme="dark"] {
@@ -1315,8 +1348,333 @@ h1, h2, h3 {
   place-items: center;
 }
 
-[data-theme="light"] .sun-icon { display: none; }
-[data-theme="dark"] .moon-icon { display: none; }
+[data-theme="light"] .sun-icon,
+[data-theme="light"] .sepia-icon { display: none; }
+[data-theme="sepia"] .sun-icon,
+[data-theme="sepia"] .moon-icon { display: none; }
+[data-theme="dark"] .moon-icon,
+[data-theme="dark"] .sepia-icon { display: none; }
+
+/* Thin 2.5px Gold Reading Progress Bar */
+.read-progress-track {
+  position: fixed;
+  top: 0;
+  inset-inline: 0;
+  height: 2.5px;
+  z-index: 95;
+  pointer-events: none;
+  background: transparent;
+}
+
+.read-progress-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--emerald), var(--gold));
+  transition: width 0.08s linear;
+}
+
+/* Universal Aa Reading Comfort Popover */
+.reader-pop-anchor {
+  position: relative;
+}
+
+.aa-chip {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.reader-popover {
+  position: absolute;
+  top: calc(100% + 10px);
+  inset-inline-end: 0;
+  width: min(300px, 88vw);
+  z-index: 85;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  padding: 1rem 1.05rem;
+  box-shadow: var(--shadow-md);
+  display: grid;
+  gap: 0.82rem;
+}
+
+.reader-popover[hidden] {
+  display: none;
+}
+
+.rp-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.9rem;
+}
+
+.rp-reset-btn {
+  border: none;
+  background: transparent;
+  color: var(--emerald);
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0;
+}
+
+.rp-reset-btn:hover {
+  text-decoration: underline;
+}
+
+.rp-group {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.rp-label-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.rp-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-subtle);
+}
+
+.rp-val {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--emerald);
+}
+
+.reader-popover input[type="range"] {
+  width: 100%;
+  accent-color: var(--emerald);
+  cursor: pointer;
+}
+
+.rp-seg {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.3rem;
+  background: var(--bg-soft);
+  padding: 0.22rem;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+}
+
+.rp-seg-2 {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.rp-seg-btn {
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.36rem 0.45rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.rp-seg-btn.active {
+  background: var(--emerald);
+  color: #ffffff;
+}
+
+[data-theme="dark"] .rp-seg-btn.active {
+  color: #08120e;
+}
+
+.rp-zen-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.83rem;
+  font-weight: 600;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.rp-zen-row input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--emerald);
+  cursor: pointer;
+}
+
+/* Global Text Scale & Relaxed Reading Comfort */
+html[data-read-scale="large"] .hadith-english,
+html[data-read-scale="large"] .sharh-text,
+html[data-read-scale="large"] .translation,
+html[data-read-scale="large"] .meaning,
+html[data-read-scale="large"] .qe-tafsir-body,
+html[data-read-scale="large"] .body,
+html[data-read-scale="large"] .reflection {
+  font-size: calc(1em * 1.1);
+}
+
+html[data-read-scale="xlarge"] .hadith-english,
+html[data-read-scale="xlarge"] .sharh-text,
+html[data-read-scale="xlarge"] .translation,
+html[data-read-scale="xlarge"] .meaning,
+html[data-read-scale="xlarge"] .qe-tafsir-body,
+html[data-read-scale="xlarge"] .body,
+html[data-read-scale="xlarge"] .reflection {
+  font-size: calc(1em * 1.2);
+}
+
+body.relaxed-reading .hadith-english,
+body.relaxed-reading .sharh-text,
+body.relaxed-reading .translation,
+body.relaxed-reading .meaning,
+body.relaxed-reading .qe-tafsir-body,
+body.relaxed-reading .body {
+  line-height: 2.05;
+}
+
+body.relaxed-reading .arabic,
+body.relaxed-reading .arabic-matn,
+body.relaxed-reading .surah-text {
+  line-height: 2.45;
+}
+
+body.relaxed-reading article.card,
+body.relaxed-reading article.dua,
+body.relaxed-reading article.name,
+body.relaxed-reading .hadith-card {
+  padding: 1.75rem 1.9rem;
+  margin-block: 1.45rem;
+}
+
+/* Focus Mode (Zen Distraction-Free Reading) */
+.exit-zen-pill {
+  position: fixed;
+  bottom: 20px;
+  inset-inline-start: 20px;
+  z-index: 90;
+  border: 1px solid var(--gold-border);
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  backdrop-filter: blur(10px);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 0.55rem 1rem;
+  border-radius: 999px;
+  box-shadow: var(--shadow-md);
+  cursor: pointer;
+  transition: transform 0.16s ease, border-color 0.16s ease;
+}
+
+.exit-zen-pill:hover {
+  transform: translateY(-1px);
+  border-color: var(--emerald);
+  color: var(--emerald);
+}
+
+.exit-zen-pill[hidden] {
+  display: none;
+}
+
+body.zen-mode .site-header,
+body.zen-mode .mobile-page-bar,
+body.zen-mode .lib-search-bar,
+body.zen-mode .calm-collapse,
+body.zen-mode .toc,
+body.zen-mode .site-footer,
+body.zen-mode .hero-actions,
+body.zen-mode .hero-quick-chips,
+body.zen-mode .hero-metrics {
+  display: none !important;
+}
+
+body.zen-mode .lib-wrap,
+body.zen-mode .container {
+  max-width: 740px;
+}
+
+body.zen-mode .lib-hero {
+  padding-top: 2rem;
+  padding-bottom: 1.2rem;
+}
+
+/* Homepage Continue Reading Pill */
+.resume-pill-wrap {
+  margin-top: 1rem;
+  display: flex;
+  justify-content: center;
+}
+
+.resume-pill-wrap[hidden] {
+  display: none;
+}
+
+.resume-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.48rem 0.75rem 0.48rem 1rem;
+  border-radius: 999px;
+  border: 1px solid var(--gold-border);
+  background: var(--gold-soft);
+  color: var(--text);
+  font-size: 0.82rem;
+  box-shadow: var(--shadow-sm);
+  max-width: 100%;
+}
+
+.resume-link {
+  text-decoration: none;
+  color: var(--text);
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.resume-link:hover {
+  color: var(--emerald);
+}
+
+.resume-tag {
+  font-size: 0.69rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--gold);
+}
+
+.resume-dismiss {
+  border: none;
+  background: transparent;
+  color: var(--text-subtle);
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0.1rem 0.25rem;
+  border-radius: 50%;
+}
+
+.resume-dismiss:hover {
+  color: var(--text);
+  background: rgba(0, 0, 0, 0.06);
+}
 
 /* Hero */
 .hero {
@@ -2885,5 +3243,10 @@ html[dir="rtl"] .portal-search-wrap .portal-search-box input {
 
   .extra-grid {
     grid-template-columns: 1fr;
+  }
+
+  .reader-popover {
+    inset-inline-end: -54px;
+    width: min(290px, 90vw);
   }
 }

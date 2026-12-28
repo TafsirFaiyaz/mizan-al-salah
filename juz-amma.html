@@ -25,13 +25,22 @@
     <div class="rule"></div>
     <p class="lede" id="jaLede">The thirtieth and final part of the Qur'an (Surahs 78 to 114) with full vocalized Arabic, official QuranEnc translations with complete footnotes in four languages, authentic tafsirs, key themes, and lessons.</p>
 
-    <div class="qe-toolbar" role="region" aria-label="Language and tafsir controls">
+    <div class="qe-toolbar" role="region" aria-label="Language, reading mode, audio, and tafsir controls">
       <div class="qe-lang-pills" role="group" aria-label="Select translation language">
         <button type="button" class="qe-lang-btn active" data-lang="en" aria-pressed="true">English</button>
         <button type="button" class="qe-lang-btn" data-lang="bn" aria-pressed="false">বাংলা</button>
         <button type="button" class="qe-lang-btn" data-lang="ur" aria-pressed="false">اردو</button>
         <button type="button" class="qe-lang-btn" data-lang="hi" aria-pressed="false">हिन्दी</button>
       </div>
+      <div class="qe-view-pills" role="group" aria-label="Reading layout">
+        <button type="button" class="qe-view-btn active" data-view-mode="mushaf" aria-pressed="true" id="qeModeMushafBtn">Mushaf</button>
+        <button type="button" class="qe-view-btn" data-view-mode="vbv" aria-pressed="false" id="qeModeVbvBtn">Verse-by-Verse</button>
+      </div>
+      <select id="qeReciterSelect" class="qe-reciter-select" aria-label="Select Qur'an reciter">
+        <option value="alafasy">Reciter: Mishary Alafasy</option>
+        <option value="husary">Reciter: Mahmoud Al-Husary</option>
+        <option value="minshawi">Reciter: Al-Minshawi</option>
+      </select>
       <button type="button" class="qe-tafsir-all-btn" id="qeToggleAllTafsirBtn" hidden>Expand All Tafsir</button>
     </div>
 

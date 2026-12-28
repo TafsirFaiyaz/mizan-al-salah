@@ -2,16 +2,37 @@
   "use strict";
 
   const STORAGE_LANG = "mizan_salah_lang";
+  const STORAGE_VIEW = "mizan_juz_view_mode";
+  const STORAGE_RECITER = "mizan_juz_reciter";
   const SUPPORTED_LANGS = ["en", "bn", "ur", "hi"];
   window.JUZ_AMMA_LANG = window.JUZ_AMMA_LANG || {};
+
+  const RECITERS = {
+    alafasy: {
+      name: "Mishary Alafasy",
+      url: (s) => `https://download.quranicaudio.com/quran/mishaari_raashid_al_3afaasee/${String(s).padStart(3, "0")}.mp3`
+    },
+    husary: {
+      name: "Mahmoud Al-Husary",
+      url: (s) => `https://download.quranicaudio.com/quran/mahmood_khaleel_al-husaree/${String(s).padStart(3, "0")}.mp3`
+    },
+    minshawi: {
+      name: "Al-Minshawi",
+      url: (s) => `https://server10.mp3quran.net/minsh/${String(s).padStart(3, "0")}.mp3`
+    }
+  };
 
   const UI_COPY = {
     en: {
       kicker: "The Thirtieth Part",
       title: "Juz 'Amma",
-      lede: "The thirtieth and final part of the Qur'an (Surahs 78 to 114) with full vocalized Arabic, official QuranEnc translations with complete footnotes in four languages, authentic tafsirs, key themes, and lessons.",
+      lede: "The thirtieth and final part of the Qur'an (Surahs 78 to 114) with full vocalized Arabic, official QuranEnc translations with complete footnotes in four languages, authentic tafsirs, calm audio recitation, key themes, and lessons.",
       searchPlaceholder: "Search a surah, verse, footnote, or theme...",
-      langBarLabel: "Translation & Tafsir Language",
+      modeMushaf: "Mushaf",
+      modeVbv: "Verse-by-Verse",
+      listenLabel: "Listen",
+      pauseLabel: "Pause",
+      audioErr: "Audio unavailable offline",
       expandAllTafsir: "Expand All Tafsir",
       collapseAllTafsir: "Collapse All Tafsir",
       readTafsir: "Read Tafsir",
@@ -22,24 +43,24 @@
       loadingMsg: "Loading official QuranEnc text...",
       loadErrorMsg: "Could not load the selected language bundle. Please refresh the page.",
       sourcePrefix: "Source:",
-      translatorLabel: "Translator",
       authorLabel: "Author",
-      publisherLabel: "Publisher",
-      versionLabel: "Version",
       translationLabel: "Official Translation",
       tafsirLabel: "Official Tafsir",
       englishTafsirNoteTitle: "English Tafsir Reference (IslamHouse.com)",
       englishTafsirNoteBody: "QuranEnc does not currently publish a complete English tafsir. For concise commentary on Juz 'Amma, refer to the official IslamHouse.com book:",
-      openBookBtn: "Read on IslamHouse.com",
       alMukhtasarRights: "Al-Mukhtasar is published by Tafsir Center for Quranic Studies (electronic publishing permitted; print rights reserved).",
       reportError: "All texts and footnotes are displayed in full exactly as published and remain free. Report any textual error to"
     },
     bn: {
       kicker: "ত্রিশতম পারা",
       title: "জুয আম্মা",
-      lede: "পবিত্র কুরআনের ত্রিশতম পারা (সূরা আন-নাবা ৭৮ থেকে আন-নাস ১১৪): পূর্ণ আরবি পাঠ, QuranEnc-এর প্রামাণ্য বাংলা অনুবাদ, সম্পূর্ণ পাদটীকা এবং তাফসির আল-মুখতাসারসহ।",
+      lede: "পবিত্র কুরআনের ত্রিশতম পারা (সূরা আন-নাবা ৭৮ থেকে আন-নাস ১১৪): পূর্ণ আরবি পাঠ, QuranEnc-এর প্রামাণ্য বাংলা অনুবাদ, সম্পূর্ণ পাদটীকা, তাফসির আল-মুখতাসার এবং শান্ত তিলাওয়াতসহ।",
       searchPlaceholder: "সূরা, আয়াত, অনুবাদ বা তাফসির খুঁজুন...",
-      langBarLabel: "অনুবাদ ও তাফসিরের ভাষা",
+      modeMushaf: "মুসহাফ",
+      modeVbv: "আয়াতভিত্তিক",
+      listenLabel: "শুনুন",
+      pauseLabel: "বিরতি",
+      audioErr: "অফলাইনে অডিও চালু করা যায়নি",
       expandAllTafsir: "সব তাফসির খুলুন",
       collapseAllTafsir: "সব তাফসির বন্ধ করুন",
       readTafsir: "তাফসির পড়ুন",
@@ -50,24 +71,24 @@
       loadingMsg: "QuranEnc-এর প্রামাণ্য বাংলা অনুবাদ ও তাফসির লোড হচ্ছে...",
       loadErrorMsg: "ভাষার ফাইল লোড করা যায়নি। অনুগ্রহ করে পৃষ্ঠাটি রিলোড করুন।",
       sourcePrefix: "উৎস:",
-      translatorLabel: "অনুবাদক",
       authorLabel: "লেখক",
-      publisherLabel: "প্রকাশক",
-      versionLabel: "সংস্করণ",
       translationLabel: "প্রামাণ্য অনুবাদ",
       tafsirLabel: "প্রামাণ্য তাফসির",
       englishTafsirNoteTitle: "ইংরেজি তাফসির তথ্যসূত্র (IslamHouse.com)",
       englishTafsirNoteBody: "QuranEnc-এ বর্তমানে সম্পূর্ণ ইংরেজি তাফসির প্রকাশিত হয়নি। জুয আম্মার ব্যাখ্যার জন্য IslamHouse.com-এর বইটি দেখুন:",
-      openBookBtn: "IslamHouse.com-এ পড়ুন",
       alMukhtasarRights: "আল-মুখতাসার তাফসির সেন্টার (Tafsir Center) কর্তৃক প্রকাশিত (ইলেকট্রনিক প্রকাশ অনুমোদিত; মুদ্রণ স্বত্ব সংরক্ষিত)।",
       reportError: "সকল অনুবাদ, তাফসির ও পাদটীকা মূল প্রকাশিত পাঠ অনুযায়ী সম্পূর্ণ ও বিনামূল্যে প্রদর্শিত। কোনো ত্রুটি চোখে পড়লে জানান:"
     },
     ur: {
       kicker: "تیسواں پارہ",
       title: "جزء عمّ",
-      lede: "قرآن مجید کا تیسواں اور آخری پارہ (سورۃ النبأ 78 تا سورۃ الناس 114): مکمل عربی متن، QuranEnc کا مستند اردو ترجمہ، مکمل حواشی اور تفسیر السعدی کے ساتھ۔",
+      lede: "قرآن مجید کا تیسواں اور آخری پارہ (سورۃ النبأ 78 تا سورۃ الناس 114): مکمل عربی متن، QuranEnc کا مستند اردو ترجمہ، مکمل حواشی، تفسیر السعدی اور پُرسکون تلاوت کے ساتھ۔",
       searchPlaceholder: "سورت، آیت، ترجمہ یا تفسیر تلاش کریں...",
-      langBarLabel: "ترجمہ اور تفسیر کی زبان",
+      modeMushaf: "مصحف",
+      modeVbv: "آیت بہ آیت",
+      listenLabel: "سنیں",
+      pauseLabel: "روکیں",
+      audioErr: "آڈیو دستیاب نہیں",
       expandAllTafsir: "تمام تفاسیر کھولیں",
       collapseAllTafsir: "تمام تفاسیر بند کریں",
       readTafsir: "تفسیر پڑھیں",
@@ -78,24 +99,24 @@
       loadingMsg: "QuranEnc کا مستند اردو ترجمہ اور تفسیر لوڈ ہو رہی ہے...",
       loadErrorMsg: "زبان کی فائل لوڈ نہیں ہو سکی۔ براہِ کرم صفحہ ریفریش کریں۔",
       sourcePrefix: "ماخذ:",
-      translatorLabel: "مترجم",
       authorLabel: "مصنف",
-      publisherLabel: "ناشر",
-      versionLabel: "ورژن",
       translationLabel: "مستند ترجمہ",
       tafsirLabel: "مستند تفسیر",
       englishTafsirNoteTitle: "انگریزی تفسیر حوالہ (IslamHouse.com)",
       englishTafsirNoteBody: "QuranEnc پر فی الحال مکمل انگریزی تفسیر موجود نہیں ہے۔ جزء عمّ کی شرح کے لیے IslamHouse.com کی کتاب دیکھیں:",
-      openBookBtn: "IslamHouse.com پر پڑھیں",
       alMukhtasarRights: "المختصر تفسیر سینٹر (Tafsir Center) کی اشاعت ہے۔",
       reportError: "تمام تراجم، تفاسیر اور حواشی اصل شائع شدہ متن کے مطابق مکمل اور مفت پیش کیے گئے ہیں۔ کسی بھی غلطی کی اطلاع دیں:"
     },
     hi: {
       kicker: "तीसवाँ पारा",
       title: "जुज़ अम्मा",
-      lede: "पवित्र क़ुरआन का तीसवाँ और अंतिम पारा (सूरह अन-नबा 78 से अन-नास 114): पूर्ण अरबी पाठ, QuranEnc का प्रामाणिक हिंदी अनुवाद, संपूर्ण फ़ुटनोट और तफ़सीर अल-मुख़्तसर सहित।",
+      lede: "पवित्र क़ुरआन का तीसवाँ और अंतिम पारा (सूरह अन-नबा 78 से अन-नास 114): पूर्ण अरबी पाठ, QuranEnc का प्रामाणिक हिंदी अनुवाद, संपूर्ण फ़ुटनोट, तफ़सीर अल-मुख़्तसर और शांत तिलावत सहित।",
       searchPlaceholder: "सूरह, आयत, अनुवाद या तफ़सीर खोजें...",
-      langBarLabel: "अनुवाद और तफ़सीर की भाषा",
+      modeMushaf: "मुसहफ़",
+      modeVbv: "आयत-दर-आयत",
+      listenLabel: "सुनें",
+      pauseLabel: "रोकें",
+      audioErr: "ऑडियो उपलब्ध नहीं",
       expandAllTafsir: "सभी तफ़सीर खोलें",
       collapseAllTafsir: "सभी तफ़सीर बंद करें",
       readTafsir: "तफ़सीर पढ़ें",
@@ -106,32 +127,174 @@
       loadingMsg: "QuranEnc का प्रामाणिक हिंदी अनुवाद और तफ़सीर लोड हो रहा है...",
       loadErrorMsg: "भाषा फ़ाइल लोड नहीं हो सकी। कृपया पृष्ठ को रीफ़्रेश करें।",
       sourcePrefix: "स्रोत:",
-      translatorLabel: "अनुवादक",
       authorLabel: "लेखक",
-      publisherLabel: "प्रकाशक",
-      versionLabel: "संस्करण",
       translationLabel: "प्रामाणिक अनुवाद",
       tafsirLabel: "प्रामाणिक तफ़सीर",
       englishTafsirNoteTitle: "अंग्रेज़ी तफ़सीर संदर्भ (IslamHouse.com)",
       englishTafsirNoteBody: "QuranEnc पर वर्तमान में पूर्ण अंग्रेज़ी तफ़सीर उपलब्ध नहीं है। जुज़ अम्मा की व्याख्या के लिए IslamHouse.com की पुस्तक देखें:",
-      openBookBtn: "IslamHouse.com पर पढ़ें",
       alMukhtasarRights: "अल-मुख़्तसर तफ़सीर सेंटर (Tafsir Center) का प्रकाशन है (इलेक्ट्रॉनिक प्रकाशन अनुमत; मुद्रण अधिकार सुरक्षित)।",
       reportError: "सभी अनुवाद, तफ़सीर और फ़ुटनोट मूल प्रकाशित पाठ के अनुसार पूर्ण और निःशुल्क दिखाए गए हैं। किसी त्रुटि की सूचना दें:"
     }
   };
 
-  let activeLang = loadLang();
+  function loadStorage(key, fallback) {
+    try {
+      const raw = localStorage.getItem(key);
+      return raw !== null ? JSON.parse(raw) : fallback;
+    } catch {
+      return fallback;
+    }
+  }
+
+  function saveStorage(key, value) {
+    try {
+      localStorage.setItem(key, JSON.stringify(value));
+    } catch {
+      // ignore
+    }
+  }
+
+  function toArabicIndic(num) {
+    const digits = "٠١٢٣٤٥٦٧٨٩";
+    return String(num).replace(/\d/g, (d) => digits[Number(d)]);
+  }
+
+  function formatTime(sec) {
+    if (!Number.isFinite(sec) || sec < 0) return "0:00";
+    const m = Math.floor(sec / 60);
+    const s = Math.floor(sec % 60);
+    return `${m}:${String(s).padStart(2, "0")}`;
+  }
+
+  let activeLang = loadStorage(STORAGE_LANG, "en");
+  if (!SUPPORTED_LANGS.includes(activeLang)) activeLang = "en";
+  let viewMode = loadStorage(STORAGE_VIEW, "mushaf");
+  if (viewMode !== "mushaf" && viewMode !== "vbv") viewMode = "mushaf";
+  let reciterKey = loadStorage(STORAGE_RECITER, "alafasy");
+  if (!RECITERS[reciterKey]) reciterKey = "alafasy";
+
   let allTafsirExpanded = false;
   const openSurahTafsir = new Set();
   const pendingLoads = {};
+  const arabicAyatCache = {};
 
-  function loadLang() {
-    try {
-      const raw = localStorage.getItem(STORAGE_LANG);
-      const parsed = raw ? JSON.parse(raw) : "en";
-      return SUPPORTED_LANGS.includes(parsed) ? parsed : "en";
-    } catch {
-      return "en";
+  // Single shared audio player so only one surah plays at a time
+  let audioEl = null;
+  let playingSurah = null;
+
+  function ensureAudio() {
+    if (audioEl) return audioEl;
+    if (typeof Audio === "undefined") return null;
+    audioEl = new Audio();
+    audioEl.preload = "none";
+
+    audioEl.addEventListener("timeupdate", () => {
+      if (!playingSurah) return;
+      const bar = document.querySelector(`#s${playingSurah} .qe-audio-fill`);
+      const timeEl = document.querySelector(`#s${playingSurah} .qe-audio-time`);
+      if (bar && audioEl.duration) {
+        bar.style.width = ((audioEl.currentTime / audioEl.duration) * 100).toFixed(1) + "%";
+      }
+      if (timeEl) {
+        timeEl.textContent = `${formatTime(audioEl.currentTime)} / ${formatTime(audioEl.duration)}`;
+      }
+    });
+
+    audioEl.addEventListener("ended", () => {
+      playingSurah = null;
+      refreshAudioButtons();
+    });
+
+    audioEl.addEventListener("error", () => {
+      const s = playingSurah;
+      playingSurah = null;
+      refreshAudioButtons();
+      if (s) {
+        const timeEl = document.querySelector(`#s${s} .qe-audio-time`);
+        if (timeEl) timeEl.textContent = (UI_COPY[activeLang] || UI_COPY.en).audioErr;
+      }
+    });
+
+    return audioEl;
+  }
+
+  function refreshAudioButtons() {
+    const copy = UI_COPY[activeLang] || UI_COPY.en;
+    document.querySelectorAll(".qe-audio-btn").forEach((btn) => {
+      const s = Number(btn.dataset.surah);
+      const isPlaying = playingSurah === s && audioEl && !audioEl.paused;
+      btn.classList.toggle("playing", isPlaying);
+      btn.setAttribute("aria-pressed", String(isPlaying));
+      const lbl = btn.querySelector(".qe-audio-lbl");
+      const icon = btn.querySelector(".qe-audio-icon");
+      if (lbl) lbl.textContent = isPlaying ? copy.pauseLabel : copy.listenLabel;
+      if (icon) icon.textContent = isPlaying ? "⏸" : "▶";
+      const strip = btn.closest("article.card")?.querySelector(".qe-audio-strip");
+      if (strip) strip.hidden = playingSurah !== s;
+    });
+  }
+
+  function toggleSurahAudio(s) {
+    const player = ensureAudio();
+    if (!player) return;
+
+    if (playingSurah === s && !player.paused) {
+      player.pause();
+      refreshAudioButtons();
+      return;
+    }
+
+    const src = RECITERS[reciterKey].url(s);
+    if (playingSurah !== s || player.src !== src) {
+      playingSurah = s;
+      player.src = src;
+    }
+    const p = player.play();
+    if (p && typeof p.catch === "function") {
+      p.catch(() => {
+        playingSurah = null;
+        refreshAudioButtons();
+      });
+    }
+    refreshAudioButtons();
+  }
+
+  function cacheArabicAyat() {
+    for (let s = 78; s <= 114; s++) {
+      const arEl = document.querySelector(`#s${s} .arabic.surah-text`);
+      if (!arEl) continue;
+      arabicAyatCache[s] = arEl.innerHTML
+        .split(/<span class="vnum">[^<]+<\/span>/g)
+        .map((part) => part.replace(/<[^>]+>/g, "").trim())
+        .filter(Boolean);
+    }
+  }
+
+  function injectAudioControls() {
+    const copy = UI_COPY[activeLang] || UI_COPY.en;
+    for (let s = 78; s <= 114; s++) {
+      const card = document.getElementById("s" + s);
+      if (!card || card.querySelector(".qe-audio-btn")) continue;
+      const head = card.querySelector(".card-head");
+      if (!head) continue;
+
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "qe-audio-btn";
+      btn.dataset.surah = String(s);
+      btn.setAttribute("aria-pressed", "false");
+      btn.innerHTML = `<span class="qe-audio-icon" aria-hidden="true">▶</span><span class="qe-audio-lbl">${escapeHTML(copy.listenLabel)}</span>`;
+      btn.addEventListener("click", () => toggleSurahAudio(s));
+      head.appendChild(btn);
+
+      const strip = document.createElement("div");
+      strip.className = "qe-audio-strip";
+      strip.hidden = true;
+      strip.innerHTML = `
+        <div class="qe-audio-bar"><div class="qe-audio-fill"></div></div>
+        <span class="qe-audio-time">0:00 / 0:00</span>
+      `;
+      head.insertAdjacentElement("afterend", strip);
     }
   }
 
@@ -171,15 +334,12 @@
     return pendingLoads[lang];
   }
 
-  // Exact attribution line per IslamHouse / QuranEnc Rule 3
   function buildTranslationSourceHTML(metaTrans) {
     const ver = escapeHTML(metaTrans.version);
     const url = escapeHTML(metaTrans.browseUrl);
     if (metaTrans.isRowwad) {
-      // Rowwad translations: "Source: QuranEnc.com" with translation name and version number
       return `<strong>Source: <a href="${url}" target="_blank" rel="noopener noreferrer">QuranEnc.com</a></strong> · ${escapeHTML(metaTrans.name)} (v${ver})`;
     }
-    // Other translations: translator/author/publisher + version number + QuranEnc.com
     return `<strong>${escapeHTML(metaTrans.translatorOrPublisher)}</strong> (${escapeHTML(metaTrans.name)}, v${ver}) · Source: <a href="${url}" target="_blank" rel="noopener noreferrer">QuranEnc.com</a>`;
   }
 
@@ -203,7 +363,19 @@
     if (ledeEl) ledeEl.textContent = copy.lede;
     if (searchEl) searchEl.setAttribute("placeholder", copy.searchPlaceholder);
 
-    // Highlight active language pill in Juz 'Amma toolbar
+    const mushafBtn = document.getElementById("qeModeMushafBtn");
+    const vbvBtn = document.getElementById("qeModeVbvBtn");
+    if (mushafBtn) {
+      mushafBtn.textContent = copy.modeMushaf;
+      mushafBtn.classList.toggle("active", viewMode === "mushaf");
+      mushafBtn.setAttribute("aria-pressed", String(viewMode === "mushaf"));
+    }
+    if (vbvBtn) {
+      vbvBtn.textContent = copy.modeVbv;
+      vbvBtn.classList.toggle("active", viewMode === "vbv");
+      vbvBtn.setAttribute("aria-pressed", String(viewMode === "vbv"));
+    }
+
     document.querySelectorAll(".qe-lang-btn").forEach((btn) => {
       const isAct = btn.dataset.lang === lang;
       btn.classList.toggle("active", isAct);
@@ -220,7 +392,8 @@
       }
     }
 
-    // Official Attribution & Version Banner
+    refreshAudioButtons();
+
     const banner = document.getElementById("qeAttributionBanner");
     if (!banner) return;
 
@@ -275,6 +448,7 @@
     const transSourceHTML = buildTranslationSourceHTML(transMeta);
     const tafSourceHTML = tafMeta ? buildTafsirSourceHTML(tafMeta) : "";
     const textDir = transMeta.dir || "ltr";
+    const isVbv = viewMode === "vbv";
 
     for (let s = 78; s <= 114; s++) {
       const card = document.getElementById("s" + s);
@@ -283,9 +457,12 @@
       const rows = bundle.surahs[s];
       if (!rows || !rows.length) continue;
 
-      // 1. Update verbatim translation inside .translation
+      const arEl = card.querySelector(".arabic.surah-text");
       const transEl = card.querySelector(".translation");
+
+      if (arEl) arEl.hidden = isVbv;
       if (transEl) {
+        transEl.hidden = isVbv;
         transEl.setAttribute("dir", textDir);
         transEl.setAttribute("lang", lang);
         transEl.innerHTML = rows
@@ -293,7 +470,6 @@
           .join(" ");
       }
 
-      // 2. Render or update the QuranEnc metadata/footnotes/tafsir mount right after .translation
       let qeBox = card.querySelector(".qe-dynamic-box");
       if (!qeBox) {
         qeBox = document.createElement("div");
@@ -305,24 +481,47 @@
         }
       }
 
-      // Collect ALL footnotes verbatim for this surah (NEVER hidden!)
-      const footnotes = rows.filter((r) => r.f && r.f.trim());
-      const footnotesHTML = footnotes.length
-        ? `
-          <div class="qe-footnotes" dir="${textDir}" lang="${lang}">
-            <div class="qe-fn-head">${escapeHTML(copy.footnotesTitle)}</div>
-            <ol class="qe-fn-list">
-              ${footnotes
-                .map(
-                  (r) => `<li><span class="qe-fn-vnum">${escapeHTML(copy.ayahLabel)} ${r.a}:</span> <span class="qe-fn-txt">${formatVerbatimHTML(r.f)}</span></li>`
-                )
-                .join("")}
-            </ol>
+      let mainContentHTML = "";
+      if (isVbv) {
+        const arList = arabicAyatCache[s] || [];
+        mainContentHTML = `
+          <div class="qe-vbv-list">
+            ${rows
+              .map((r, idx) => {
+                const arText = arList[idx] || "";
+                const fnHTML =
+                  r.f && r.f.trim()
+                    ? `<div class="qe-vbv-fn" dir="${textDir}" lang="${lang}"><span class="qe-fn-vnum">${escapeHTML(copy.ayahLabel)} ${r.a}:</span> ${formatVerbatimHTML(r.f)}</div>`
+                    : "";
+                return `
+                  <div class="qe-vbv-row">
+                    ${arText ? `<div class="qe-vbv-ar arabic" lang="ar" dir="rtl">${escapeHTML(arText)} <span class="vnum">${toArabicIndic(r.a)}</span></div>` : ""}
+                    <div class="qe-vbv-tr" dir="${textDir}" lang="${lang}"><span class="tn">${r.a}</span>${formatVerbatimHTML(r.t)}</div>
+                    ${fnHTML}
+                  </div>
+                `;
+              })
+              .join("")}
           </div>
-        `
-        : "";
+        `;
+      } else {
+        const footnotes = rows.filter((r) => r.f && r.f.trim());
+        mainContentHTML = footnotes.length
+          ? `
+            <div class="qe-footnotes" dir="${textDir}" lang="${lang}">
+              <div class="qe-fn-head">${escapeHTML(copy.footnotesTitle)}</div>
+              <ol class="qe-fn-list">
+                ${footnotes
+                  .map(
+                    (r) => `<li><span class="qe-fn-vnum">${escapeHTML(copy.ayahLabel)} ${r.a}:</span> <span class="qe-fn-txt">${formatVerbatimHTML(r.f)}</span></li>`
+                  )
+                  .join("")}
+              </ol>
+            </div>
+          `
+          : "";
+      }
 
-      // Build Tafsir section (if tafsir exists for this language)
       let tafsirHTML = "";
       if (tafMeta) {
         const isOpen = allTafsirExpanded || openSurahTafsir.has(s);
@@ -358,7 +557,7 @@
                 <ol class="qe-fn-list">
                   ${tafFns
                     .map(
-                      (r) => `<li><span class="qe-fn-vnum">${r.a}.</span> <span class="qe-fn-txt">${formatVerbatimHTML(r.taff)}</span></li>`
+                      (r) => `<li><span class="qe-fn-vnum">${escapeHTML(copy.ayahLabel)} ${r.a}:</span> <span class="qe-fn-txt">${formatVerbatimHTML(r.taff)}</span></li>`
                     )
                     .join("")}
                 </ol>
@@ -394,7 +593,7 @@
       }
 
       qeBox.innerHTML = `
-        ${footnotesHTML}
+        ${mainContentHTML}
         <div class="qe-source-line">${transSourceHTML}</div>
         ${tafsirHTML}
       `;
@@ -417,7 +616,6 @@
       }
     }
 
-    // Re-apply active search query if user already typed in #searchInput
     const searchInput = document.getElementById("searchInput");
     if (searchInput && searchInput.value.trim()) {
       searchInput.dispatchEvent(new Event("input"));
@@ -431,7 +629,7 @@
 
     try {
       const bundle = await loadLanguageBundle(lang);
-      if (activeLang !== lang) return; // user switched again while loading
+      if (activeLang !== lang) return;
       updateHeroAndToolbar(lang, bundle);
       renderSurahs(lang, bundle);
     } catch (err) {
@@ -448,7 +646,10 @@
     if (initialized) return;
     initialized = true;
 
-    // Wire inline Juz 'Amma language pills so they also sync the global header language switcher
+    cacheArabicAyat();
+    injectAudioControls();
+
+    // Wire inline Juz 'Amma language pills
     document.querySelectorAll(".qe-lang-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         const nextLang = btn.dataset.lang;
@@ -462,6 +663,38 @@
         }
       });
     });
+
+    // Wire Mushaf / Verse-by-Verse mode buttons
+    document.querySelectorAll(".qe-view-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const nextMode = btn.dataset.viewMode;
+        if (nextMode !== "mushaf" && nextMode !== "vbv") return;
+        viewMode = nextMode;
+        saveStorage(STORAGE_VIEW, viewMode);
+        const bundle = window.JUZ_AMMA_LANG[activeLang];
+        if (bundle) {
+          updateHeroAndToolbar(activeLang, bundle);
+          renderSurahs(activeLang, bundle);
+        }
+      });
+    });
+
+    // Wire Reciter selector
+    const reciterSelect = document.getElementById("qeReciterSelect");
+    if (reciterSelect) {
+      reciterSelect.value = reciterKey;
+      reciterSelect.addEventListener("change", () => {
+        const next = reciterSelect.value;
+        if (!RECITERS[next]) return;
+        reciterKey = next;
+        saveStorage(STORAGE_RECITER, reciterKey);
+        if (playingSurah && audioEl && !audioEl.paused) {
+          const s = playingSurah;
+          audioEl.src = RECITERS[reciterKey].url(s);
+          audioEl.play().catch(() => {});
+        }
+      });
+    }
 
     const toggleAllBtn = document.getElementById("qeToggleAllTafsirBtn");
     if (toggleAllBtn) {

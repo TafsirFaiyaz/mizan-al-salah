@@ -374,11 +374,58 @@
     drop.hidden = false;
   }
 
+  const RESUME_LABELS = {
+    en: { tag: "Continue reading", sep: "·" },
+    bn: { tag: "পড়া চালিয়ে যান", sep: "·" },
+    ur: { tag: "مطالعہ جاری رکھیں", sep: "·" },
+    hi: { tag: "पढ़ना जारी रखें", sep: "·" }
+  };
+
+  function renderResumePill() {
+    const wrap = document.getElementById("resumePillWrap");
+    if (!wrap) return;
+    let saved = null;
+    try {
+      const raw = localStorage.getItem("mizan_last_read");
+      saved = raw ? JSON.parse(raw) : null;
+    } catch {
+      saved = null;
+    }
+    if (!saved || !saved.href || !saved.label) {
+      wrap.hidden = true;
+      wrap.innerHTML = "";
+      return;
+    }
+    const lbl = RESUME_LABELS[currentLang] || RESUME_LABELS.en;
+    wrap.innerHTML = `
+      <div class="resume-pill">
+        <a class="resume-link" href="${escapeHTML(saved.href)}">
+          <span class="resume-tag">${escapeHTML(lbl.tag)}</span>
+          <span>${escapeHTML(saved.label)} →</span>
+        </a>
+        <button type="button" class="resume-dismiss" id="dismissResumeBtn" aria-label="Dismiss continue reading">&times;</button>
+      </div>
+    `;
+    wrap.hidden = false;
+    const dismissBtn = document.getElementById("dismissResumeBtn");
+    if (dismissBtn) {
+      dismissBtn.addEventListener("click", () => {
+        try {
+          localStorage.removeItem("mizan_last_read");
+        } catch {
+          // ignore
+        }
+        wrap.hidden = true;
+      });
+    }
+  }
+
   function renderAll() {
     applyStaticStrings();
     renderPortalBento();
     renderDailySpotlight();
     renderPrayerWindowCard();
+    renderResumePill();
   }
 
   document.addEventListener("DOMContentLoaded", () => {

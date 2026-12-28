@@ -4,8 +4,12 @@
   const STORAGE_KEYS = {
     theme: "mizan_salah_theme",
     lang: "mizan_salah_lang",
-    arabic: "mizan_salah_show_arabic"
+    arabic: "mizan_salah_show_arabic",
+    reader: "mizan_reader_prefs",
+    lastRead: "mizan_last_read"
   };
+
+  const VALID_THEMES = ["light", "sepia", "dark"];
 
   const NAV_ITEMS = [
     { href: "index.html", key: "home", ar: "الرئيسية", count: "Portal" },
@@ -28,6 +32,24 @@
       drawerTitle: "Browse All Collections",
       backHome: "← Home",
       browseAll: "All 8 Collections ▾",
+      readerTitle: "Reading Comfort",
+      themeLabel: "Theme",
+      themeLight: "Light",
+      themeSepia: "Sepia",
+      themeDark: "Dark",
+      arabicSizeLabel: "Arabic size",
+      textSizeLabel: "Text size",
+      sizeNormal: "Normal",
+      sizeLarge: "Large",
+      sizeXLarge: "XL",
+      spacingLabel: "Spacing",
+      spaceNormal: "Standard",
+      spaceRelaxed: "Relaxed",
+      zenLabel: "Focus Mode (distraction-free)",
+      zenExit: "Exit Focus Mode",
+      resetReader: "Reset defaults",
+      studyNotesToggle: "Study Guide & Notes",
+      jumpGridToggle: "Jump to Name (1 to 99)",
       items: {
         home: "Home",
         salah: "Salah & Hadith",
@@ -52,6 +74,24 @@
       drawerTitle: "সব বিভাগ দেখুন",
       backHome: "← মূল পাতা",
       browseAll: "সব ৮টি বিভাগ ▾",
+      readerTitle: "পাঠের স্বাচ্ছন্দ্য",
+      themeLabel: "থিম",
+      themeLight: "হালকা",
+      themeSepia: "সেপিয়া",
+      themeDark: "ডার্ক",
+      arabicSizeLabel: "আরবি অক্ষর",
+      textSizeLabel: "লেখার আকার",
+      sizeNormal: "সাধারণ",
+      sizeLarge: "বড়",
+      sizeXLarge: "আরও বড়",
+      spacingLabel: "লাইন দূরত্ব",
+      spaceNormal: "সাধারণ",
+      spaceRelaxed: "আরামদায়ক",
+      zenLabel: "ফোকাস মোড (নিরিবিলি পাঠ)",
+      zenExit: "ফোকাস মোড বন্ধ করুন",
+      resetReader: "ডিফল্ট রিসেট",
+      studyNotesToggle: "পাঠ নির্দেশিকা ও নোট",
+      jumpGridToggle: "নামে যান (১ থেকে ৯৯)",
       items: {
         home: "মূল পাতা",
         salah: "নামাজ ও হাদিস",
@@ -76,6 +116,24 @@
       drawerTitle: "تمام شعبے دیکھیں",
       backHome: "← مرکزی صفحہ",
       browseAll: "تمام 8 شعبے ▾",
+      readerTitle: "مطالعہ کی سہولت",
+      themeLabel: "تھیم",
+      themeLight: "روشن",
+      themeSepia: "سیپیا",
+      themeDark: "تاریک",
+      arabicSizeLabel: "عربی فونٹ",
+      textSizeLabel: "متن کا سائز",
+      sizeNormal: "عام",
+      sizeLarge: "بڑا",
+      sizeXLarge: "زیادہ بڑا",
+      spacingLabel: "سطروں کا فاصلہ",
+      spaceNormal: "عام",
+      spaceRelaxed: "کشادہ",
+      zenLabel: "فوکس موڈ (پُرسکون مطالعہ)",
+      zenExit: "فوکس موڈ بند کریں",
+      resetReader: "ڈیفالٹ بحال کریں",
+      studyNotesToggle: "مطالعہ کی رہنمائی اور نوٹس",
+      jumpGridToggle: "نام پر جائیں (1 تا 99)",
       items: {
         home: "مرکزی صفحہ",
         salah: "نماز و حدیث",
@@ -100,6 +158,24 @@
       drawerTitle: "सभी संग्रह देखें",
       backHome: "← मुख्य पृष्ठ",
       browseAll: "सभी 8 संग्रह ▾",
+      readerTitle: "पढ़ने की सुविधा",
+      themeLabel: "थीम",
+      themeLight: "लाइट",
+      themeSepia: "सेपिया",
+      themeDark: "डार्क",
+      arabicSizeLabel: "अरबी आकार",
+      textSizeLabel: "पाठ का आकार",
+      sizeNormal: "सामान्य",
+      sizeLarge: "बड़ा",
+      sizeXLarge: "अधिक बड़ा",
+      spacingLabel: "लाइन दूरी",
+      spaceNormal: "सामान्य",
+      spaceRelaxed: "आरामदायक",
+      zenLabel: "फ़ोकस मोड (शांत पठन)",
+      zenExit: "फ़ोकस मोड बंद करें",
+      resetReader: "डिफ़ॉल्ट रीसेट",
+      studyNotesToggle: "अध्ययन नोट्स",
+      jumpGridToggle: "नाम पर जाएँ (1 से 99)",
       items: {
         home: "मुख्य पृष्ठ",
         salah: "नमाज़ व हदीस",
@@ -141,11 +217,29 @@
   if (!SHELL_I18N[lang]) lang = "en";
   let showArabic = loadJSON(STORAGE_KEYS.arabic, true);
   let theme = loadJSON(STORAGE_KEYS.theme, "light");
+  if (!VALID_THEMES.includes(theme)) theme = "light";
+
+  const DEFAULT_READER = {
+    arabicSize: 24,
+    textScale: "normal",
+    spacing: "normal",
+    zen: false
+  };
+  let readerPrefs = { ...DEFAULT_READER, ...(loadJSON(STORAGE_KEYS.reader, {}) || {}) };
+  // Never start stuck in Zen mode across full page reloads
+  readerPrefs.zen = false;
 
   function applyTheme(next) {
+    if (!VALID_THEMES.includes(next)) next = "light";
     theme = next;
     document.documentElement.setAttribute("data-theme", theme);
     saveJSON(STORAGE_KEYS.theme, theme);
+    syncReaderPopoverUI();
+  }
+
+  function cycleTheme() {
+    const idx = VALID_THEMES.indexOf(theme);
+    applyTheme(VALID_THEMES[(idx + 1) % VALID_THEMES.length]);
   }
 
   function applyArabic(next, notify) {
@@ -157,6 +251,54 @@
     if (notify) {
       window.dispatchEvent(new CustomEvent("mizan:arabicchange", { detail: { showArabic } }));
     }
+  }
+
+  function applyReaderPrefs(save) {
+    const arPx = Math.min(34, Math.max(18, Number(readerPrefs.arabicSize) || 24));
+    readerPrefs.arabicSize = arPx;
+    document.documentElement.style.setProperty("--arabic-size", arPx + "px");
+
+    const scaleMap = { normal: "1", large: "1.09", xlarge: "1.18" };
+    const scale = scaleMap[readerPrefs.textScale] || "1";
+    document.documentElement.style.setProperty("--read-scale", scale);
+    document.documentElement.setAttribute("data-read-scale", readerPrefs.textScale || "normal");
+
+    const isRelaxed = readerPrefs.spacing === "relaxed";
+    document.body.classList.toggle("relaxed-reading", isRelaxed);
+
+    const isZen = Boolean(readerPrefs.zen);
+    document.body.classList.toggle("zen-mode", isZen);
+    const exitBtn = document.getElementById("exitZenBtn");
+    if (exitBtn) exitBtn.hidden = !isZen;
+
+    if (save) {
+      saveJSON(STORAGE_KEYS.reader, {
+        arabicSize: readerPrefs.arabicSize,
+        textScale: readerPrefs.textScale,
+        spacing: readerPrefs.spacing
+      });
+    }
+    syncReaderPopoverUI();
+  }
+
+  function syncReaderPopoverUI() {
+    const pop = document.getElementById("readerPopover");
+    if (!pop) return;
+    pop.querySelectorAll("[data-set-theme]").forEach((b) => {
+      b.classList.toggle("active", b.dataset.setTheme === theme);
+    });
+    pop.querySelectorAll("[data-set-scale]").forEach((b) => {
+      b.classList.toggle("active", b.dataset.setScale === readerPrefs.textScale);
+    });
+    pop.querySelectorAll("[data-set-spacing]").forEach((b) => {
+      b.classList.toggle("active", b.dataset.setSpacing === readerPrefs.spacing);
+    });
+    const slider = document.getElementById("readerArabicSlider");
+    const valEl = document.getElementById("readerArabicVal");
+    if (slider) slider.value = String(readerPrefs.arabicSize);
+    if (valEl) valEl.textContent = readerPrefs.arabicSize + "px";
+    const zenToggle = document.getElementById("readerZenToggle");
+    if (zenToggle) zenToggle.checked = Boolean(readerPrefs.zen);
   }
 
   function openMobileDrawer() {
@@ -171,6 +313,13 @@
     if (!backdrop) return;
     backdrop.hidden = true;
     document.body.classList.remove("nav-drawer-open");
+  }
+
+  function closeReaderPopover() {
+    const pop = document.getElementById("readerPopover");
+    const btn = document.getElementById("readerPrefsBtn");
+    if (pop) pop.hidden = true;
+    if (btn) btn.setAttribute("aria-expanded", "false");
   }
 
   function renderShell() {
@@ -223,7 +372,13 @@
             </div>`
           : "";
 
+      const progressBarHTML =
+        currentPage !== "index.html"
+          ? `<div class="read-progress-track" aria-hidden="true"><div class="read-progress-bar" id="readProgressBar"></div></div>`
+          : "";
+
       headerMount.innerHTML = `
+        ${progressBarHTML}
         <header class="site-header">
           <div class="container header-inner">
             <a href="index.html" class="brand">
@@ -245,11 +400,56 @@
                   <option value="hi" ${lang === "hi" ? "selected" : ""}>हिन्दी</option>
                 </select>
               </div>
+              <div class="reader-pop-anchor">
+                <button class="icon-btn reader-aa-btn" id="readerPrefsBtn" type="button" title="${pack.readerTitle}" aria-label="${pack.readerTitle}" aria-expanded="false" aria-controls="readerPopover">
+                  <span class="aa-chip">Aa</span>
+                </button>
+                <div class="reader-popover" id="readerPopover" role="dialog" aria-label="${pack.readerTitle}" hidden>
+                  <div class="rp-head">
+                    <strong>${pack.readerTitle}</strong>
+                    <button type="button" class="rp-reset-btn" id="resetReaderBtn">${pack.resetReader}</button>
+                  </div>
+                  <div class="rp-group">
+                    <span class="rp-label">${pack.themeLabel}</span>
+                    <div class="rp-seg">
+                      <button type="button" class="rp-seg-btn" data-set-theme="light">${pack.themeLight}</button>
+                      <button type="button" class="rp-seg-btn" data-set-theme="sepia">${pack.themeSepia}</button>
+                      <button type="button" class="rp-seg-btn" data-set-theme="dark">${pack.themeDark}</button>
+                    </div>
+                  </div>
+                  <div class="rp-group">
+                    <div class="rp-label-row">
+                      <span class="rp-label">${pack.arabicSizeLabel}</span>
+                      <span class="rp-val" id="readerArabicVal">${readerPrefs.arabicSize}px</span>
+                    </div>
+                    <input type="range" id="readerArabicSlider" min="18" max="34" step="1" value="${readerPrefs.arabicSize}" />
+                  </div>
+                  <div class="rp-group">
+                    <span class="rp-label">${pack.textSizeLabel}</span>
+                    <div class="rp-seg">
+                      <button type="button" class="rp-seg-btn" data-set-scale="normal">${pack.sizeNormal}</button>
+                      <button type="button" class="rp-seg-btn" data-set-scale="large">${pack.sizeLarge}</button>
+                      <button type="button" class="rp-seg-btn" data-set-scale="xlarge">${pack.sizeXLarge}</button>
+                    </div>
+                  </div>
+                  <div class="rp-group">
+                    <span class="rp-label">${pack.spacingLabel}</span>
+                    <div class="rp-seg rp-seg-2">
+                      <button type="button" class="rp-seg-btn" data-set-spacing="normal">${pack.spaceNormal}</button>
+                      <button type="button" class="rp-seg-btn" data-set-spacing="relaxed">${pack.spaceRelaxed}</button>
+                    </div>
+                  </div>
+                  <label class="rp-zen-row">
+                    <span>${pack.zenLabel}</span>
+                    <input type="checkbox" id="readerZenToggle" ${readerPrefs.zen ? "checked" : ""} />
+                  </label>
+                </div>
+              </div>
               <button class="icon-btn" id="toggleArabicBtn" type="button" title="Toggle Arabic text" aria-label="Toggle Arabic text" aria-pressed="${showArabic}">
                 <span class="arabic-chip">ع</span>
               </button>
               ${bookmarksBtnHTML}
-              <button class="icon-btn" id="themeToggleBtn" type="button" title="Switch light or dark theme" aria-label="Switch light or dark theme">
+              <button class="icon-btn" id="themeToggleBtn" type="button" title="Switch theme (Light / Sepia / Dark)" aria-label="Switch theme">
                 <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <circle cx="12" cy="12" r="5"></circle>
                   <line x1="12" y1="1" x2="12" y2="3"></line>
@@ -260,6 +460,10 @@
                   <line x1="21" y1="12" x2="23" y2="12"></line>
                   <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
                   <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                </svg>
+                <svg class="sepia-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                  <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
                 </svg>
                 <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
@@ -284,6 +488,10 @@
 
         ${mobileSubBarHTML}
 
+        <button class="exit-zen-pill" id="exitZenBtn" type="button" ${readerPrefs.zen ? "" : "hidden"}>
+          <span>✕ ${pack.zenExit}</span>
+        </button>
+
         <div class="mobile-nav-backdrop" id="mobileNavBackdrop" hidden>
           <aside class="mobile-nav-drawer" role="dialog" aria-modal="true" aria-label="${pack.drawerTitle}">
             <div class="mobile-nav-head">
@@ -304,16 +512,80 @@
         lang = e.target.value;
         saveJSON(STORAGE_KEYS.lang, lang);
         renderShell();
+        applyReaderPrefs(false);
+        updateCollapseLabels();
         window.dispatchEvent(new CustomEvent("mizan:langchange", { detail: { lang } }));
       });
 
-      document.getElementById("themeToggleBtn").addEventListener("click", () => {
-        applyTheme(theme === "dark" ? "light" : "dark");
-      });
+      document.getElementById("themeToggleBtn").addEventListener("click", cycleTheme);
 
       document.getElementById("toggleArabicBtn").addEventListener("click", () => {
         applyArabic(!showArabic, true);
       });
+
+      const readerBtn = document.getElementById("readerPrefsBtn");
+      const readerPop = document.getElementById("readerPopover");
+      if (readerBtn && readerPop) {
+        readerBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const willOpen = readerPop.hidden;
+          readerPop.hidden = !willOpen;
+          readerBtn.setAttribute("aria-expanded", String(willOpen));
+          if (willOpen) syncReaderPopoverUI();
+        });
+
+        readerPop.querySelectorAll("[data-set-theme]").forEach((btn) => {
+          btn.addEventListener("click", () => applyTheme(btn.dataset.setTheme));
+        });
+
+        readerPop.querySelectorAll("[data-set-scale]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            readerPrefs.textScale = btn.dataset.setScale;
+            applyReaderPrefs(true);
+          });
+        });
+
+        readerPop.querySelectorAll("[data-set-spacing]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            readerPrefs.spacing = btn.dataset.setSpacing;
+            applyReaderPrefs(true);
+          });
+        });
+
+        const arSlider = document.getElementById("readerArabicSlider");
+        if (arSlider) {
+          arSlider.addEventListener("input", () => {
+            readerPrefs.arabicSize = Number(arSlider.value);
+            applyReaderPrefs(true);
+          });
+        }
+
+        const zenToggle = document.getElementById("readerZenToggle");
+        if (zenToggle) {
+          zenToggle.addEventListener("change", () => {
+            readerPrefs.zen = zenToggle.checked;
+            applyReaderPrefs(false);
+            if (readerPrefs.zen) closeReaderPopover();
+          });
+        }
+
+        const resetBtn = document.getElementById("resetReaderBtn");
+        if (resetBtn) {
+          resetBtn.addEventListener("click", () => {
+            readerPrefs = { ...DEFAULT_READER };
+            applyTheme("light");
+            applyReaderPrefs(true);
+          });
+        }
+      }
+
+      const exitZenBtn = document.getElementById("exitZenBtn");
+      if (exitZenBtn) {
+        exitZenBtn.addEventListener("click", () => {
+          readerPrefs.zen = false;
+          applyReaderPrefs(false);
+        });
+      }
 
       const bmBtn = document.getElementById("bookmarksBtn");
       if (bmBtn) {
@@ -337,6 +609,8 @@
           if (e.target === backdrop) closeMobileDrawer();
         });
       }
+
+      syncReaderPopoverUI();
     }
 
     const footerMount = document.getElementById("sharedFooterMount");
@@ -377,6 +651,126 @@
     }
   }
 
+  function wrapCalmCollapsibles() {
+    const pack = SHELL_I18N[lang] || SHELL_I18N.en;
+
+    // Wrap .notes ("How to use this collection") into a sleek collapsible <details> so reading starts calmer
+    const notesBox = document.querySelector(".lib-hero .notes");
+    if (notesBox && !notesBox.closest("details.calm-collapse")) {
+      const heading = notesBox.querySelector("h2");
+      const labelText = heading ? heading.textContent.trim() : pack.studyNotesToggle;
+      if (heading) heading.remove();
+      const details = document.createElement("details");
+      details.className = "calm-collapse calm-notes-collapse";
+      details.dataset.calmType = "notes";
+      const summary = document.createElement("summary");
+      summary.textContent = labelText;
+      details.appendChild(summary);
+      notesBox.parentNode.insertBefore(details, notesBox);
+      details.appendChild(notesBox);
+    }
+
+    // Wrap large 1-99 jump index grid on 99-names-of-allah.html
+    const indexBox = document.querySelector(".lib-wrap > .index");
+    if (indexBox && !indexBox.closest("details.calm-collapse")) {
+      const lbl = indexBox.querySelector(".idx-label");
+      const details = document.createElement("details");
+      details.className = "calm-collapse calm-index-collapse";
+      details.dataset.calmType = "index";
+      const summary = document.createElement("summary");
+      summary.textContent = pack.jumpGridToggle;
+      if (lbl) lbl.style.display = "none";
+      details.appendChild(summary);
+      indexBox.parentNode.insertBefore(details, indexBox);
+      details.appendChild(indexBox);
+    }
+  }
+
+  function updateCollapseLabels() {
+    const pack = SHELL_I18N[lang] || SHELL_I18N.en;
+    const idxSum = document.querySelector('details.calm-collapse[data-calm-type="index"] > summary');
+    if (idxSum) idxSum.textContent = pack.jumpGridToggle;
+  }
+
+  function wireContinueReadingMemory() {
+    if (currentPage === "index.html") return;
+    const navMeta = NAV_ITEMS.find((n) => n.href === currentPage);
+    const collectionKey = navMeta ? navMeta.key : "salah";
+
+    function saveProgress(href, label) {
+      saveJSON(STORAGE_KEYS.lastRead, {
+        page: currentPage,
+        collectionKey,
+        href,
+        label,
+        ts: Date.now()
+      });
+    }
+
+    // Save initial page visit cleanly
+    const pageH1 = document.querySelector("h1")?.textContent.trim() || currentPage;
+    const existing = loadJSON(STORAGE_KEYS.lastRead, null);
+    if (!existing || existing.page !== currentPage) {
+      saveProgress(currentPage + (window.location.search || "") + (window.location.hash || ""), pageH1);
+    }
+
+    // Update when user clicks an internal anchor chip/TOC link
+    document.addEventListener("click", (e) => {
+      const link = e.target.closest('a[href^="#"]');
+      if (link) {
+        const hash = link.getAttribute("href");
+        const target = hash.length > 1 ? document.querySelector(hash) : null;
+        if (target) {
+          const title =
+            target.querySelector("h3, h2, .n-translit")?.textContent.replace(/\s+/g, " ").trim() ||
+            link.textContent.replace(/\s+/g, " ").trim();
+          saveProgress(currentPage + hash, title.slice(0, 64));
+        }
+      }
+      const waktBtn = e.target.closest("[data-wakt-id]");
+      if (waktBtn && currentPage === "salah.html") {
+        const wId = waktBtn.dataset.waktId;
+        const wName = waktBtn.querySelector(".wakt-tab-name")?.textContent.trim() || wId;
+        saveProgress("salah.html?wakt=" + encodeURIComponent(wId), wName);
+      }
+      const extraBtn = e.target.closest("[data-extra-id]");
+      if (extraBtn && currentPage === "salah.html") {
+        const eId = extraBtn.dataset.extraId;
+        const eName = extraBtn.querySelector(".extra-item-title")?.textContent.trim() || eId;
+        saveProgress("salah.html?extra=" + encodeURIComponent(eId), eName);
+      }
+    });
+
+    // Gently track scroll position on library pages so returning resumes the exact card
+    const trackables = Array.from(document.querySelectorAll("article.card[id], article.dua[id], article.name[id]"));
+    if (trackables.length) {
+      let scrollTimer = null;
+      window.addEventListener(
+        "scroll",
+        () => {
+          if (scrollTimer) return;
+          scrollTimer = setTimeout(() => {
+            scrollTimer = null;
+            if (window.scrollY < 260) return;
+            let best = null;
+            for (const el of trackables) {
+              if (el.classList.contains("hidden")) continue;
+              const rect = el.getBoundingClientRect();
+              if (rect.top <= 180) best = el;
+              else break;
+            }
+            if (best) {
+              const title =
+                best.querySelector("h3, .n-translit")?.textContent.replace(/\s+/g, " ").trim() || best.id;
+              saveProgress(currentPage + "#" + best.id, title.slice(0, 64));
+            }
+          }, 450);
+        },
+        { passive: true }
+      );
+    }
+  }
+
   function wirePageFeatures() {
     // Auto-populate 99 Names quick jump grid if present
     const indexGrid = document.getElementById("indexGrid");
@@ -389,6 +783,9 @@
         indexGrid.appendChild(a);
       }
     }
+
+    wrapCalmCollapsibles();
+    wireContinueReadingMemory();
 
     // Live filter for article.card / article.dua / article.name
     const input = document.getElementById("searchInput");
@@ -422,27 +819,77 @@
       });
     }
 
-    // Escape closes mobile drawer
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") closeMobileDrawer();
+    // Close popover / drawer / Zen mode on Escape or outside click
+    document.addEventListener("click", (e) => {
+      if (!e.target.closest(".reader-pop-anchor")) {
+        closeReaderPopover();
+      }
     });
 
-    // Back-to-top button
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        closeMobileDrawer();
+        closeReaderPopover();
+        if (readerPrefs.zen) {
+          readerPrefs.zen = false;
+          applyReaderPrefs(false);
+        }
+      }
+    });
+
+    // Scroll listener: thin gold reading progress bar + Back-to-top button
     const bt = document.getElementById("backTop");
     if (bt) {
-      window.addEventListener("scroll", () => {
-        bt.classList.toggle("show", window.scrollY > 500);
-      });
       bt.addEventListener("click", () => {
         window.scrollTo({ top: 0, behavior: "smooth" });
       });
     }
+
+    let rafPending = false;
+    function updateScrollUI() {
+      rafPending = false;
+      const bar = document.getElementById("readProgressBar");
+      if (bar) {
+        const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        const pct = Math.min(100, Math.max(0, (window.scrollY / maxScroll) * 100));
+        bar.style.width = pct.toFixed(2) + "%";
+      }
+      if (bt) {
+        bt.classList.toggle("show", window.scrollY > 500);
+      }
+    }
+
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (!rafPending) {
+          rafPending = true;
+          if (typeof window.requestAnimationFrame === "function") {
+            window.requestAnimationFrame(updateScrollUI);
+          } else {
+            updateScrollUI();
+          }
+        }
+      },
+      { passive: true }
+    );
+    updateScrollUI();
   }
 
-  document.addEventListener("DOMContentLoaded", () => {
+  let shellBooted = false;
+  function bootShell() {
+    if (shellBooted) return;
+    shellBooted = true;
     applyTheme(theme);
     applyArabic(showArabic, false);
     renderShell();
+    applyReaderPrefs(false);
     wirePageFeatures();
-  });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", bootShell);
+  } else {
+    bootShell();
+  }
 })();
