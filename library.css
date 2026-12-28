@@ -380,11 +380,11 @@ article.name {
   scroll-margin-top: 132px;
 }
 
-/* Calm Collapsible Study Notes & 1-99 Jump Index */
+/* Calm Collapsible Study Notes & 1-99 Jump Index (Centered cleanly under search bar) */
 details.calm-collapse {
-  margin: 1.25rem auto 0;
+  margin: 1.15rem auto 0;
   max-width: 780px;
-  text-align: start;
+  text-align: center;
 }
 
 details.calm-collapse > summary {
@@ -500,7 +500,7 @@ article.dua h3 {
   font-family: "Amiri", serif;
   color: var(--gold);
   font-size: 1.32rem;
-  margin-inline-start: 0.55rem;
+  margin-inline-start: 0.72rem;
   font-weight: 400;
 }
 
@@ -1195,7 +1195,8 @@ article.name .reflection {
   border-radius: 999px;
 }
 
-.qe-view-btn {
+.qe-view-btn,
+.qe-scope-btn {
   border: none;
   background: transparent;
   color: var(--text-muted);
@@ -1208,10 +1209,73 @@ article.name .reflection {
   transition: all 0.15s ease;
 }
 
-.qe-view-btn.active {
+.qe-view-btn.active,
+.qe-scope-btn.active {
   background: var(--surface);
   color: var(--emerald);
   box-shadow: var(--shadow-sm);
+}
+
+/* One Surah at a Time Navigation Bar */
+.qe-single-surah-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin: 1.5rem 0 0.75rem;
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  border: 1px solid var(--gold-border);
+  box-shadow: var(--shadow-sm);
+  scroll-margin-top: 110px;
+}
+
+.qe-single-surah-bar[hidden] {
+  display: none;
+}
+
+.qe-surah-picker,
+.qe-sa-jump {
+  height: 38px;
+  padding: 0 0.85rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.qe-nav-btn {
+  border: 1px solid var(--border-strong);
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 0.45rem 0.95rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.qe-nav-btn:hover:not(:disabled) {
+  border-color: var(--emerald);
+  color: var(--emerald);
+  background: var(--emerald-soft);
+}
+
+.qe-nav-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+article.surah.scope-hidden {
+  display: none !important;
 }
 
 .qe-reciter-select {
@@ -1298,25 +1362,45 @@ article.name .reflection {
   white-space: nowrap;
 }
 
+/* Serene, Box-Free Editorial Verse-by-Verse Layout */
 .qe-vbv-list {
   display: grid;
-  gap: 0.85rem;
-  margin-top: 0.9rem;
+  gap: 0;
+  margin-top: 1rem;
+  border-top: 1px solid var(--border);
 }
 
 .qe-vbv-row {
-  padding: 0.95rem 1.05rem;
-  border-radius: 12px;
-  background: var(--bg);
-  border: 1px solid var(--border);
+  padding: 1.35rem 0.4rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--border) 72%, transparent);
   display: grid;
-  gap: 0.55rem;
+  gap: 0.65rem;
+}
+
+.qe-vbv-row:last-child {
+  border-bottom: none;
+}
+
+.qe-vbv-meta {
+  display: flex;
+  justify-content: flex-start;
+}
+
+.qe-vbv-badge {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--gold);
+  background: var(--gold-soft);
+  border: 1px solid var(--gold-border);
+  padding: 0.12rem 0.55rem;
+  border-radius: 999px;
 }
 
 .qe-vbv-ar {
   font-family: "Amiri", "Traditional Arabic", serif;
-  font-size: var(--arabic-size, 24px);
-  line-height: 2.15;
+  font-size: var(--arabic-size, 25px) !important;
+  line-height: 2.25;
   color: var(--text);
   direction: rtl;
   text-align: right;
@@ -1327,31 +1411,115 @@ article.name .reflection {
 }
 
 .qe-vbv-tr {
-  font-size: 0.95rem;
-  line-height: 1.78;
-  color: var(--text-muted);
+  font-size: 0.98rem;
+  line-height: 1.85;
+  color: var(--text);
+  max-width: 70ch;
 }
 
 .qe-vbv-tr[dir="rtl"] {
   font-family: "Noto Naskh Arabic", "Amiri", serif;
-  font-size: 1.06rem;
-  line-height: 2.02;
+  font-size: 1.1rem;
+  line-height: 2.08;
   text-align: right;
+  margin-inline-start: auto;
 }
 
 .qe-vbv-fn {
   font-size: 0.82rem;
-  color: var(--text-subtle);
-  padding-inline-start: 0.75rem;
+  color: var(--text-muted);
+  padding-inline-start: 0.85rem;
   border-inline-start: 2px solid var(--gold);
-  line-height: 1.62;
+  line-height: 1.65;
+  max-width: 68ch;
 }
 
 .qe-vbv-fn[dir="rtl"] {
   font-family: "Noto Naskh Arabic", "Amiri", serif;
-  font-size: 0.92rem;
-  line-height: 1.9;
+  font-size: 0.94rem;
+  line-height: 1.92;
   text-align: right;
+  margin-inline-start: auto;
+}
+
+/* Serene One-Ayah-at-a-Time Meditation Stage */
+.qe-single-ayah-stage {
+  margin-top: 1.1rem;
+  padding: 2rem 1.4rem 1.5rem;
+  border-radius: var(--radius-md);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  text-align: center;
+  display: grid;
+  gap: 1.05rem;
+  justify-items: center;
+}
+
+.qe-sa-counter {
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--gold);
+}
+
+.qe-sa-ar {
+  font-family: "Amiri", "Traditional Arabic", serif;
+  font-size: calc(var(--arabic-size, 25px) * 1.18) !important;
+  line-height: 2.3;
+  color: var(--text);
+  direction: rtl;
+  text-align: center !important;
+  max-width: 28ch;
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+.qe-sa-ornament {
+  color: var(--gold);
+  font-size: 0.85rem;
+  letter-spacing: 0.3em;
+  opacity: 0.8;
+}
+
+.qe-sa-tr {
+  font-size: 1.08rem;
+  line-height: 1.85;
+  color: var(--text);
+  max-width: 58ch;
+}
+
+.qe-sa-tr[dir="rtl"] {
+  font-family: "Noto Naskh Arabic", "Amiri", serif;
+  font-size: 1.2rem;
+  line-height: 2.1;
+}
+
+.qe-sa-fn {
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-inline-start: 3px solid var(--gold);
+  border-radius: 10px;
+  padding: 0.7rem 0.95rem;
+  max-width: 60ch;
+  text-align: start;
+  line-height: 1.65;
+}
+
+.qe-sa-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  margin-top: 0.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+  width: 100%;
 }
 
 /* Hifz Memorization Mode (Juz 'Amma & 99 Names of Allah) */
@@ -1507,8 +1675,10 @@ article.name.is-memorized {
 
 /* Soft Blur & Tap-to-Reveal in Hifz / Quiz Modes */
 body.juz-hifz-mode[data-hifz-blur="translation"] .qe-vbv-tr,
+body.juz-hifz-mode[data-hifz-blur="translation"] .qe-sa-tr,
 body.juz-hifz-mode[data-hifz-blur="translation"] .translation,
 body.juz-hifz-mode[data-hifz-blur="arabic"] .qe-vbv-ar,
+body.juz-hifz-mode[data-hifz-blur="arabic"] .qe-sa-ar,
 body.juz-hifz-mode[data-hifz-blur="arabic"] .arabic.surah-text {
   filter: blur(7px);
   cursor: pointer;

@@ -44,9 +44,14 @@
         <button type="button" class="qe-lang-btn" data-lang="ur" aria-pressed="false">اردو</button>
         <button type="button" class="qe-lang-btn" data-lang="hi" aria-pressed="false">हिन्दी</button>
       </div>
-      <div class="qe-view-pills" role="group" aria-label="Reading layout">
-        <button type="button" class="qe-view-btn active" data-view-mode="mushaf" aria-pressed="true" id="qeModeMushafBtn">Mushaf</button>
-        <button type="button" class="qe-view-btn" data-view-mode="vbv" aria-pressed="false" id="qeModeVbvBtn">Verse-by-Verse</button>
+      <div class="qe-view-pills" role="group" aria-label="Surah browsing mode">
+        <button type="button" class="qe-scope-btn active" data-scope="all" aria-pressed="true" id="qeScopeAllBtn">All Surahs</button>
+        <button type="button" class="qe-scope-btn" data-scope="single" aria-pressed="false" id="qeScopeSingleBtn">One Surah</button>
+      </div>
+      <div class="qe-view-pills" role="group" aria-label="Ayah reading layout">
+        <button type="button" class="qe-view-btn active" data-view-mode="mushaf" aria-pressed="true" id="qeModeMushafBtn">Full Surah</button>
+        <button type="button" class="qe-view-btn" data-view-mode="vbv" aria-pressed="false" id="qeModeVbvBtn">Verse List</button>
+        <button type="button" class="qe-view-btn" data-view-mode="single" aria-pressed="false" id="qeModeSingleBtn">One Ayah</button>
       </div>
       <select id="qeReciterSelect" class="qe-reciter-select" aria-label="Select Qur'an reciter">
         <option value="alafasy">Reciter: Mishary Alafasy</option>

@@ -52,6 +52,12 @@
       spaceRelaxed: "Relaxed",
       zenLabel: "Focus Mode (distraction-free)",
       zenExit: "Exit Focus Mode",
+      juzSectionLabel: "Juz 'Amma Reading Mode",
+      surahScopeAll: "All 37 Surahs",
+      surahScopeOne: "One Surah",
+      ayahModeFull: "Full Surah",
+      ayahModeList: "Verse List",
+      ayahModeOne: "One Ayah",
       backupLabel: "Your Progress Backup",
       exportBtn: "Export JSON",
       importBtn: "Import JSON",
@@ -102,6 +108,12 @@
       spaceRelaxed: "আরামদায়ক",
       zenLabel: "ফোকাস মোড (নিরিবিলি পাঠ)",
       zenExit: "ফোকাস মোড বন্ধ করুন",
+      juzSectionLabel: "জুয আম্মা পাঠের ধরন",
+      surahScopeAll: "সব ৩৭ সূরা",
+      surahScopeOne: "একটি সূরা",
+      ayahModeFull: "পূর্ণ সূরা",
+      ayahModeList: "আয়াত তালিকা",
+      ayahModeOne: "এক আয়াত",
       backupLabel: "অগ্রগতির ব্যাকআপ",
       exportBtn: "এক্সপোর্ট",
       importBtn: "ইমপোর্ট",
@@ -152,6 +164,12 @@
       spaceRelaxed: "کشادہ",
       zenLabel: "فوکس موڈ (پُرسکون مطالعہ)",
       zenExit: "فوکس موڈ بند کریں",
+      juzSectionLabel: "جزء عمّ مطالعہ کا انداز",
+      surahScopeAll: "تمام 37 سورتیں",
+      surahScopeOne: "ایک سورت",
+      ayahModeFull: "مکمل سورت",
+      ayahModeList: "آیت بہ آیت",
+      ayahModeOne: "ایک آیت",
       backupLabel: "محفوظ ڈیٹا بیک اپ",
       exportBtn: "ایکسپورٹ",
       importBtn: "امپورٹ",
@@ -202,6 +220,12 @@
       spaceRelaxed: "आरामदायक",
       zenLabel: "फ़ोकस मोड (शांत पठन)",
       zenExit: "फ़ोकस मोड बंद करें",
+      juzSectionLabel: "जुज़ अम्मा पठन शैली",
+      surahScopeAll: "सभी 37 सूरतें",
+      surahScopeOne: "एक सूरह",
+      ayahModeFull: "पूर्ण सूरह",
+      ayahModeList: "आयत सूची",
+      ayahModeOne: "एक आयत",
       backupLabel: "प्रगति बैकअप",
       exportBtn: "एक्सपोर्ट",
       importBtn: "इम्पोर्ट",
@@ -277,7 +301,7 @@
   }
 
   function applyReaderPrefs(save) {
-    const arPx = Math.min(40, Math.max(18, Number(readerPrefs.arabicSize) || 25));
+    const arPx = Math.min(44, Math.max(18, Number(readerPrefs.arabicSize) || 25));
     readerPrefs.arabicSize = arPx;
     document.documentElement.style.setProperty("--arabic-size", arPx + "px");
 
@@ -322,6 +346,17 @@
     if (valEl) valEl.textContent = readerPrefs.arabicSize + "px";
     const zenToggle = document.getElementById("readerZenToggle");
     if (zenToggle) zenToggle.checked = Boolean(readerPrefs.zen);
+
+    if (currentPage === "juz-amma.html") {
+      const sScope = loadJSON("mizan_juz_surah_scope", "all");
+      const aMode = loadJSON("mizan_juz_view_mode", "mushaf");
+      pop.querySelectorAll("[data-juz-scope]").forEach((b) => {
+        b.classList.toggle("active", b.dataset.juzScope === sScope);
+      });
+      pop.querySelectorAll("[data-juz-ayah-mode]").forEach((b) => {
+        b.classList.toggle("active", b.dataset.juzAyahMode === aMode);
+      });
+    }
   }
 
   function exportUserBackup() {
@@ -388,8 +423,10 @@
   function closeReaderPopover() {
     const pop = document.getElementById("readerPopover");
     const btn = document.getElementById("readerPrefsBtn");
+    const fab = document.getElementById("floatingAaBtn");
     if (pop) pop.hidden = true;
     if (btn) btn.setAttribute("aria-expanded", "false");
+    if (fab) fab.setAttribute("aria-expanded", "false");
   }
 
   function renderEnglishOnlyNotice() {
@@ -477,6 +514,24 @@
           ? `<div class="read-progress-track" aria-hidden="true"><div class="read-progress-bar" id="readProgressBar"></div></div>`
           : "";
 
+      const juzControlsHTML =
+        currentPage === "juz-amma.html"
+          ? `
+            <div class="rp-group rp-juz-group">
+              <span class="rp-label">${pack.juzSectionLabel}</span>
+              <div class="rp-seg rp-seg-2">
+                <button type="button" class="rp-seg-btn" data-juz-scope="all">${pack.surahScopeAll}</button>
+                <button type="button" class="rp-seg-btn" data-juz-scope="single">${pack.surahScopeOne}</button>
+              </div>
+              <div class="rp-seg">
+                <button type="button" class="rp-seg-btn" data-juz-ayah-mode="mushaf">${pack.ayahModeFull}</button>
+                <button type="button" class="rp-seg-btn" data-juz-ayah-mode="vbv">${pack.ayahModeList}</button>
+                <button type="button" class="rp-seg-btn" data-juz-ayah-mode="single">${pack.ayahModeOne}</button>
+              </div>
+            </div>
+          `
+          : "";
+
       headerMount.innerHTML = `
         <a class="skip-link" href="${skipTarget}">${pack.skipMain}</a>
         ${progressBarHTML}
@@ -522,60 +577,9 @@
                   <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
                 </svg>
               </button>
-              <div class="reader-pop-anchor">
-                <button class="reader-aa-pill" id="readerPrefsBtn" type="button" title="${pack.readerTitle}" aria-label="${pack.readerTitle}" aria-expanded="false" aria-controls="readerPopover">
-                  <span class="aa-chip">Aa</span>
-                </button>
-                <div class="reader-popover" id="readerPopover" role="dialog" aria-label="${pack.readerTitle}" hidden>
-                  <div class="rp-head">
-                    <strong>${pack.readerTitle}</strong>
-                    <button type="button" class="rp-reset-btn" id="resetReaderBtn">${pack.resetReader}</button>
-                  </div>
-                  <div class="rp-group">
-                    <span class="rp-label">${pack.themeLabel}</span>
-                    <div class="rp-seg">
-                      <button type="button" class="rp-seg-btn" data-set-theme="light">${pack.themeLight}</button>
-                      <button type="button" class="rp-seg-btn" data-set-theme="sepia">${pack.themeSepia}</button>
-                      <button type="button" class="rp-seg-btn" data-set-theme="dark">${pack.themeDark}</button>
-                    </div>
-                  </div>
-                  <div class="rp-group">
-                    <div class="rp-label-row">
-                      <span class="rp-label">${pack.arabicSizeLabel}</span>
-                      <span class="rp-val" id="readerArabicVal">${readerPrefs.arabicSize}px</span>
-                    </div>
-                    <input type="range" id="readerArabicSlider" min="18" max="40" step="1" value="${readerPrefs.arabicSize}" />
-                  </div>
-                  <div class="rp-group">
-                    <span class="rp-label">${pack.textSizeLabel}</span>
-                    <div class="rp-seg">
-                      <button type="button" class="rp-seg-btn" data-set-scale="normal">${pack.sizeNormal}</button>
-                      <button type="button" class="rp-seg-btn" data-set-scale="large">${pack.sizeLarge}</button>
-                      <button type="button" class="rp-seg-btn" data-set-scale="xlarge">${pack.sizeXLarge}</button>
-                    </div>
-                  </div>
-                  <div class="rp-group">
-                    <span class="rp-label">${pack.spacingLabel}</span>
-                    <div class="rp-seg rp-seg-2">
-                      <button type="button" class="rp-seg-btn" data-set-spacing="normal">${pack.spaceNormal}</button>
-                      <button type="button" class="rp-seg-btn" data-set-spacing="relaxed">${pack.spaceRelaxed}</button>
-                    </div>
-                  </div>
-                  <label class="rp-zen-row">
-                    <span>${pack.zenLabel}</span>
-                    <input type="checkbox" id="readerZenToggle" ${readerPrefs.zen ? "checked" : ""} />
-                  </label>
-                  <div class="rp-group rp-backup-group">
-                    <span class="rp-label">${pack.backupLabel}</span>
-                    <div class="rp-seg rp-seg-2">
-                      <button type="button" class="rp-seg-btn" id="exportBackupBtn">${pack.exportBtn}</button>
-                      <button type="button" class="rp-seg-btn" id="importBackupBtn">${pack.importBtn}</button>
-                    </div>
-                    <input type="file" id="importBackupInput" accept="application/json,.json" hidden />
-                    <span class="rp-backup-status" id="rpBackupStatus"></span>
-                  </div>
-                </div>
-              </div>
+              <button class="reader-aa-pill" id="readerPrefsBtn" type="button" title="${pack.readerTitle}" aria-label="${pack.readerTitle}" aria-expanded="false" aria-controls="readerPopover">
+                <span class="aa-chip">Aa</span>
+              </button>
               <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" type="button" title="${pack.menuLabel}" aria-label="${pack.menuLabel}">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <line x1="3" y1="6" x2="21" y2="6"></line>
@@ -594,6 +598,66 @@
         </header>
 
         ${mobileSubBarHTML}
+
+        <!-- Always-Visible Floating Right-Side Aa Reading Control Dock -->
+        <div class="reader-fab-wrap reader-pop-anchor">
+          <button class="floating-aa-btn" id="floatingAaBtn" type="button" title="${pack.readerTitle}" aria-label="${pack.readerTitle}" aria-expanded="false" aria-controls="readerPopover">
+            <span class="aa-chip">Aa</span>
+          </button>
+          <div class="reader-popover reader-popover-fixed" id="readerPopover" role="dialog" aria-label="${pack.readerTitle}" hidden>
+            <div class="rp-head">
+              <strong>${pack.readerTitle}</strong>
+              <div class="rp-head-right">
+                <button type="button" class="rp-reset-btn" id="resetReaderBtn">${pack.resetReader}</button>
+                <button type="button" class="rp-close-btn" id="closeReaderPopBtn" aria-label="Close">&times;</button>
+              </div>
+            </div>
+            ${juzControlsHTML}
+            <div class="rp-group">
+              <div class="rp-label-row">
+                <span class="rp-label">${pack.arabicSizeLabel}</span>
+                <span class="rp-val" id="readerArabicVal">${readerPrefs.arabicSize}px</span>
+              </div>
+              <input type="range" id="readerArabicSlider" min="18" max="44" step="1" value="${readerPrefs.arabicSize}" />
+            </div>
+            <div class="rp-group">
+              <span class="rp-label">${pack.themeLabel}</span>
+              <div class="rp-seg">
+                <button type="button" class="rp-seg-btn" data-set-theme="light">${pack.themeLight}</button>
+                <button type="button" class="rp-seg-btn" data-set-theme="sepia">${pack.themeSepia}</button>
+                <button type="button" class="rp-seg-btn" data-set-theme="dark">${pack.themeDark}</button>
+              </div>
+            </div>
+            <div class="rp-group">
+              <span class="rp-label">${pack.textSizeLabel}</span>
+              <div class="rp-seg">
+                <button type="button" class="rp-seg-btn" data-set-scale="normal">${pack.sizeNormal}</button>
+                <button type="button" class="rp-seg-btn" data-set-scale="large">${pack.sizeLarge}</button>
+                <button type="button" class="rp-seg-btn" data-set-scale="xlarge">${pack.sizeXLarge}</button>
+              </div>
+            </div>
+            <div class="rp-group">
+              <span class="rp-label">${pack.spacingLabel}</span>
+              <div class="rp-seg rp-seg-2">
+                <button type="button" class="rp-seg-btn" data-set-spacing="normal">${pack.spaceNormal}</button>
+                <button type="button" class="rp-seg-btn" data-set-spacing="relaxed">${pack.spaceRelaxed}</button>
+              </div>
+            </div>
+            <label class="rp-zen-row">
+              <span>${pack.zenLabel}</span>
+              <input type="checkbox" id="readerZenToggle" ${readerPrefs.zen ? "checked" : ""} />
+            </label>
+            <div class="rp-group rp-backup-group">
+              <span class="rp-label">${pack.backupLabel}</span>
+              <div class="rp-seg rp-seg-2">
+                <button type="button" class="rp-seg-btn" id="exportBackupBtn">${pack.exportBtn}</button>
+                <button type="button" class="rp-seg-btn" id="importBackupBtn">${pack.importBtn}</button>
+              </div>
+              <input type="file" id="importBackupInput" accept="application/json,.json" hidden />
+              <span class="rp-backup-status" id="rpBackupStatus"></span>
+            </div>
+          </div>
+        </div>
 
         <button class="exit-zen-pill" id="exitZenBtn" type="button" ${readerPrefs.zen ? "" : "hidden"}>
           <span>✕ ${pack.zenExit}</span>
@@ -635,14 +699,38 @@
       document.getElementById("themeToggleBtn").addEventListener("click", cycleTheme);
 
       const readerBtn = document.getElementById("readerPrefsBtn");
+      const fabBtn = document.getElementById("floatingAaBtn");
       const readerPop = document.getElementById("readerPopover");
-      if (readerBtn && readerPop) {
-        readerBtn.addEventListener("click", (e) => {
-          e.stopPropagation();
-          const willOpen = readerPop.hidden;
-          readerPop.hidden = !willOpen;
-          readerBtn.setAttribute("aria-expanded", String(willOpen));
-          if (willOpen) syncReaderPopoverUI();
+
+      function toggleReaderPopover(e) {
+        if (e) e.stopPropagation();
+        if (!readerPop) return;
+        const willOpen = readerPop.hidden;
+        readerPop.hidden = !willOpen;
+        if (readerBtn) readerBtn.setAttribute("aria-expanded", String(willOpen));
+        if (fabBtn) fabBtn.setAttribute("aria-expanded", String(willOpen));
+        if (willOpen) syncReaderPopoverUI();
+      }
+
+      if (readerBtn) readerBtn.addEventListener("click", toggleReaderPopover);
+      if (fabBtn) fabBtn.addEventListener("click", toggleReaderPopover);
+
+      if (readerPop) {
+        const closePopBtn = document.getElementById("closeReaderPopBtn");
+        if (closePopBtn) closePopBtn.addEventListener("click", closeReaderPopover);
+
+        readerPop.querySelectorAll("[data-juz-scope]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            window.dispatchEvent(new CustomEvent("mizan:juzmode", { detail: { surahScope: btn.dataset.juzScope } }));
+            setTimeout(syncReaderPopoverUI, 0);
+          });
+        });
+
+        readerPop.querySelectorAll("[data-juz-ayah-mode]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            window.dispatchEvent(new CustomEvent("mizan:juzmode", { detail: { ayahMode: btn.dataset.juzAyahMode } }));
+            setTimeout(syncReaderPopoverUI, 0);
+          });
         });
 
         readerPop.querySelectorAll("[data-set-theme]").forEach((btn) => {
@@ -939,10 +1027,12 @@
     }
 
     document.addEventListener("click", (e) => {
-      if (!e.target.closest(".reader-pop-anchor")) {
+      if (!e.target.closest(".reader-pop-anchor") && !e.target.closest("#readerPrefsBtn")) {
         closeReaderPopover();
       }
     });
+
+    window.addEventListener("mizan:juzmodesync", syncReaderPopoverUI);
 
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {

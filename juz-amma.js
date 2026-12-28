@@ -2,7 +2,9 @@
   "use strict";
 
   const STORAGE_LANG = "mizan_salah_lang";
-  const STORAGE_VIEW = "mizan_juz_view_mode";
+  const STORAGE_VIEW = "mizan_juz_view_mode"; // mushaf | vbv | single
+  const STORAGE_SCOPE = "mizan_juz_surah_scope"; // all | single
+  const STORAGE_ACTIVE_SURAH = "mizan_juz_active_surah";
   const STORAGE_RECITER = "mizan_juz_reciter";
   const STORAGE_HIFZ = "mizan_hifz_surahs";
   const SUPPORTED_LANGS = ["en", "bn", "ur", "hi"];
@@ -29,8 +31,16 @@
       title: "Juz 'Amma",
       lede: "The thirtieth and final part of the Qur'an (Surahs 78 to 114) with full vocalized Arabic, official QuranEnc translations with complete footnotes in four languages, authentic tafsirs, calm audio recitation, key themes, and lessons.",
       searchPlaceholder: "Search a surah, verse, footnote, or theme...",
-      modeMushaf: "Mushaf",
-      modeVbv: "Verse-by-Verse",
+      scopeAll: "All Surahs",
+      scopeSingle: "One Surah",
+      modeMushaf: "Full Surah",
+      modeVbv: "Verse List",
+      modeSingle: "One Ayah",
+      prevSurah: "← Previous Surah",
+      nextSurah: "Next Surah →",
+      prevAyah: "← Prev Ayah",
+      nextAyah: "Next Ayah →",
+      ofLabel: "of",
       listenLabel: "Listen",
       pauseLabel: "Pause",
       audioErr: "Audio unavailable offline",
@@ -57,8 +67,16 @@
       title: "জুয আম্মা",
       lede: "পবিত্র কুরআনের ত্রিশতম পারা (সূরা আন-নাবা ৭৮ থেকে আন-নাস ১১৪): পূর্ণ আরবি পাঠ, QuranEnc-এর প্রামাণ্য বাংলা অনুবাদ, সম্পূর্ণ পাদটীকা, তাফসির আল-মুখতাসার এবং শান্ত তিলাওয়াতসহ।",
       searchPlaceholder: "সূরা, আয়াত, অনুবাদ বা তাফসির খুঁজুন...",
-      modeMushaf: "মুসহাফ",
-      modeVbv: "আয়াতভিত্তিক",
+      scopeAll: "সব সূরা",
+      scopeSingle: "একটি সূরা",
+      modeMushaf: "পূর্ণ সূরা",
+      modeVbv: "আয়াত তালিকা",
+      modeSingle: "এক আয়াত",
+      prevSurah: "← পূর্ববর্তী সূরা",
+      nextSurah: "পরবর্তী সূরা →",
+      prevAyah: "← পূর্ববর্তী আয়াত",
+      nextAyah: "পরবর্তী আয়াত →",
+      ofLabel: "/",
       listenLabel: "শুনুন",
       pauseLabel: "বিরতি",
       audioErr: "অফলাইনে অডিও চালু করা যায়নি",
@@ -85,8 +103,16 @@
       title: "جزء عمّ",
       lede: "قرآن مجید کا تیسواں اور آخری پارہ (سورۃ النبأ 78 تا سورۃ الناس 114): مکمل عربی متن، QuranEnc کا مستند اردو ترجمہ، مکمل حواشی، تفسیر السعدی اور پُرسکون تلاوت کے ساتھ۔",
       searchPlaceholder: "سورت، آیت، ترجمہ یا تفسیر تلاش کریں...",
-      modeMushaf: "مصحف",
+      scopeAll: "تمام سورتیں",
+      scopeSingle: "ایک سورت",
+      modeMushaf: "مکمل سورت",
       modeVbv: "آیت بہ آیت",
+      modeSingle: "ایک آیت",
+      prevSurah: "← پچھلی سورت",
+      nextSurah: "اگلی سورت →",
+      prevAyah: "← پچھلی آیت",
+      nextAyah: "اگلی آیت →",
+      ofLabel: "از",
       listenLabel: "سنیں",
       pauseLabel: "روکیں",
       audioErr: "آڈیو دستیاب نہیں",
@@ -113,8 +139,16 @@
       title: "जुज़ अम्मा",
       lede: "पवित्र क़ुरआन का तीसवाँ और अंतिम पारा (सूरह अन-नबा 78 से अन-नास 114): पूर्ण अरबी पाठ, QuranEnc का प्रामाणिक हिंदी अनुवाद, संपूर्ण फ़ुटनोट, तफ़सीर अल-मुख़्तसर और शांत तिलावत सहित।",
       searchPlaceholder: "सूरह, आयत, अनुवाद या तफ़सीर खोजें...",
-      modeMushaf: "मुसहफ़",
-      modeVbv: "आयत-दर-आयत",
+      scopeAll: "सभी सूरतें",
+      scopeSingle: "एक सूरह",
+      modeMushaf: "पूर्ण सूरह",
+      modeVbv: "आयत सूची",
+      modeSingle: "एक आयत",
+      prevSurah: "← पिछली सूरह",
+      nextSurah: "अगली सूरह →",
+      prevAyah: "← पिछली आयत",
+      nextAyah: "अगली आयत →",
+      ofLabel: "/",
       listenLabel: "सुनें",
       pauseLabel: "रोकें",
       audioErr: "ऑडियो उपलब्ध नहीं",
@@ -169,19 +203,48 @@
 
   let activeLang = loadStorage(STORAGE_LANG, "en");
   if (!SUPPORTED_LANGS.includes(activeLang)) activeLang = "en";
+
+  // Keep previous format as clean default: all surahs + full surah (mushaf)
   let viewMode = loadStorage(STORAGE_VIEW, "mushaf");
-  if (viewMode !== "mushaf" && viewMode !== "vbv") viewMode = "mushaf";
+  if (!["mushaf", "vbv", "single"].includes(viewMode)) viewMode = "mushaf";
+  let surahScope = loadStorage(STORAGE_SCOPE, "all");
+  if (surahScope !== "all" && surahScope !== "single") surahScope = "all";
+
+  let activeSurahNum = Number(loadStorage(STORAGE_ACTIVE_SURAH, 78)) || 78;
+  if (activeSurahNum < 78 || activeSurahNum > 114) activeSurahNum = 78;
+
+  // Check URL hash like #s112 on load
+  const hashMatch = (window.location.hash || "").match(/^#s(\d+)$/);
+  if (hashMatch) {
+    const n = Number(hashMatch[1]);
+    if (n >= 78 && n <= 114) activeSurahNum = n;
+  }
+
   let reciterKey = loadStorage(STORAGE_RECITER, "alafasy");
   if (!RECITERS[reciterKey]) reciterKey = "alafasy";
 
   let allTafsirExpanded = false;
   let hifzMode = false;
-  let hifzBlurTarget = "translation"; // translation | arabic
+  let hifzBlurTarget = "translation";
   let audioLoop = false;
   const memorizedSurahs = new Set(loadStorage(STORAGE_HIFZ, []));
   const openSurahTafsir = new Set();
+  const singleAyahIndex = {}; // surahNum -> 0-based ayah index
+  const surahNamesCache = {};
   const pendingLoads = {};
   const arabicAyatCache = {};
+
+  function escapeHTML(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function formatVerbatimHTML(str) {
+    return escapeHTML(str).replace(/\r?\n/g, "<br />");
+  }
 
   function updateHifzSummary() {
     const el = document.getElementById("qeHifzCount");
@@ -203,7 +266,7 @@
     }
   }
 
-  // Single shared audio player so only one surah plays at a time
+  // Shared audio player
   let audioEl = null;
   let playingSurah = null;
 
@@ -285,14 +348,125 @@
     refreshAudioButtons();
   }
 
-  function cacheArabicAyat() {
+  function cacheSurahMetadata() {
     for (let s = 78; s <= 114; s++) {
-      const arEl = document.querySelector(`#s${s} .arabic.surah-text`);
-      if (!arEl) continue;
-      arabicAyatCache[s] = arEl.innerHTML
-        .split(/<span class="vnum">[^<]+<\/span>/g)
-        .map((part) => part.replace(/<[^>]+>/g, "").trim())
-        .filter(Boolean);
+      const card = document.getElementById("s" + s);
+      if (!card) continue;
+      const arEl = card.querySelector(".arabic.surah-text");
+      if (arEl) {
+        arabicAyatCache[s] = arEl.innerHTML
+          .split(/<span class="vnum">[^<]+<\/span>/g)
+          .map((part) => part.replace(/<[^>]+>/g, "").trim())
+          .filter(Boolean);
+      }
+      const h3 = card.querySelector("h3");
+      if (h3) {
+        const clone = h3.cloneNode(true);
+        clone.querySelectorAll(".ar-name").forEach((n) => n.remove());
+        surahNamesCache[s] = clone.textContent.trim();
+      } else {
+        surahNamesCache[s] = "Surah " + s;
+      }
+    }
+  }
+
+  function ensureSingleSurahBar() {
+    let bar = document.getElementById("qeSingleSurahBar");
+    if (bar) return bar;
+    const toc = document.querySelector("nav.toc");
+    bar = document.createElement("div");
+    bar.id = "qeSingleSurahBar";
+    bar.className = "qe-single-surah-bar";
+    bar.hidden = true;
+    const options = [];
+    for (let s = 78; s <= 114; s++) {
+      options.push(`<option value="${s}">${s}. ${escapeHTML(surahNamesCache[s] || "Surah " + s)}</option>`);
+    }
+    bar.innerHTML = `
+      <button type="button" class="qe-nav-btn" id="qePrevSurahBtn">← Previous Surah</button>
+      <select id="qeSurahPicker" class="qe-surah-picker" aria-label="Choose surah">${options.join("")}</select>
+      <button type="button" class="qe-nav-btn" id="qeNextSurahBtn">Next Surah →</button>
+    `;
+    if (toc) toc.insertAdjacentElement("afterend", bar);
+    else {
+      const main = document.querySelector("main");
+      if (main) main.prepend(bar);
+    }
+
+    document.getElementById("qePrevSurahBtn").addEventListener("click", () => {
+      if (activeSurahNum > 78) selectActiveSurah(activeSurahNum - 1, true);
+    });
+    document.getElementById("qeNextSurahBtn").addEventListener("click", () => {
+      if (activeSurahNum < 114) selectActiveSurah(activeSurahNum + 1, true);
+    });
+    document.getElementById("qeSurahPicker").addEventListener("change", (e) => {
+      selectActiveSurah(Number(e.target.value), true);
+    });
+    return bar;
+  }
+
+  function selectActiveSurah(s, scrollInto) {
+    activeSurahNum = Math.max(78, Math.min(114, Number(s) || 78));
+    saveStorage(STORAGE_ACTIVE_SURAH, activeSurahNum);
+    applySurahScope();
+    if (scrollInto) {
+      const bar = document.getElementById("qeSingleSurahBar");
+      if (bar && bar.scrollIntoView) bar.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }
+
+  function applySurahScope() {
+    const isSingle = surahScope === "single";
+    document.body.classList.toggle("juz-single-surah", isSingle);
+
+    const bar = ensureSingleSurahBar();
+    const copy = UI_COPY[activeLang] || UI_COPY.en;
+    bar.hidden = !isSingle;
+
+    const prevBtn = document.getElementById("qePrevSurahBtn");
+    const nextBtn = document.getElementById("qeNextSurahBtn");
+    const picker = document.getElementById("qeSurahPicker");
+    if (prevBtn) {
+      prevBtn.textContent = copy.prevSurah;
+      prevBtn.disabled = activeSurahNum <= 78;
+    }
+    if (nextBtn) {
+      nextBtn.textContent = copy.nextSurah;
+      nextBtn.disabled = activeSurahNum >= 114;
+    }
+    if (picker) picker.value = String(activeSurahNum);
+
+    const sections = document.querySelectorAll("section.block");
+    sections.forEach((sec) => {
+      const head = sec.querySelector(".block-head");
+      const intro = sec.querySelector(".block-intro");
+      if (head) head.style.display = isSingle ? "none" : "";
+      if (intro) intro.style.display = isSingle ? "none" : "";
+
+      let hasActive = false;
+      sec.querySelectorAll("article.surah").forEach((card) => {
+        const num = Number((card.id || "").replace("s", ""));
+        if (isSingle) {
+          const show = num === activeSurahNum;
+          card.classList.toggle("scope-hidden", !show);
+          if (show) hasActive = true;
+        } else {
+          card.classList.remove("scope-hidden");
+        }
+      });
+      if (isSingle) {
+        sec.style.display = hasActive ? "" : "none";
+        sec.style.marginTop = hasActive ? "1rem" : "";
+      } else {
+        sec.style.display = "";
+        sec.style.marginTop = "";
+      }
+    });
+
+    // Re-apply search filter if user typed something in All Surahs mode
+    const searchInput = document.getElementById("searchInput");
+    if (!isSingle && searchInput && searchInput.value.trim()) {
+      searchInput.dispatchEvent(new Event("input"));
     }
   }
 
@@ -353,13 +527,6 @@
       actionsWrap.appendChild(memBtn);
       head.appendChild(actionsWrap);
 
-      // Tap blurred Arabic or translation in Hifz mode to reveal
-      card.addEventListener("click", (e) => {
-        if (!hifzMode) return;
-        const target = e.target.closest(".qe-vbv-ar, .qe-vbv-tr, .arabic.surah-text, .translation");
-        if (target) target.classList.toggle("hifz-revealed");
-      });
-
       const strip = document.createElement("div");
       strip.className = "qe-audio-strip";
       strip.hidden = true;
@@ -368,25 +535,18 @@
         <span class="qe-audio-time">0:00 / 0:00</span>
       `;
       head.insertAdjacentElement("afterend", strip);
+
+      // Tap blurred Arabic or translation in Hifz mode to reveal
+      card.addEventListener("click", (e) => {
+        if (!hifzMode) return;
+        const target = e.target.closest(".qe-vbv-ar, .qe-vbv-tr, .qe-sa-ar, .qe-sa-tr, .arabic.surah-text, .translation");
+        if (target) target.classList.toggle("hifz-revealed");
+      });
     }
-  }
-
-  function escapeHTML(str) {
-    return String(str)
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;");
-  }
-
-  function formatVerbatimHTML(str) {
-    return escapeHTML(str).replace(/\r?\n/g, "<br />");
   }
 
   function loadLanguageBundle(lang) {
-    if (window.JUZ_AMMA_LANG[lang]) {
-      return Promise.resolve(window.JUZ_AMMA_LANG[lang]);
-    }
+    if (window.JUZ_AMMA_LANG[lang]) return Promise.resolve(window.JUZ_AMMA_LANG[lang]);
     if (pendingLoads[lang]) return pendingLoads[lang];
 
     pendingLoads[lang] = new Promise((resolve, reject) => {
@@ -394,16 +554,12 @@
       s.src = `data/juz-amma/${lang}.js`;
       s.async = true;
       s.onload = () => {
-        if (window.JUZ_AMMA_LANG[lang]) {
-          resolve(window.JUZ_AMMA_LANG[lang]);
-        } else {
-          reject(new Error(`Bundle loaded but window.JUZ_AMMA_LANG["${lang}"] missing`));
-        }
+        if (window.JUZ_AMMA_LANG[lang]) resolve(window.JUZ_AMMA_LANG[lang]);
+        else reject(new Error(`Missing window.JUZ_AMMA_LANG["${lang}"]`));
       };
       s.onerror = () => reject(new Error(`Failed to load data/juz-amma/${lang}.js`));
       document.head.appendChild(s);
     });
-
     return pendingLoads[lang];
   }
 
@@ -436,8 +592,22 @@
     if (ledeEl) ledeEl.textContent = copy.lede;
     if (searchEl) searchEl.setAttribute("placeholder", copy.searchPlaceholder);
 
+    const scopeAllBtn = document.getElementById("qeScopeAllBtn");
+    const scopeSingleBtn = document.getElementById("qeScopeSingleBtn");
+    if (scopeAllBtn) {
+      scopeAllBtn.textContent = copy.scopeAll;
+      scopeAllBtn.classList.toggle("active", surahScope === "all");
+      scopeAllBtn.setAttribute("aria-pressed", String(surahScope === "all"));
+    }
+    if (scopeSingleBtn) {
+      scopeSingleBtn.textContent = copy.scopeSingle;
+      scopeSingleBtn.classList.toggle("active", surahScope === "single");
+      scopeSingleBtn.setAttribute("aria-pressed", String(surahScope === "single"));
+    }
+
     const mushafBtn = document.getElementById("qeModeMushafBtn");
     const vbvBtn = document.getElementById("qeModeVbvBtn");
+    const singleBtn = document.getElementById("qeModeSingleBtn");
     if (mushafBtn) {
       mushafBtn.textContent = copy.modeMushaf;
       mushafBtn.classList.toggle("active", viewMode === "mushaf");
@@ -447,6 +617,11 @@
       vbvBtn.textContent = copy.modeVbv;
       vbvBtn.classList.toggle("active", viewMode === "vbv");
       vbvBtn.setAttribute("aria-pressed", String(viewMode === "vbv"));
+    }
+    if (singleBtn) {
+      singleBtn.textContent = copy.modeSingle;
+      singleBtn.classList.toggle("active", viewMode === "single");
+      singleBtn.setAttribute("aria-pressed", String(viewMode === "single"));
     }
 
     document.querySelectorAll(".qe-lang-btn").forEach((btn) => {
@@ -466,6 +641,7 @@
     }
 
     refreshAudioButtons();
+    window.dispatchEvent(new CustomEvent("mizan:juzmodesync"));
 
     const banner = document.getElementById("qeAttributionBanner");
     if (!banner) return;
@@ -514,184 +690,260 @@
     `;
   }
 
-  function renderSurahs(lang, bundle) {
+  function renderSingleAyahHTML(s, rows, arList, lang, textDir, copy) {
+    const idx = Math.max(0, Math.min(rows.length - 1, singleAyahIndex[s] || 0));
+    singleAyahIndex[s] = idx;
+    const r = rows[idx];
+    const arText = arList[idx] || "";
+    const fnHTML =
+      r.f && r.f.trim()
+        ? `<div class="qe-sa-fn" dir="${textDir}" lang="${lang}"><span class="qe-fn-vnum">${escapeHTML(copy.ayahLabel)} ${r.a}:</span> ${formatVerbatimHTML(r.f)}</div>`
+        : "";
+
+    const opts = rows
+      .map((item, i) => `<option value="${i}" ${i === idx ? "selected" : ""}>${escapeHTML(copy.ayahLabel)} ${item.a} ${escapeHTML(copy.ofLabel)} ${rows.length}</option>`)
+      .join("");
+
+    return `
+      <div class="qe-single-ayah-stage" data-surah="${s}">
+        <div class="qe-sa-counter">${escapeHTML(surahNamesCache[s] || "")} · ${escapeHTML(copy.ayahLabel)} ${r.a} ${escapeHTML(copy.ofLabel)} ${rows.length}</div>
+        ${arText ? `<div class="qe-sa-ar arabic" lang="ar" dir="rtl">${escapeHTML(arText)} <span class="vnum">${toArabicIndic(r.a)}</span></div>` : ""}
+        <div class="qe-sa-ornament" aria-hidden="true">✦</div>
+        <div class="qe-sa-tr" dir="${textDir}" lang="${lang}">${formatVerbatimHTML(r.t)}</div>
+        ${fnHTML}
+        <div class="qe-sa-controls">
+          <button type="button" class="qe-nav-btn qe-sa-prev" data-surah="${s}" ${idx <= 0 ? "disabled" : ""}>${escapeHTML(copy.prevAyah)}</button>
+          <select class="qe-sa-jump" data-surah="${s}" aria-label="Jump to ayah">${opts}</select>
+          <button type="button" class="qe-nav-btn qe-sa-next" data-surah="${s}" ${idx >= rows.length - 1 ? "disabled" : ""}>${escapeHTML(copy.nextAyah)}</button>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderOneSurah(s, lang, bundle) {
     const copy = UI_COPY[lang] || UI_COPY.en;
     const transMeta = bundle.meta.translation;
     const tafMeta = bundle.meta.tafsir;
     const transSourceHTML = buildTranslationSourceHTML(transMeta);
     const tafSourceHTML = tafMeta ? buildTafsirSourceHTML(tafMeta) : "";
     const textDir = transMeta.dir || "ltr";
-    const isVbv = viewMode === "vbv";
 
-    for (let s = 78; s <= 114; s++) {
-      const card = document.getElementById("s" + s);
-      if (!card) continue;
+    const card = document.getElementById("s" + s);
+    if (!card) return;
+    const rows = bundle.surahs[s];
+    if (!rows || !rows.length) return;
 
-      const rows = bundle.surahs[s];
-      if (!rows || !rows.length) continue;
+    const arEl = card.querySelector(".arabic.surah-text");
+    const transEl = card.querySelector(".translation");
+    const isMushaf = viewMode === "mushaf";
 
-      const arEl = card.querySelector(".arabic.surah-text");
-      const transEl = card.querySelector(".translation");
+    if (arEl) arEl.hidden = !isMushaf;
+    if (transEl) {
+      transEl.hidden = !isMushaf;
+      transEl.setAttribute("dir", textDir);
+      transEl.setAttribute("lang", lang);
+      transEl.innerHTML = rows
+        .map((r) => `<span class="qe-ayah"><span class="tn">${r.a}</span>${formatVerbatimHTML(r.t)}</span>`)
+        .join(" ");
+    }
 
-      if (arEl) arEl.hidden = isVbv;
-      if (transEl) {
-        transEl.hidden = isVbv;
-        transEl.setAttribute("dir", textDir);
-        transEl.setAttribute("lang", lang);
-        transEl.innerHTML = rows
-          .map((r) => `<span class="qe-ayah"><span class="tn">${r.a}</span>${formatVerbatimHTML(r.t)}</span>`)
-          .join(" ");
-      }
+    let qeBox = card.querySelector(".qe-dynamic-box");
+    if (!qeBox) {
+      qeBox = document.createElement("div");
+      qeBox.className = "qe-dynamic-box";
+      if (transEl && transEl.parentNode) transEl.insertAdjacentElement("afterend", qeBox);
+      else card.appendChild(qeBox);
+    }
 
-      let qeBox = card.querySelector(".qe-dynamic-box");
-      if (!qeBox) {
-        qeBox = document.createElement("div");
-        qeBox.className = "qe-dynamic-box";
-        if (transEl && transEl.parentNode) {
-          transEl.insertAdjacentElement("afterend", qeBox);
-        } else {
-          card.appendChild(qeBox);
-        }
-      }
+    const arList = arabicAyatCache[s] || [];
+    let mainContentHTML = "";
 
-      let mainContentHTML = "";
-      if (isVbv) {
-        const arList = arabicAyatCache[s] || [];
-        mainContentHTML = `
-          <div class="qe-vbv-list">
-            ${rows
-              .map((r, idx) => {
-                const arText = arList[idx] || "";
-                const fnHTML =
-                  r.f && r.f.trim()
-                    ? `<div class="qe-vbv-fn" dir="${textDir}" lang="${lang}"><span class="qe-fn-vnum">${escapeHTML(copy.ayahLabel)} ${r.a}:</span> ${formatVerbatimHTML(r.f)}</div>`
-                    : "";
-                return `
-                  <div class="qe-vbv-row">
-                    ${arText ? `<div class="qe-vbv-ar arabic" lang="ar" dir="rtl">${escapeHTML(arText)} <span class="vnum">${toArabicIndic(r.a)}</span></div>` : ""}
-                    <div class="qe-vbv-tr" dir="${textDir}" lang="${lang}"><span class="tn">${r.a}</span>${formatVerbatimHTML(r.t)}</div>
-                    ${fnHTML}
-                  </div>
-                `;
-              })
-              .join("")}
+    if (viewMode === "single") {
+      mainContentHTML = renderSingleAyahHTML(s, rows, arList, lang, textDir, copy);
+    } else if (viewMode === "vbv") {
+      // Serene, box-free editorial verse-by-verse list with hairline dividers
+      mainContentHTML = `
+        <div class="qe-vbv-list">
+          ${rows
+            .map((r, idx) => {
+              const arText = arList[idx] || "";
+              const fnHTML =
+                r.f && r.f.trim()
+                  ? `<div class="qe-vbv-fn" dir="${textDir}" lang="${lang}"><span class="qe-fn-vnum">${escapeHTML(copy.ayahLabel)} ${r.a}:</span> ${formatVerbatimHTML(r.f)}</div>`
+                  : "";
+              return `
+                <div class="qe-vbv-row">
+                  <div class="qe-vbv-meta"><span class="qe-vbv-badge">${s}:${r.a}</span></div>
+                  ${arText ? `<div class="qe-vbv-ar arabic" lang="ar" dir="rtl">${escapeHTML(arText)} <span class="vnum">${toArabicIndic(r.a)}</span></div>` : ""}
+                  <div class="qe-vbv-tr" dir="${textDir}" lang="${lang}">${formatVerbatimHTML(r.t)}</div>
+                  ${fnHTML}
+                </div>
+              `;
+            })
+            .join("")}
+        </div>
+      `;
+    } else {
+      const footnotes = rows.filter((r) => r.f && r.f.trim());
+      mainContentHTML = footnotes.length
+        ? `
+          <div class="qe-footnotes" dir="${textDir}" lang="${lang}">
+            <div class="qe-fn-head">${escapeHTML(copy.footnotesTitle)}</div>
+            <ol class="qe-fn-list">
+              ${footnotes
+                .map(
+                  (r) => `<li><span class="qe-fn-vnum">${escapeHTML(copy.ayahLabel)} ${r.a}:</span> <span class="qe-fn-txt">${formatVerbatimHTML(r.f)}</span></li>`
+                )
+                .join("")}
+            </ol>
           </div>
-        `;
+        `
+        : "";
+    }
+
+    let tafsirHTML = "";
+    if (tafMeta) {
+      const isOpen = allTafsirExpanded || openSurahTafsir.has(s);
+      let bodyHTML = "";
+      let tafFootnotesHTML = "";
+
+      if (tafMeta.mode === "blocks" && bundle.tafsirBlocks && bundle.tafsirBlocks[s]) {
+        bodyHTML = bundle.tafsirBlocks[s]
+          .map(
+            (blk) => `
+            <div class="qe-tafsir-block">
+              ${blk.label ? `<div class="qe-tafsir-range">${escapeHTML(blk.label)}</div>` : ""}
+              <p class="qe-tafsir-p">${formatVerbatimHTML(blk.text)}</p>
+            </div>`
+          )
+          .join("");
       } else {
-        const footnotes = rows.filter((r) => r.f && r.f.trim());
-        mainContentHTML = footnotes.length
-          ? `
-            <div class="qe-footnotes" dir="${textDir}" lang="${lang}">
-              <div class="qe-fn-head">${escapeHTML(copy.footnotesTitle)}</div>
+        const tafRows = rows.filter((r) => r.taf && r.taf.trim());
+        bodyHTML = tafRows
+          .map((r) => {
+            const trimmed = r.taf.trim();
+            const hasLeadingNum = /^[\d\u09E6-\u09EF\u0966-\u096F\u0660-\u0669]+[\.\)]\s/.test(trimmed);
+            const prefix = hasLeadingNum ? "" : `<span class="tn">${r.a}</span>`;
+            return `<div class="qe-tafsir-ayah">${prefix}${formatVerbatimHTML(r.taf)}</div>`;
+          })
+          .join("");
+
+        const tafFns = rows.filter((r) => r.taff && r.taff.trim());
+        if (tafFns.length) {
+          tafFootnotesHTML = `
+            <div class="qe-footnotes qe-tafsir-fns" dir="${tafMeta.dir || textDir}" lang="${lang}">
+              <div class="qe-fn-head">${escapeHTML(copy.tafsirFootnotesTitle)}</div>
               <ol class="qe-fn-list">
-                ${footnotes
+                ${tafFns
                   .map(
-                    (r) => `<li><span class="qe-fn-vnum">${escapeHTML(copy.ayahLabel)} ${r.a}:</span> <span class="qe-fn-txt">${formatVerbatimHTML(r.f)}</span></li>`
+                    (r) => `<li><span class="qe-fn-vnum">${escapeHTML(copy.ayahLabel)} ${r.a}:</span> <span class="qe-fn-txt">${formatVerbatimHTML(r.taff)}</span></li>`
                   )
                   .join("")}
               </ol>
             </div>
-          `
-          : "";
-      }
-
-      let tafsirHTML = "";
-      if (tafMeta) {
-        const isOpen = allTafsirExpanded || openSurahTafsir.has(s);
-        let bodyHTML = "";
-        let tafFootnotesHTML = "";
-
-        if (tafMeta.mode === "blocks" && bundle.tafsirBlocks && bundle.tafsirBlocks[s]) {
-          bodyHTML = bundle.tafsirBlocks[s]
-            .map(
-              (blk) => `
-              <div class="qe-tafsir-block">
-                ${blk.label ? `<div class="qe-tafsir-range">${escapeHTML(blk.label)}</div>` : ""}
-                <p class="qe-tafsir-p">${formatVerbatimHTML(blk.text)}</p>
-              </div>`
-            )
-            .join("");
-        } else {
-          const tafRows = rows.filter((r) => r.taf && r.taf.trim());
-          bodyHTML = tafRows
-            .map((r) => {
-              const trimmed = r.taf.trim();
-              const hasLeadingNum = /^[\d\u09E6-\u09EF\u0966-\u096F\u0660-\u0669]+[\.\)]\s/.test(trimmed);
-              const prefix = hasLeadingNum ? "" : `<span class="tn">${r.a}</span>`;
-              return `<div class="qe-tafsir-ayah">${prefix}${formatVerbatimHTML(r.taf)}</div>`;
-            })
-            .join("");
-
-          const tafFns = rows.filter((r) => r.taff && r.taff.trim());
-          if (tafFns.length) {
-            tafFootnotesHTML = `
-              <div class="qe-footnotes qe-tafsir-fns" dir="${tafMeta.dir || textDir}" lang="${lang}">
-                <div class="qe-fn-head">${escapeHTML(copy.tafsirFootnotesTitle)}</div>
-                <ol class="qe-fn-list">
-                  ${tafFns
-                    .map(
-                      (r) => `<li><span class="qe-fn-vnum">${escapeHTML(copy.ayahLabel)} ${r.a}:</span> <span class="qe-fn-txt">${formatVerbatimHTML(r.taff)}</span></li>`
-                    )
-                    .join("")}
-                </ol>
-              </div>
-            `;
-          }
+          `;
         }
+      }
 
-        tafsirHTML = `
-          <div class="qe-tafsir-wrap">
-            <button type="button" class="qe-tafsir-toggle" data-surah="${s}" aria-expanded="${isOpen}">
-              <span>${escapeHTML(isOpen ? copy.hideTafsir : copy.readTafsir)}: <strong>${escapeHTML(tafMeta.name)}</strong> (v${escapeHTML(tafMeta.version)})</span>
-              <span class="qe-chevron" aria-hidden="true">▾</span>
-            </button>
-            <div class="qe-tafsir-panel" ${isOpen ? "" : "hidden"}>
-              <div class="qe-tafsir-body" dir="${tafMeta.dir || textDir}" lang="${lang}">
-                ${bodyHTML}
-              </div>
-              ${tafFootnotesHTML}
-              <div class="qe-source-line">${tafSourceHTML}</div>
+      tafsirHTML = `
+        <div class="qe-tafsir-wrap">
+          <button type="button" class="qe-tafsir-toggle" data-surah="${s}" aria-expanded="${isOpen}">
+            <span>${escapeHTML(isOpen ? copy.hideTafsir : copy.readTafsir)}: <strong>${escapeHTML(tafMeta.name)}</strong> (v${escapeHTML(tafMeta.version)})</span>
+            <span class="qe-chevron" aria-hidden="true">▾</span>
+          </button>
+          <div class="qe-tafsir-panel" ${isOpen ? "" : "hidden"}>
+            <div class="qe-tafsir-body" dir="${tafMeta.dir || textDir}" lang="${lang}">
+              ${bodyHTML}
             </div>
+            ${tafFootnotesHTML}
+            <div class="qe-source-line">${tafSourceHTML}</div>
           </div>
-        `;
-      } else if (bundle.meta.tafsirBook) {
-        const bk = bundle.meta.tafsirBook;
-        tafsirHTML = `
-          <div class="qe-en-tafsir-link">
-            <span>${escapeHTML(copy.englishTafsirNoteTitle)}:</span>
-            <a href="${escapeHTML(bk.url)}" target="_blank" rel="noopener noreferrer">${escapeHTML(bk.title)}</a>
-            <span class="qe-en-author">(${escapeHTML(bk.author)})</span>
-          </div>
-        `;
-      }
-
-      qeBox.innerHTML = `
-        ${mainContentHTML}
-        <div class="qe-source-line">${transSourceHTML}</div>
-        ${tafsirHTML}
+        </div>
       `;
-
-      const toggleBtn = qeBox.querySelector(".qe-tafsir-toggle");
-      if (toggleBtn) {
-        toggleBtn.addEventListener("click", () => {
-          const panel = qeBox.querySelector(".qe-tafsir-panel");
-          const expanded = toggleBtn.getAttribute("aria-expanded") === "true";
-          const next = !expanded;
-          toggleBtn.setAttribute("aria-expanded", String(next));
-          if (panel) panel.hidden = !next;
-          if (next) openSurahTafsir.add(s);
-          else openSurahTafsir.delete(s);
-          const labelSpan = toggleBtn.querySelector("span:first-child");
-          if (labelSpan) {
-            labelSpan.innerHTML = `${escapeHTML(next ? copy.hideTafsir : copy.readTafsir)}: <strong>${escapeHTML(tafMeta.name)}</strong> (v${escapeHTML(tafMeta.version)})`;
-          }
-        });
-      }
+    } else if (bundle.meta.tafsirBook) {
+      const bk = bundle.meta.tafsirBook;
+      tafsirHTML = `
+        <div class="qe-en-tafsir-link">
+          <span>${escapeHTML(copy.englishTafsirNoteTitle)}:</span>
+          <a href="${escapeHTML(bk.url)}" target="_blank" rel="noopener noreferrer">${escapeHTML(bk.title)}</a>
+          <span class="qe-en-author">(${escapeHTML(bk.author)})</span>
+        </div>
+      `;
     }
 
-    const searchInput = document.getElementById("searchInput");
-    if (searchInput && searchInput.value.trim()) {
-      searchInput.dispatchEvent(new Event("input"));
+    qeBox.innerHTML = `
+      ${mainContentHTML}
+      <div class="qe-source-line">${transSourceHTML}</div>
+      ${tafsirHTML}
+    `;
+
+    // Wire One-Ayah controls if present
+    const prevAyahBtn = qeBox.querySelector(".qe-sa-prev");
+    const nextAyahBtn = qeBox.querySelector(".qe-sa-next");
+    const jumpAyahSel = qeBox.querySelector(".qe-sa-jump");
+    if (prevAyahBtn) {
+      prevAyahBtn.addEventListener("click", () => {
+        if ((singleAyahIndex[s] || 0) > 0) {
+          singleAyahIndex[s] = (singleAyahIndex[s] || 0) - 1;
+          renderOneSurah(s, lang, bundle);
+        }
+      });
+    }
+    if (nextAyahBtn) {
+      nextAyahBtn.addEventListener("click", () => {
+        if ((singleAyahIndex[s] || 0) < rows.length - 1) {
+          singleAyahIndex[s] = (singleAyahIndex[s] || 0) + 1;
+          renderOneSurah(s, lang, bundle);
+        }
+      });
+    }
+    if (jumpAyahSel) {
+      jumpAyahSel.addEventListener("change", () => {
+        singleAyahIndex[s] = Number(jumpAyahSel.value) || 0;
+        renderOneSurah(s, lang, bundle);
+      });
+    }
+
+    const toggleBtn = qeBox.querySelector(".qe-tafsir-toggle");
+    if (toggleBtn) {
+      toggleBtn.addEventListener("click", () => {
+        const panel = qeBox.querySelector(".qe-tafsir-panel");
+        const expanded = toggleBtn.getAttribute("aria-expanded") === "true";
+        const next = !expanded;
+        toggleBtn.setAttribute("aria-expanded", String(next));
+        if (panel) panel.hidden = !next;
+        if (next) openSurahTafsir.add(s);
+        else openSurahTafsir.delete(s);
+        const labelSpan = toggleBtn.querySelector("span:first-child");
+        if (labelSpan) {
+          labelSpan.innerHTML = `${escapeHTML(next ? copy.hideTafsir : copy.readTafsir)}: <strong>${escapeHTML(tafMeta.name)}</strong> (v${escapeHTML(tafMeta.version)})`;
+        }
+      });
+    }
+  }
+
+  function renderSurahs(lang, bundle) {
+    for (let s = 78; s <= 114; s++) {
+      renderOneSurah(s, lang, bundle);
+    }
+    applySurahScope();
+  }
+
+  function setReadingModes(opts) {
+    if (opts.surahScope && (opts.surahScope === "all" || opts.surahScope === "single")) {
+      surahScope = opts.surahScope;
+      saveStorage(STORAGE_SCOPE, surahScope);
+    }
+    if (opts.ayahMode && ["mushaf", "vbv", "single"].includes(opts.ayahMode)) {
+      viewMode = opts.ayahMode;
+      saveStorage(STORAGE_VIEW, viewMode);
+    }
+    const bundle = window.JUZ_AMMA_LANG[activeLang];
+    if (bundle) {
+      updateHeroAndToolbar(activeLang, bundle);
+      renderSurahs(activeLang, bundle);
+    } else {
+      applySurahScope();
     }
   }
 
@@ -705,7 +957,7 @@
       if (activeLang !== lang) return;
       updateHeroAndToolbar(lang, bundle);
       renderSurahs(lang, bundle);
-    } catch (err) {
+    } catch {
       const banner = document.getElementById("qeAttributionBanner");
       const copy = UI_COPY[lang] || UI_COPY.en;
       if (banner) {
@@ -719,9 +971,26 @@
     if (initialized) return;
     initialized = true;
 
-    cacheArabicAyat();
+    cacheSurahMetadata();
+    ensureSingleSurahBar();
     injectAudioControls();
     updateHifzSummary();
+
+    // Clicking any surah chip (#s78..#s114) while in One-Surah mode switches directly to that surah
+    document.querySelectorAll('nav.toc a.chip[href^="#s"]').forEach((chip) => {
+      chip.addEventListener("click", (e) => {
+        const m = (chip.getAttribute("href") || "").match(/^#s(\d+)$/);
+        if (!m) return;
+        const n = Number(m[1]);
+        if (surahScope === "single") {
+          e.preventDefault();
+          selectActiveSurah(n, true);
+        } else {
+          activeSurahNum = n;
+          saveStorage(STORAGE_ACTIVE_SURAH, activeSurahNum);
+        }
+      });
+    });
 
     const hifzBtn = document.getElementById("qeHifzBtn");
     if (hifzBtn) {
@@ -740,7 +1009,6 @@
       });
     });
 
-    // Wire inline Juz 'Amma language pills
     document.querySelectorAll(".qe-lang-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         const nextLang = btn.dataset.lang;
@@ -755,22 +1023,14 @@
       });
     });
 
-    // Wire Mushaf / Verse-by-Verse mode buttons
-    document.querySelectorAll(".qe-view-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const nextMode = btn.dataset.viewMode;
-        if (nextMode !== "mushaf" && nextMode !== "vbv") return;
-        viewMode = nextMode;
-        saveStorage(STORAGE_VIEW, viewMode);
-        const bundle = window.JUZ_AMMA_LANG[activeLang];
-        if (bundle) {
-          updateHeroAndToolbar(activeLang, bundle);
-          renderSurahs(activeLang, bundle);
-        }
-      });
+    document.querySelectorAll(".qe-scope-btn").forEach((btn) => {
+      btn.addEventListener("click", () => setReadingModes({ surahScope: btn.dataset.surahScope }));
     });
 
-    // Wire Reciter selector
+    document.querySelectorAll(".qe-view-btn").forEach((btn) => {
+      btn.addEventListener("click", () => setReadingModes({ ayahMode: btn.dataset.viewMode }));
+    });
+
     const reciterSelect = document.getElementById("qeReciterSelect");
     if (reciterSelect) {
       reciterSelect.value = reciterKey;
@@ -800,9 +1060,34 @@
       });
     }
 
+    // Sync with floating right-side Aa popover controls
+    window.addEventListener("mizan:juzmode", (e) => {
+      if (e.detail) setReadingModes(e.detail);
+    });
+
     window.addEventListener("mizan:langchange", (e) => {
       const next = e.detail && e.detail.lang;
       if (next) applyLanguage(next);
+    });
+
+    // Keyboard Left/Right arrows in One-Ayah + One-Surah mode
+    document.addEventListener("keydown", (e) => {
+      if (viewMode !== "single" || surahScope !== "single") return;
+      if (e.target && /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
+      const bundle = window.JUZ_AMMA_LANG[activeLang];
+      if (!bundle || !bundle.surahs[activeSurahNum]) return;
+      const rows = bundle.surahs[activeSurahNum];
+      if (e.key === "ArrowRight") {
+        if ((singleAyahIndex[activeSurahNum] || 0) < rows.length - 1) {
+          singleAyahIndex[activeSurahNum] = (singleAyahIndex[activeSurahNum] || 0) + 1;
+          renderOneSurah(activeSurahNum, activeLang, bundle);
+        }
+      } else if (e.key === "ArrowLeft") {
+        if ((singleAyahIndex[activeSurahNum] || 0) > 0) {
+          singleAyahIndex[activeSurahNum] = (singleAyahIndex[activeSurahNum] || 0) - 1;
+          renderOneSurah(activeSurahNum, activeLang, bundle);
+        }
+      }
     });
 
     applyLanguage(activeLang);
