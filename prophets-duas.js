@@ -3,7 +3,7 @@
   "use strict";
 
   const STORAGE_LANG = "mizan_salah_lang";
-  const SUPPORTED_LANGS = ["en", "ar", "bn", "ur", "hi", "id", "tr", "fr", "es", "ru", "fa", "de", "ms", "sw", "zh", "tl", "ml", "ta", "te", "as", "ps", "th", "vi", "bs"];
+  const SUPPORTED_LANGS = ["en", "ar", "bn", "ur", "hi", "id", "tr", "fr", "es", "ru", "fa", "de", "ms", "sw", "zh", "tl", "ml", "ta", "te", "as", "ps", "th", "vi", "bs", "it", "ku", "ug", "uz", "az", "ky", "si", "km", "ja", "sr", "pt", "nl", "sq", "ha", "so"];
   window.PROPHETS_DUAS_LANG = window.PROPHETS_DUAS_LANG || {};
 
   const UI_COPY = {

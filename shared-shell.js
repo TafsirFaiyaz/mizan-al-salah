@@ -32,7 +32,22 @@
     { code: "ps", label: "پښتو", dir: "rtl" },
     { code: "th", label: "ไทย", dir: "ltr" },
     { code: "vi", label: "Tiếng Việt", dir: "ltr" },
-    { code: "bs", label: "Bosanski", dir: "ltr" }
+    { code: "bs", label: "Bosanski", dir: "ltr" },
+    { code: "it", label: "Italiano", dir: "ltr" },
+    { code: "ku", label: "کوردی", dir: "rtl" },
+    { code: "ug", label: "ئۇيغۇرچە", dir: "rtl" },
+    { code: "uz", label: "O‘zbek", dir: "ltr" },
+    { code: "az", label: "Azərbaycan", dir: "ltr" },
+    { code: "ky", label: "Кыргызча", dir: "ltr" },
+    { code: "si", label: "සිංහල", dir: "ltr" },
+    { code: "km", label: "ភាសាខ្មែរ", dir: "ltr" },
+    { code: "ja", label: "日本語", dir: "ltr" },
+    { code: "sr", label: "Српски", dir: "ltr" },
+    { code: "pt", label: "Português", dir: "ltr" },
+    { code: "nl", label: "Nederlands", dir: "ltr" },
+    { code: "sq", label: "Shqip", dir: "ltr" },
+    { code: "ha", label: "Hausa", dir: "ltr" },
+    { code: "so", label: "Soomaali", dir: "ltr" }
   ];
   window.MIZAN_LANGS = ALL_LANGS;
 
@@ -741,6 +756,206 @@
       items: { home: "Početna", salah: "Namaz i hadis", juz: "Amme džuz", nawawi: "40 hadisa", prophetsDuas: "Dove poslanika", lifeDuas: "Životne dove", heart: "Pratilac srca", names: "99 imena", prophets: "25 poslanika", parables: "Primjeri", topics: "Tematski ajeti" },
       footerNavHeading: "Istraži",
       footerRefHeading: "Reference i pouzdani izvori"
+    },
+    it: {
+      dir: "ltr",
+      brandSub: "Biblioteca di Studi Islamici",
+      menuLabel: "Tutte le Sezioni",
+      drawerTitle: "Esplora Tutte le Sezioni",
+      backHome: "← Home",
+      browseAll: "Tutte le 10 Sezioni ▾",
+      readerTitle: "Comfort di Lettura",
+      themeLabel: "Tema",
+      arabicSizeLabel: "Dimensione Arabo",
+      textSizeLabel: "Dimensione Testo",
+      aboutLink: "Info & Fonti",
+      englishOnlyNote: "Questa sezione è attualmente in inglese (testo arabo e menu in italiano). Juz 'Amma, 40 Hadith, Invocazioni dei Profeti, Parabole e Versetti Tematici sono disponibili in italiano.",
+      items: { home: "Home", salah: "Salah e Hadith", juz: "Juz 'Amma", nawawi: "40 Hadith", prophetsDuas: "Dua dei Profeti", lifeDuas: "Dua della Vita", heart: "Compagno del Cuore", names: "99 Nomi", prophets: "25 Profeti", parables: "Parabole", topics: "Versetti Tematici" }
+    },
+    ku: {
+      dir: "rtl",
+      brandTitle: "میزان الصلاة",
+      brandSub: "کتێبخانەی خوێندنی ئیسلامی",
+      menuLabel: "هەموو بەشەکان",
+      drawerTitle: "هەموو بەشەکان ببینە",
+      backHome: "← سەرەکی",
+      browseAll: "هەموو ١٠ بەشەکان ▾",
+      readerTitle: "ئاسوودەیی خوێندنەوە",
+      themeLabel: "ڕووکار",
+      arabicSizeLabel: "قەبارەی عەرەبی",
+      textSizeLabel: "قەبارەی دەق",
+      aboutLink: "دەربارە و سەرچاوەکان",
+      englishOnlyNote: "ئەم بەشە لە ئێستادا بە ئینگلیزییە (دەقی عەرەبی و لیستەکان بە کوردین). جوزئی عەممە، چل فەرموودە، دوعای پێغەمبەران، نموونەکان و ئایەتەکان بە کوردی بەردەستن.",
+      items: { home: "سەرەکی", salah: "نوێژ و فەرموودە", juz: "جوزئی عەممە", nawawi: "٤٠ فەرموودە", prophetsDuas: "دوعای پێغەمبەران", lifeDuas: "دوعای ژیان", heart: "هاوڕێی دڵ", names: "٩٩ ناوەکانی خوا", prophets: "٢٥ پێغەمبەر", parables: "نموونەکانی قورئان", topics: "ئایەتەکان" }
+    },
+    ug: {
+      dir: "rtl",
+      brandTitle: "مىزانۇسسەلات",
+      brandSub: "ئىسلامىي تەتقىقات كۇتۇپخانىسى",
+      menuLabel: "بارلىق بۆلۈملەر",
+      drawerTitle: "بارلىق بۆلۈملەرنى كۆرۈش",
+      backHome: "← باش بەت",
+      browseAll: "بارلىق 10 بۆلۈم ▾",
+      readerTitle: "ئوقۇش تەڭشىكى",
+      themeLabel: "تېما",
+      arabicSizeLabel: "ئەرەبچە خەت چوڭلۇقى",
+      textSizeLabel: "خەت چوڭلۇقى",
+      aboutLink: "ھەققىدە ۋە مەنبەلەر",
+      englishOnlyNote: "بۇ بۆلۈم ھازىرچە ئىنگلىزچە (ئەرەبچە تېكىست ۋە تىزىملىك ئۇيغۇرچە). ئاممە پارىسى، 40 ھەدىس، پەيغەمبەرلەر دۇئالىرى ۋە قۇرئان ئايەتلىرى ئۇيغۇرچە بار.",
+      items: { home: "باش بەت", salah: "ناماز ۋە ھەدىس", juz: "ئاممە پارىسى", nawawi: "40 ھەدىس", prophetsDuas: "پەيغەمبەر دۇئالىرى", lifeDuas: "ھايات دۇئالىرى", heart: "قەلب ھەمراھى", names: "99 گۈزەل ئىسىم", prophets: "25 پەيغەمبەر", parables: "مىساللار", topics: "تېمىلىق ئايەتلەر" }
+    },
+    uz: {
+      dir: "ltr",
+      brandSub: "Islomiy ta'lim kutubxonasi",
+      menuLabel: "Barcha bo'limlar",
+      drawerTitle: "Barcha bo'limlarni ko'rish",
+      backHome: "← Bosh sahifa",
+      browseAll: "Barcha 10 bo'lim ▾",
+      readerTitle: "O'qish qulayligi",
+      aboutLink: "Loyiha va manbalar",
+      englishOnlyNote: "Bu bo'lim hozircha ingliz tilida (arabcha matn va menyu o'zbek tilida). Amma porasi, 40 hadis, Payg'ambarlar duolari, Misollar va Mavzuli oyatlar o'zbek tilida mavjud.",
+      items: { home: "Bosh sahifa", salah: "Namoz va Hadis", juz: "Amma porasi", nawawi: "40 Hadis", prophetsDuas: "Payg'ambarlar duosi", lifeDuas: "Hayotiy duolar", heart: "Qalb hamrohi", names: "99 ism", prophets: "25 payg'ambar", parables: "Misollar", topics: "Mavzuli oyatlar" }
+    },
+    az: {
+      dir: "ltr",
+      brandSub: "İslam Elmləri Kitabxanası",
+      menuLabel: "Bütün Bölmələr",
+      drawerTitle: "Bütün Bölmələrə Bax",
+      backHome: "← Ana Səhifə",
+      browseAll: "Bütün 10 Bölmə ▾",
+      readerTitle: "Oxu Rahatlığı",
+      aboutLink: "Haqqında və Mənbələr",
+      englishOnlyNote: "Bu bölmə hazırda ingilis dilindədir (ərəb mətni və menyular Azərbaycan dilindədir). Ammə cüzü, 40 Hədis, Peyğəmbər Duaları, Məsəllər və Mövzulu Ayələr Azərbaycan dilində mövcuddur.",
+      items: { home: "Ana Səhifə", salah: "Namaz və Hədis", juz: "Ammə Cüzü", nawawi: "40 Hədis", prophetsDuas: "Peyğəmbər Duaları", lifeDuas: "Həyat Duaları", heart: "Qəlb Rəhbəri", names: "99 Ad", prophets: "25 Peyğəmbər", parables: "Məsəllər", topics: "Mövzulu Ayələr" }
+    },
+    ky: {
+      dir: "ltr",
+      brandSub: "Ислам илимдери китепканасы",
+      menuLabel: "Бардык бөлүмдөр",
+      drawerTitle: "Бардык бөлүмдөрдү көрүү",
+      backHome: "← Башкы бет",
+      browseAll: "Бардык 10 бөлүм ▾",
+      readerTitle: "Окуу ыңгайлуулугу",
+      aboutLink: "Жөнүндө жана булактар",
+      englishOnlyNote: "Бул бөлүм азырынча англис тилинде (арабча текст жана меню кыргызча). Амма парасы, 40 хадис, Пайгамбарлар дубалары, Мисалдар жана Темалык аяттар кыргызча бар.",
+      items: { home: "Башкы бет", salah: "Намаз жана Хадис", juz: "Амма парасы", nawawi: "40 Хадис", prophetsDuas: "Пайгамбарлар дубасы", lifeDuas: "Турмуш дубалары", heart: "Жүрөк шериги", names: "99 ысым", prophets: "25 пайгамбар", parables: "Мисалдар", topics: "Темалык аяттар" }
+    },
+    si: {
+      dir: "ltr",
+      brandSub: "ඉස්ලාමීය අධ්‍යයන පුස්තකාලය",
+      menuLabel: "සියලු අංශ",
+      drawerTitle: "සියලු අංශ බලන්න",
+      backHome: "← මුල් පිටුව",
+      browseAll: "සියලු අංශ 10 ▾",
+      readerTitle: "කියවීමේ පහසුව",
+      aboutLink: "තොරතුරු සහ මූලාශ්‍ර",
+      englishOnlyNote: "මෙම කොටස දැනට ඉංග්‍රීසියෙන් ඇත (අරාබි පෙළ සහ මෙනුව සිංහලෙන්). ජුස්අ අම්මා, හදීස් 40, නබිවරුන්ගේ දුආ, උපමා සහ තේමා වාක්‍ය සිංහලෙන් ලබා ගත හැක.",
+      items: { home: "මුල් පිටුව", salah: "සලාත් සහ හදීස්", juz: "ජුස්අ අම්මා", nawawi: "හදීස් 40", prophetsDuas: "නබිවරුන්ගේ දුආ", lifeDuas: "ජීවිත දුආ", heart: "හදවතේ සගයා", names: "99 නාම", prophets: "25 නබිවරු", parables: "උපමා", topics: "තේමා වාක්‍ය" }
+    },
+    km: {
+      dir: "ltr",
+      brandSub: "បណ្ណាល័យសិក្សាឥស្លាម",
+      menuLabel: "ផ្នែកទាំងអស់",
+      drawerTitle: "មើលផ្នែកទាំងអស់",
+      backHome: "← ទំព័រដើម",
+      browseAll: "ផ្នែកទាំង ១០ ▾",
+      readerTitle: "ការកំណត់ការអាន",
+      aboutLink: "អំពីគេហទំព័រ និងប្រភព",
+      englishOnlyNote: "ផ្នែកនេះបច្ចុប្បន្នជាភាសាអង់គ្លេស (អក្សរអារ៉ាប់ និងម៉ឺនុយជាភាសាខ្មែរ)។ ជុហ្សអាម៉ា ហាឌីស៤០ ឌូអារបស់ព្យាការី និងខគម្ពីរមានជាភាសាខ្មែរ។",
+      items: { home: "ទំព័រដើម", salah: "សឡាត និងហាឌីស", juz: "ជុហ្សអាម៉ា", nawawi: "ហាឌីស ៤០", prophetsDuas: "ឌូអាព្យាការី", lifeDuas: "ឌូអាជីវិត", heart: "មិត្តភក្តិបេះដូង", names: "៩៩ ព្រះនាម", prophets: "២៥ ព្យាការី", parables: "ពាក្យប្រៀបធៀប", topics: "ខគម្ពីរតាមប្រធានបទ" }
+    },
+    ja: {
+      dir: "ltr",
+      brandSub: "イスラーム学習ライブラリ",
+      menuLabel: "すべてのコレクション",
+      drawerTitle: "すべてのコレクション",
+      backHome: "← ホーム",
+      browseAll: "全10セクション ▾",
+      readerTitle: "閲覧設定",
+      themeLabel: "テーマ",
+      arabicSizeLabel: "アラビア語サイズ",
+      textSizeLabel: "文字サイズ",
+      aboutLink: "概要と出典",
+      englishOnlyNote: "このセクションの解説は現在英語です（アラビア語本文とメニューは日本語）。ジュズ・アンマ、ナワウィー40ハディース、預言者のドゥアー、譬え、テーマ別節は日本語でご覧いただけます。",
+      items: { home: "ホーム", salah: "礼拝とハディース", juz: "ジュズ・アンマ", nawawi: "40ハディース", prophetsDuas: "預言者のドゥアー", lifeDuas: "日常のドゥアー", heart: "心の伴侶", names: "99の美名", prophets: "25人の預言者", parables: "クルアーンの譬え", topics: "テーマ別節" }
+    },
+    sr: {
+      dir: "ltr",
+      brandSub: "Исламска студијска библиотека",
+      menuLabel: "Све збирке",
+      drawerTitle: "Прегледај све збирке",
+      backHome: "← Почетна",
+      browseAll: "Свих 10 секција ▾",
+      readerTitle: "Подешавања читања",
+      aboutLink: "О сајту и извори",
+      englishOnlyNote: "Овај одељак је тренутно на енглеском (арапски текст и мени су на српском). Џуз Аме, 40 хадиса, Дове посланика, Примери и Тематски ајети доступни су на српском.",
+      items: { home: "Почетна", salah: "Намаз и хадис", juz: "Џуз Аме", nawawi: "40 хадиса", prophetsDuas: "Дове посланика", lifeDuas: "Животне дове", heart: "Пратилац срца", names: "99 имена", prophets: "25 посланика", parables: "Примери", topics: "Тематски ајети" }
+    },
+    pt: {
+      dir: "ltr",
+      brandSub: "Biblioteca de Estudos Islâmicos",
+      menuLabel: "Todas as Coleções",
+      drawerTitle: "Explorar Coleções",
+      backHome: "← Início",
+      browseAll: "Todas as 10 Coleções ▾",
+      readerTitle: "Conforto de Leitura",
+      themeLabel: "Tema",
+      arabicSizeLabel: "Tamanho Árabe",
+      textSizeLabel: "Tamanho do Texto",
+      aboutLink: "Sobre & Fontes",
+      englishOnlyNote: "Esta seção está atualmente em inglês (texto árabe e menu em português). Juz 'Amma, 40 Hadiths, Súplicas dos Profetas, Parábolas, Versículos Temáticos e Hadiths do Salah estão disponíveis em português.",
+      items: { home: "Início", salah: "Salah & Hadiths", juz: "Juz 'Amma", nawawi: "40 Hadiths", prophetsDuas: "Duas dos Profetas", lifeDuas: "Duas da Vida", heart: "Companheiro do Coração", names: "99 Nomes", prophets: "25 Profetas", parables: "Parábolas", topics: "Versículos" }
+    },
+    nl: {
+      dir: "ltr",
+      brandSub: "Islamitische Studiebibliotheek",
+      menuLabel: "Alle Collecties",
+      drawerTitle: "Bekijk Alle Collecties",
+      backHome: "← Home",
+      browseAll: "Alle 10 Collecties ▾",
+      readerTitle: "Leescomfort",
+      themeLabel: "Thema",
+      arabicSizeLabel: "Arabische Grootte",
+      textSizeLabel: "Tekstgrootte",
+      aboutLink: "Over & Bronnen",
+      englishOnlyNote: "Deze sectie is momenteel in het Engels (Arabische tekst en menu in het Nederlands). Juz 'Amma, 40 Hadiths, Smeekbeden van de Profeten, Gelijkenissen en Thematische Verzen zijn beschikbaar in het Nederlands.",
+      items: { home: "Home", salah: "Gebed & Hadith", juz: "Juz 'Amma", nawawi: "40 Hadiths", prophetsDuas: "Profeten Duas", lifeDuas: "Levens Duas", heart: "Hartgenoot", names: "99 Namen", prophets: "25 Profeten", parables: "Gelijkenissen", topics: "Thematische Verzen" }
+    },
+    sq: {
+      dir: "ltr",
+      brandSub: "Biblioteka e Studimeve Islame",
+      menuLabel: "Të gjitha koleksionet",
+      drawerTitle: "Shfleto të gjitha",
+      backHome: "← Kryefaqja",
+      browseAll: "Të gjitha 10 seksionet ▾",
+      readerTitle: "Komoditeti i leximit",
+      aboutLink: "Rreth & Burimet",
+      englishOnlyNote: "Kjo pjesë është aktualisht në anglisht (teksti arab dhe menyja në shqip). Xhuzi Amme, 40 Hadithet, Lutjet e Profetëve, Shembujt dhe Ajetet Tematike janë në gjuhën shqipe.",
+      items: { home: "Kryefaqja", salah: "Namazi & Hadithet", juz: "Xhuzi Amme", nawawi: "40 Hadithet", prophetsDuas: "Lutjet e Profetëve", lifeDuas: "Lutjet e Jetës", heart: "Shoku i Zemrës", names: "99 Emrat", prophets: "25 Profetët", parables: "Shembujt", topics: "Ajete Tematike" }
+    },
+    ha: {
+      dir: "ltr",
+      brandSub: "Laburaren Nazarin Musulunci",
+      menuLabel: "Dukan Sassan",
+      drawerTitle: "Duba Dukan Sassan",
+      backHome: "← Gida",
+      browseAll: "Dukan Sassan 10 ▾",
+      readerTitle: "Jin Dadin Karatu",
+      aboutLink: "Game da Mu & Tushe",
+      englishOnlyNote: "Wannan sashe yana cikin Turanci a yanzu (Larabci da menu suna cikin Hausa). Juz 'Amma, Hadisai 40, Addu'o'in Annabawa, Misalai da Ayoyi suna cikin Hausa.",
+      items: { home: "Gida", salah: "Sallah & Hadisi", juz: "Juz 'Amma", nawawi: "Hadisai 40", prophetsDuas: "Addu'ar Annabawa", lifeDuas: "Addu'ar Rayuwa", heart: "Abokin Zuciya", names: "Sunaye 99", prophets: "Annabawa 25", parables: "Misalai", topics: "Ayoyin Batutuwa" }
+    },
+    so: {
+      dir: "ltr",
+      brandSub: "Maktabadda Barashada Islaamka",
+      menuLabel: "Dhammaan Qaybaha",
+      drawerTitle: "Eeg Dhammaan Qaybaha",
+      backHome: "← Bogga Hore",
+      browseAll: "Dhammaan 10 Qaybood ▾",
+      readerTitle: "Raaxada Akhriska",
+      aboutLink: "Ku saabsan & Ilaha",
+      englishOnlyNote: "Qaybtan hadda waxay ku qoran tahay Ingiriisi (Carabiga iyo liiska waxay ku qoran yihiin Soomaali). Juz 'Amma, 40 Xadiis, Ducooyinka Nabiyada, Tusaalooyinka iyo Aayadaha waxay ku jiraan Soomaali.",
+      items: { home: "Bogga Hore", salah: "Salaadda & Xadiiska", juz: "Juz 'Amma", nawawi: "40 Xadiis", prophetsDuas: "Ducada Nabiyada", lifeDuas: "Ducada Nolosha", heart: "Saaxiibka Qalbiga", names: "99 Magac", prophets: "25 Nabi", parables: "Tusaalooyin", topics: "Aayado Mawduucyo" }
     }
   };
 
@@ -1485,7 +1700,7 @@
       if (bar.querySelector(".qe-lang-select")) return;
       const sel = document.createElement("select");
       sel.className = "qe-lang-select";
-      sel.setAttribute("aria-label", "Choose from all 24 languages");
+      sel.setAttribute("aria-label", "Choose from all 39 languages");
       sel.innerHTML = ALL_LANGS.map((l) => `<option value="${l.code}" ${lang === l.code ? "selected" : ""}>${l.label}</option>`).join("");
       sel.addEventListener("change", () => {
         const next = sel.value;

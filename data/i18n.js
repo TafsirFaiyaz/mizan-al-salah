@@ -23,7 +23,22 @@ window.SALAH_I18N = {
     { code: "ps", label: "Pashto", native: "پښتو", dir: "rtl" },
     { code: "th", label: "Thai", native: "ไทย", dir: "ltr" },
     { code: "vi", label: "Vietnamese", native: "Tiếng Việt", dir: "ltr" },
-    { code: "bs", label: "Bosnian", native: "Bosanski", dir: "ltr" }
+    { code: "bs", label: "Bosnian", native: "Bosanski", dir: "ltr" },
+    { code: "it", label: "Italian", native: "Italiano", dir: "ltr" },
+    { code: "ku", label: "Kurdish", native: "کوردی", dir: "rtl" },
+    { code: "ug", label: "Uyghur", native: "ئۇيغۇرچە", dir: "rtl" },
+    { code: "uz", label: "Uzbek", native: "O‘zbek", dir: "ltr" },
+    { code: "az", label: "Azerbaijani", native: "Azərbaycan", dir: "ltr" },
+    { code: "ky", label: "Kyrgyz", native: "Кыргызча", dir: "ltr" },
+    { code: "si", label: "Sinhala", native: "සිංහල", dir: "ltr" },
+    { code: "km", label: "Khmer", native: "ភាសាខ្មែរ", dir: "ltr" },
+    { code: "ja", label: "Japanese", native: "日本語", dir: "ltr" },
+    { code: "sr", label: "Serbian", native: "Српски", dir: "ltr" },
+    { code: "pt", label: "Portuguese", native: "Português", dir: "ltr" },
+    { code: "nl", label: "Dutch", native: "Nederlands", dir: "ltr" },
+    { code: "sq", label: "Albanian", native: "Shqip", dir: "ltr" },
+    { code: "ha", label: "Hausa", native: "Hausa", dir: "ltr" },
+    { code: "so", label: "Somali", native: "Soomaali", dir: "ltr" }
   ],
 
   // Maps all 61 hadith card IDs to 46 canonical hadith keys
